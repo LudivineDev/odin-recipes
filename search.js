@@ -1,3 +1,4 @@
+const header = document.querySelector('header.site');
 const sectionsRoot = document.getElementById('sections');
 const statusLine = document.getElementById('status-line');
 const countBadge = document.getElementById('count-badge');
@@ -7,6 +8,12 @@ const sections = Array.from(sectionsRoot.querySelectorAll('.section'));
 const cards = Array.from(sectionsRoot.querySelectorAll('.card'));
 
 countBadge.textContent = cards.length + ' recipes';
+
+function updateHeaderHeight(){
+  document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+}
+updateHeaderHeight();
+window.addEventListener('resize', updateHeaderHeight);
 
 function normalize(s){
   return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
