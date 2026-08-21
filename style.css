@@ -58,6 +58,13 @@ header.site{
 main{max-width:1080px; margin:0 auto; padding:22px 20px 60px;}
 .status-line{font-size:13px; color:var(--ink-soft); margin:0 0 14px; min-height:18px;}
 .status-line b{color:var(--ink); font-weight:600;}
+.section{margin-bottom:40px;}
+.section:last-child{margin-bottom:0;}
+.section-title{
+  font-size:13px; text-transform:uppercase; letter-spacing:.08em;
+  color:var(--ink-soft); font-weight:700; margin:0 0 14px;
+  padding-bottom:8px; border-bottom:1px solid var(--line);
+}
 .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:16px;}
 .card{
   text-align:left; background:var(--surface); border:1px solid var(--line);

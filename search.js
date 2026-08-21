@@ -1,9 +1,10 @@
-const grid = document.getElementById('grid');
+const sectionsRoot = document.getElementById('sections');
 const statusLine = document.getElementById('status-line');
 const countBadge = document.getElementById('count-badge');
 const searchInput = document.getElementById('search');
 const clearBtn = document.getElementById('clear-btn');
-const cards = Array.from(grid.querySelectorAll('.card'));
+const sections = Array.from(sectionsRoot.querySelectorAll('.section'));
+const cards = Array.from(sectionsRoot.querySelectorAll('.card'));
 
 countBadge.textContent = cards.length + ' recipes';
 
@@ -18,11 +19,16 @@ function applySearch(){
   clearBtn.classList.toggle('show', q.length > 0);
 
   let visibleCount = 0;
-  for(const card of cards){
-    const title = normalize(card.dataset.title || '');
-    const match = q === '' || title.includes(q);
-    card.style.display = match ? '' : 'none';
-    if(match) visibleCount++;
+  for(const section of sections){
+    let sectionVisible = 0;
+    for(const card of section.querySelectorAll('.card')){
+      const title = normalize(card.dataset.title || '');
+      const match = q === '' || title.includes(q);
+      card.style.display = match ? '' : 'none';
+      if(match) sectionVisible++;
+    }
+    section.style.display = sectionVisible > 0 ? '' : 'none';
+    visibleCount += sectionVisible;
   }
 
   if(emptyState){ emptyState.remove(); emptyState = null; }
@@ -30,7 +36,7 @@ function applySearch(){
     emptyState = document.createElement('div');
     emptyState.className = 'empty';
     emptyState.innerHTML = '<b>No recipes match that search.</b>Try a different dish.';
-    grid.appendChild(emptyState);
+    sectionsRoot.appendChild(emptyState);
   }
 
   statusLine.innerHTML = q === ''
