@@ -6,6 +6,7 @@ const searchInput = document.getElementById('search');
 const clearBtn = document.getElementById('clear-btn');
 const sections = Array.from(sectionsRoot.querySelectorAll('.section'));
 const cards = Array.from(sectionsRoot.querySelectorAll('.card'));
+const navItems = Array.from(document.querySelectorAll('.bottom-nav .nav-item'));
 
 countBadge.textContent = cards.length + ' recipes';
 
@@ -19,18 +20,20 @@ function normalize(s){
   return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 }
 
+let activeCategory = 'all';
 let emptyState = null;
 
-function applySearch(){
+function applyFilters(){
   const q = normalize(searchInput.value.trim());
   clearBtn.classList.toggle('show', q.length > 0);
 
   let visibleCount = 0;
   for(const section of sections){
+    const sectionMatchesCategory = activeCategory === 'all' || section.dataset.section === activeCategory;
     let sectionVisible = 0;
     for(const card of section.querySelectorAll('.card')){
       const title = normalize(card.dataset.title || '');
-      const match = q === '' || title.includes(q);
+      const match = sectionMatchesCategory && (q === '' || title.includes(q));
       card.style.display = match ? '' : 'none';
       if(match) sectionVisible++;
     }
@@ -42,7 +45,9 @@ function applySearch(){
   if(visibleCount === 0){
     emptyState = document.createElement('div');
     emptyState.className = 'empty';
-    emptyState.innerHTML = '<b>No recipes match that search.</b>Try a different dish.';
+    emptyState.innerHTML = q === ''
+      ? '<b>No recipes in this category yet.</b>'
+      : '<b>No recipes match that search.</b>Try a different dish.';
     sectionsRoot.appendChild(emptyState);
   }
 
@@ -53,5 +58,13 @@ function applySearch(){
         : `No matches for "${searchInput.value.trim()}"`);
 }
 
-searchInput.addEventListener('input', applySearch);
-clearBtn.addEventListener('click', () => { searchInput.value=''; applySearch(); searchInput.focus(); });
+searchInput.addEventListener('input', applyFilters);
+clearBtn.addEventListener('click', () => { searchInput.value=''; applyFilters(); searchInput.focus(); });
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    activeCategory = item.dataset.filter;
+    navItems.forEach(i => i.classList.toggle('active', i === item));
+    applyFilters();
+  });
+});
