@@ -12,3 +12,9 @@ The basic website will consist of a main index page which will have links to a f
    - the `Ingredients` list (`<ul class="ing-list">`) and `Instructions` steps (`<ol class="step-list">`)
 3. **Add a card on the homepage.** In `index.html`, find the `<section>` for the right category (or add a new `<section class="section">` with its own `<h2 class="section-title">` if it doesn't fit an existing one), and add a new `<a class="card">` following the same pattern as the others in that section — `href` to your new recipe page, `data-title` matching the recipe title, the same gradient as the hero, image, time, and category.
 4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html` — confirm the card shows up in the right section, the image loads, search still finds it, and the recipe page looks right.
+
+cd /Users/Ludivine/repos/odin-recipes
+git status
+git add .
+git commit -m "Add recipe name here"
+git push
