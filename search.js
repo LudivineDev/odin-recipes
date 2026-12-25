@@ -103,6 +103,8 @@ function matchWord(word) {
 }
 
 function search(text) {
+  // Without its accent, "pâtes" (pasta) looks the same as pâté and pâte (dough)
+  text = text.replace(/\bpâtes\b(?!\s+[àa]\s)/gi, 'pasta');
   // "sans" and "without" are normally skipped, but here they change the meaning
   const all = words(text.replace(/\b(sans|without)\s+(alcool|alcohol)/gi, 'no alcohol'));
   const useful = all.filter(w => !FILLER.has(w));
