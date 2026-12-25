@@ -5,13 +5,19 @@ The basic website will consist of a main index page which will have links to a f
 
 1. **Pick an image.** Save a photo to `images/` (jpg/png/webp all work — just make sure the file extension matches the actual format).
 2. **Create the recipe page.** Copy an existing file in `recipes/` as a starting point (e.g. `recipes/margarita.html`) and save it as `recipes/<your-recipe-slug>.html`. Update:
+   - `<html lang="en">` or `<html lang="fr">`
    - `<title>` and the `<h1>`
-   - the `.recipe-hero` gradient (reuse one of the existing color pairs from another page, or pick two colors that suit the dish)
-   - the `<span>` time and category in `.meta`
+   - `<body data-shelf="...">`: `food`, `baking` or `drinks` (this sets the colour)
+   - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
    - the `Ingredients` list (`<ul class="ing-list">`) and `Instructions` steps (`<ol class="step-list">`)
-3. **Add a card on the homepage.** In `index.html`, find the `<section>` for the right category (or add a new `<section class="section">` with its own `<h2 class="section-title">` if it doesn't fit an existing one), and add a new `<a class="card">` following the same pattern as the others in that section — `href` to your new recipe page, `data-title` matching the recipe title, the same gradient as the hero, image, time, and category.
-4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html` — confirm the card shows up in the right section, the image loads, search still finds it, and the recipe page looks right.
+3. **Add a card on the homepage.** In `index.html`, find the right section and copy an existing `<a class="card">`. There are only three: **Food**, **Baking & basics** and **Drinks**. Please don't add more; the search does the rest. Update:
+   - `href`, image, title, time, and the type (Starter, Soup, Main, Gin, Rum...)
+   - `data-ingredients`: the main ingredients, separated by commas, in the recipe's own language. The search uses these and shows them ("with porc").
+   - `data-also` (optional): extra words to find it by, such as `vegetarian` or `dessert`
+
+   The search already knows common French/English pairs (porc = pork). To teach it a new pair, add it to `SAME_WORDS` at the top of `search.js`.
+4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html`. Confirm the card shows up, the image loads, searching for one of its ingredients finds it, and the recipe page looks right.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

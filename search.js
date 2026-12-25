@@ -1,70 +1,209 @@
-const header = document.querySelector('header.site');
-const sectionsRoot = document.getElementById('sections');
-const statusLine = document.getElementById('status-line');
-const countBadge = document.getElementById('count-badge');
-const searchInput = document.getElementById('search');
-const clearBtn = document.getElementById('clear-btn');
-const sections = Array.from(sectionsRoot.querySelectorAll('.section'));
-const cards = Array.from(sectionsRoot.querySelectorAll('.card'));
-const navItems = Array.from(document.querySelectorAll('.bottom-nav .nav-item'));
+// Homepage search and category filter.
+// Everything comes from the cards in index.html: the title, the small print,
+// data-ingredients (shown in results as "with …") and data-also (extra words, never shown).
 
-countBadge.textContent = cards.length + ' recipes';
+// Words that mean the same thing. Add a line here to teach the search a new pair.
+const SAME_WORDS = [
+  'pork porc', 'beef boeuf', 'chicken poulet volaille poultry', 'duck canard volaille poultry', 'lamb agneau',
+  'meat viande', 'liver foie', 'ham jambon', 'sausage saucisson saucisse', 'fish poisson', 'salmon saumon',
+  'lobster homard', 'anchovy anchois', 'egg oeuf', 'milk lait', 'butter beurre', 'cream creme',
+  'cheese fromage', 'flour farine', 'yeast levure', 'sugar sucre', 'garlic ail', 'onion oignon',
+  'shallot echalote', 'mushroom champignon', 'tomato tomate', 'carrot carotte', 'zucchini courgette',
+  'eggplant aubergine', 'cabbage chou', 'cucumber concombre', 'avocado avocat', 'pea pois',
+  'lentil lentille', 'arugula roquette rocket', 'chestnut marron', 'caper capre', 'lemon citron',
+  'apple pomme', 'strawberry fraise', 'cranberry canneberge', 'grapefruit pamplemousse', 'mint menthe',
+  'basil basilic', 'parsley persil', 'cilantro coriandre coriander', 'thyme thym', 'dill aneth',
+  'mustard moutarde', 'cinnamon cannelle', 'ginger gingembre', 'chili piment', 'wine vin', 'rum rhum',
+  'whiskey whisky bourbon', 'coffee cafe espresso', 'chocolate chocolat', 'cider cidre', 'bread pain',
+  'dough pate', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
+  'stew mijote', 'starter entree appetizer', 'main plat', 'drink boisson cocktail', 'vegetarian vegetarien',
+];
+const FILLER = new Set('a au aux avec and de des du en et for la le les of or ou pour sans the with'.split(' '));
 
-function updateHeaderHeight(){
-  document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+const plain = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// "tomatoes" and "tomato", "anchovies" and "anchovy", "œufs" and "œuf" become the same word
+const stem = w => w.length < 4 ? w : w.replace(/oes$/, 'o').replace(/[sx]$/, '').replace(/y$/, 'ie');
+const words = s => (plain(s).match(/[a-z0-9]+/g) || []).map(stem);
+
+const synonyms = new Map();
+for (const line of SAME_WORDS) {
+  const group = words(line);
+  for (const w of group) synonyms.set(w, new Set([...(synonyms.get(w) || []), ...group]));
 }
-updateHeaderHeight();
-window.addEventListener('resize', updateHeaderHeight);
 
-function normalize(s){
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const byId = id => document.getElementById(id);
+const input = byId('search'), clearBtn = byId('clear-btn'), status = byId('status');
+const shelvesBox = byId('shelves'), results = byId('results');
+const tabs = [...document.querySelectorAll('.shelves-nav button')];
+const shelves = [...document.querySelectorAll('.shelf')];
+
+const recipes = shelves.flatMap(shelf => [...shelf.querySelectorAll('.card')].map(card => {
+  const title = card.querySelector('.card-title').textContent;
+  const ingredients = card.dataset.ingredients.split(',').map(s => s.trim()).filter(Boolean);
+  return {
+    card, shelf: shelf.dataset.shelf,
+    title: words(title),
+    about: words([
+      ...[...card.querySelectorAll('.card-meta span')].map(s => s.textContent),
+      card.dataset.also || '', shelf.querySelector('h2').textContent,
+    ].join(' ')),
+    ingredients: ingredients.map(text => ({ text, words: words(text) })),
+  };
+}));
+
+let shelf = 'all';
+
+// Number of typos between two words
+function typos(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
 }
 
-let activeCategory = 'all';
-let emptyState = null;
+// Best place where one recipe matches one test: title first, then small print, then ingredients
+function place(recipe, test) {
+  if (recipe.title.some(test)) return { score: 3 };
+  if (recipe.about.some(test)) return { score: 2 };
+  const found = recipe.ingredients.find(i => i.words.some(test));
+  return found && { score: 1, why: found.text };
+}
 
-function applyFilters(){
-  const q = normalize(searchInput.value.trim());
-  clearBtn.classList.toggle('show', q.length > 0);
+// Match one typed word against every recipe: whole word, else start of a word, else close spelling
+function matchWord(word) {
+  const same = synonyms.get(word) || new Set([word]);
+  const starts = w => w.startsWith(word);
+  const allowed = word.length >= 7 ? 2 : word.length >= 4 ? 1 : 0;
+  const run = test => new Map(recipes.map(r => [r, place(r, test)]).filter(([, hit]) => hit));
 
-  let visibleCount = 0;
-  for(const section of sections){
-    const sectionMatchesCategory = activeCategory === 'all' || section.dataset.section === activeCategory;
-    let sectionVisible = 0;
-    for(const card of section.querySelectorAll('.card')){
-      const title = normalize(card.dataset.title || '');
-      const match = sectionMatchesCategory && (q === '' || title.includes(q));
-      card.style.display = match ? '' : 'none';
-      if(match) sectionVisible++;
-    }
-    section.style.display = sectionVisible > 0 ? '' : 'none';
-    visibleCount += sectionVisible;
+  const hits = run(w => same.has(w));
+  if (hits.size) {
+    for (const r of recipes) if (!hits.has(r) && r.title.some(starts)) hits.set(r, { score: 2.5 });
+    for (const [r, hit] of hits) if (r.title.includes(word)) hits.set(r, { ...hit, score: 4 });
+    return { hits };
+  }
+  const partial = run(starts);
+  if (partial.size) return { hits: partial };
+  return { hits: allowed ? run(w => typos(word, w) <= allowed) : new Map(), guessed: true };
+}
+
+function search(text) {
+  const all = words(text);
+  const useful = all.filter(w => !FILLER.has(w));
+  const matches = (useful.length ? useful : all).map(matchWord);
+  const found = matches.length === 0 ? [] : recipes
+    .filter(r => matches.every(m => m.hits.has(r)))
+    .map(recipe => {
+      const hits = matches.map(m => m.hits.get(recipe));
+      return {
+        recipe,
+        score: hits.reduce((sum, h) => sum + h.score, 0),
+        why: [...new Set(hits.map(h => h.why).filter(Boolean))],
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+  return { found, guessed: matches.some(m => m.guessed) };
+}
+
+function resultCard({ recipe, why }) {
+  const card = recipe.card.cloneNode(true);
+  card.dataset.shelf = recipe.shelf;
+  if (why.length) {
+    const note = document.createElement('span');
+    const names = document.createElement('b');
+    names.textContent = why.join(', ');
+    note.append('with ', names);
+    card.querySelector('.card-meta').append(note);
+  }
+  return card;
+}
+
+function linkButton(label, action) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'link-btn'; b.textContent = label;
+  b.addEventListener('click', action);
+  return b;
+}
+
+function emptyMessage(text, elsewhere) {
+  const box = document.createElement('div');
+  box.className = 'empty';
+  const title = document.createElement('p'), help = document.createElement('p');
+  if (elsewhere) {
+    title.textContent = `Nothing here for “${text}”`;
+    help.append(linkButton(`Show ${elsewhere} in all recipes`, () => { shelf = 'all'; update(); }));
+  } else {
+    title.textContent = `No recipe matches “${text}”`;
+    help.textContent = 'Try fewer words, or a single ingredient such as pork, lemon or gin.';
+  }
+  box.append(title, help);
+  return box;
+}
+
+function render() {
+  const text = input.value.trim();
+  const { found, guessed } = text ? search(text) : { found: recipes.map(recipe => ({ recipe })), guessed: false };
+  const shown = found.filter(f => shelf === 'all' || f.recipe.shelf === shelf);
+
+  clearBtn.hidden = !input.value;
+  for (const tab of tabs) {
+    const id = tab.dataset.shelf;
+    const n = id === 'all' ? found.length : found.filter(f => f.recipe.shelf === id).length;
+    tab.querySelector('.n').textContent = n;
+    tab.classList.toggle('none', n === 0);
+    tab.setAttribute('aria-pressed', String(id === shelf));
   }
 
-  if(emptyState){ emptyState.remove(); emptyState = null; }
-  if(visibleCount === 0){
-    emptyState = document.createElement('div');
-    emptyState.className = 'empty';
-    emptyState.innerHTML = q === ''
-      ? '<b>No recipes in this category yet.</b>'
-      : '<b>No recipes match that search.</b>Try a different dish.';
-    sectionsRoot.appendChild(emptyState);
-  }
+  shelvesBox.hidden = !!text;
+  results.hidden = !text;
+  results.className = shown.length ? 'wrap grid' : 'wrap';
+  results.replaceChildren(...(!text ? [] : shown.length ? shown.map(resultCard) : [emptyMessage(text, found.length)]));
+  for (const s of shelves) s.hidden = shelf !== 'all' && s.dataset.shelf !== shelf;
 
-  statusLine.innerHTML = q === ''
-    ? ''
-    : (visibleCount
-        ? `<b>${visibleCount}</b> match${visibleCount === 1 ? '' : 'es'} for "${searchInput.value.trim()}"`
-        : `No matches for "${searchInput.value.trim()}"`);
+  if (!text) status.replaceChildren('Search in French or English, for example ',
+    ...['porc', 'lemon', 'gin'].flatMap((w, i) => [i ? ', ' : '', linkButton(w, () => { input.value = w; shelf = 'all'; update(); })]));
+  else status.textContent = !shown.length ? '' :
+    `${shown.length} ${shown.length === 1 ? 'recipe' : 'recipes'}` + (guessed ? `, closest spelling to “${text}”` : '');
 }
 
-searchInput.addEventListener('input', applyFilters);
-clearBtn.addEventListener('click', () => { searchInput.value=''; applyFilters(); searchInput.focus(); });
+// Keep the search in the address, so coming back from a recipe finds it again
+let saving;
+function save() {
+  clearTimeout(saving);
+  saving = setTimeout(() => {
+    const p = new URLSearchParams();
+    if (input.value.trim()) p.set('q', input.value.trim());
+    if (shelf !== 'all') p.set('in', shelf);
+    history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
+  }, 250);
+}
 
-navItems.forEach(item => {
-  item.addEventListener('click', () => {
-    activeCategory = item.dataset.filter;
-    navItems.forEach(i => i.classList.toggle('active', i === item));
-    applyFilters();
-  });
+// After a change, bring the first recipes back into view under the sticky search bar
+function update() {
+  render();
+  save();
+  const top = document.querySelector('.finder').offsetTop;
+  const start = document.querySelector('.masthead').offsetHeight;
+  if (top > start) window.scrollTo(0, start);
+}
+
+let wasEmpty = true;
+input.addEventListener('input', () => {
+  const empty = !input.value.trim();
+  if (wasEmpty && !empty) shelf = 'all'; // a new search always looks everywhere
+  wasEmpty = empty;
+  update();
 });
+byId('search-form').addEventListener('submit', e => { e.preventDefault(); input.blur(); });
+clearBtn.addEventListener('click', () => { input.value = ''; wasEmpty = true; update(); input.focus(); });
+for (const tab of tabs) tab.addEventListener('click', () => { shelf = tab.dataset.shelf; update(); });
+
+const start = new URLSearchParams(location.search);
+input.value = start.get('q') || '';
+wasEmpty = !input.value;
+if (tabs.some(t => t.dataset.shelf === start.get('in'))) shelf = start.get('in');
+render();
