@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="stylesheet" href="../style.css?v=4">
+    <title>Guide de salaison</title>
+    <style>
+        .calc{padding:20px; background:var(--blush); border-radius:4px;}
+        .calc label{display:block; font-family:var(--serif); font-size:24px; line-height:1.2;}
+        .calc div{display:flex; align-items:center; gap:10px; margin-top:12px; font-size:20px;}
+        .calc input{width:7em; height:52px; padding:0 14px; font-size:22px; background:var(--page); border:1px solid var(--soft); border-radius:4px;}
+        .calc p{margin:12px 0 0;}
+        .doses{list-style:none; margin:0; padding:0; border-top:1px solid var(--line);}
+        .doses li{display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-bottom:1px solid var(--line);}
+        .doses h3{margin:0;}
+        .doses p{margin:2px 0 0; font-size:16px; color:var(--soft);}
+        .doses p [data-g]{color:var(--ink); font-weight:600;}
+        .dose{flex:none; max-width:46%; text-align:right;}
+        .dose b{display:block; font-family:var(--serif); font-weight:400; font-size:22px; line-height:1.2; color:var(--accent); font-variant-numeric:tabular-nums;}
+        .dose span:not([data-g]){font-size:14px; color:var(--soft);}
+    </style>
+</head>
+<body data-shelf="food">
+    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-hero">
+        <h1>Guide de salaison</h1>
+        <div class="meta"><span>Sel, épices et temps de cuisson</span><span>Charcuterie et fruits de mer</span><span>FR</span></div>
+        <img src="../images/guide-salaison.jpg" alt="Assiette de charcuterie">
+    </div>
+    <div class="recipe-body">
+        <p class="photo-credit">Photo d’illustration : <a href="https://commons.wikimedia.org/wiki/File:Meat_platter_starter_at_the_White_Hart_Inn,_Moreton,_Essex,_England.jpg">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</p>
+        <form class="calc recipe-section">
+            <label for="poids">Poids de viande</label>
+            <div><input id="poids" type="number" inputmode="decimal" min="0" step="any" value="1000"> g</div>
+            <p>Changez le poids : toutes les quantités des deux listes suivantes se recalculent.</p>
+        </form>
+        <div class="recipe-section">
+            <h2>Charcuterie cuite</h2>
+            <ul class="doses">
+                <li>
+                    <div><h3><a href="./pate-de-porc.html">Pâté de porc</a></h3><p>Poivre <span data-g="2.3">2,3 g</span></p><p>Quatre-épices, ail, persil, porto, laurier, thym</p></div>
+                    <div class="dose"><b><span data-g="17">17 g</span></b><span>de sel (1,7 %)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./rillettes-de-porc.html">Rillettes</a></h3><p>Poivre en grains, ail, thym, clou de girofle</p></div>
+                    <div class="dose"><b><span data-g="15-18">15 à 18 g</span></b><span>de sel (1,5 à 1,8 %)</span></div>
+                </li>
+                <li>
+                    <div><h3>Pâté de campagne, terrine</h3><p>Poivre <span data-g="3-5">3 à 5 g</span></p><p>Quatre-épices, ail, thym, laurier, cognac</p></div>
+                    <div class="dose"><b><span data-g="15-18">15 à 18 g</span></b><span>de sel (1,5 à 1,8 %)</span></div>
+                </li>
+                <li>
+                    <div><h3>Saucisse fraîche</h3><p>Poivre <span data-g="4">4 g</span></p><p>Ail, muscade, vin</p></div>
+                    <div class="dose"><b><span data-g="18">18 g</span></b><span>de sel (1,8 %)</span></div>
+                </li>
+                <li>
+                    <div><h3>Foie gras mi-cuit</h3><p>Poivre <span data-g="2-3">2 à 3 g</span></p><p>Quatre-épices, sucre, cognac ou porto</p></div>
+                    <div class="dose"><b><span data-g="12-14">12 à 14 g</span></b><span>de sel (1,2 à 1,4 %)</span></div>
+                </li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Charcuterie séchée</h2>
+            <ul class="doses">
+                <li>
+                    <div><h3><a href="./saucisson-sans-boyau.html">Saucisson</a></h3><p>Poivre <span data-g="2.5">2,5 g</span>, sucre <span data-g="5">5 g</span>, ail semoule <span data-g="5">5 g</span></p><p>Séchage : environ 3 semaines, perte de 45 à 50 %</p></div>
+                    <div class="dose"><b><span data-g="25">25 g</span></b><span>de sel (2,5 %)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./magret-seche.html">Magret séché</a></h3><p>Poivre et épices au goût</p><p>Salage : 5 jours. Séchage : 2 semaines ou plus, perte de 40 %</p></div>
+                    <div class="dose"><b><span data-g="25">25 g</span></b><span>de sel (2,5 %)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./guanciale.html">Guanciale</a></h3><p>Sucre <span data-g="15">15 g</span></p><p>Poivre, laurier, thym, romarin au goût</p><p>Salage : 5 jours. Séchage : 3 à 5 semaines, perte de 35 à 40 %</p></div>
+                    <div class="dose"><b><span data-g="22.5">22,5 g</span></b><span>de sel (2,25 %)</span></div>
+                </li>
+                <li>
+                    <div><h3>Coppa</h3><p>Poivre, ail, laurier, genièvre, piment au goût</p><p>Salage : 7 jours. Séchage : 2 à 3 mois, perte de 35 à 40 %</p></div>
+                    <div class="dose"><b><span data-g="30">30 g</span></b><span>de sel (3 %)</span></div>
+                </li>
+                <li>
+                    <div><h3>Poitrine séchée</h3><p>Poivre <span data-g="2">2 g</span>, sucre <span data-g="3.5">3,5 g</span></p><p>Salage : 7 jours. Séchage : environ 6 semaines, perte de 30 à 40 %</p></div>
+                    <div class="dose"><b><span data-g="35">35 g</span></b><span>de sel (3,5 %)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./gravlax.html">Saumon gravlax</a></h3><p>Aneth, poivre, citron vert, sirop d’érable</p><p>Congelez-le 24 h avant. Salage : 12 à 24 h</p></div>
+                    <div class="dose"><b><span data-g="25">25 g</span></b><span>de sel (2,5 %)</span></div>
+                </li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Réussir le salage</h2>
+            <ul class="ing-list">
+                <li>Pesez le sel et la viande avec une balance, jamais à la cuillère : le gros sel et le sel fin n’ont pas le même volume.</li>
+                <li>Le calcul : poids de viande en grammes × pourcentage ÷ 100. Pour 800 g à 2,5 %, il faut 800 × 2,5 ÷ 100 = 20 g.</li>
+                <li>Cuit ou séché : une viande cuite se sale surtout pour le goût. Une viande séchée n’est jamais cuite, et le sel la protège : ne descendez pas sous la dose.</li>
+                <li>La perte de poids se calcule à partir du poids noté au début du séchage. Pour 40 % de perte, 1 kg doit descendre à 600 g.</li>
+                <li>Pour la viande hachée puis séchée, comme le saucisson, beaucoup de recettes utilisent un sel nitrité contre le botulisme. Si vous en prenez, suivez exactement la dose du fabricant et comptez-le dans le sel total.</li>
+            </ul>
+        </div>
+        <form class="calc recipe-section">
+            <label for="litres">Eau de cuisson</label>
+            <div><input id="litres" type="number" inputmode="decimal" min="0" step="any" value="4"> litres</div>
+        </form>
+        <div class="recipe-section" data-for="water">
+            <h2>Sel dans l’eau</h2>
+            <ul class="doses">
+                <li><div><h3>Crabes, homard, crevettes, bulots</h3><p>Presque aussi salé que l’eau de mer</p></div><div class="dose"><b><span data-g="30">30 g</span></b><span>de sel (30 g par litre)</span></div></li>
+                <li><div><h3>Faire dégorger les coquillages</h3><p>Palourdes et praires : 1 à 2 h dans l’eau froide</p></div><div class="dose"><b><span data-g="35">35 g</span></b><span>de sel (35 g par litre)</span></div></li>
+                <li><div><h3>Pâtes</h3><p>7,5 g si la sauce est déjà salée, comme la <a href="./carbonara.html">carbonara</a></p></div><div class="dose"><b><span data-g="7.5-10">7,5 à 10 g</span></b><span>de sel (7,5 à 10 g par litre)</span></div></li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Temps de cuisson des fruits de mer</h2>
+            <p>Comptez toujours à partir du moment où l’eau bout, ou recommence à bouillir.</p>
+            <ul class="doses">
+                <li><div><h3>Tourteau, 800 g</h3><p>Départ eau froide salée</p></div><div class="dose"><b>15 à 18 min</b></div></li>
+                <li><div><h3>Tourteau, 1 kg</h3><p>Départ eau froide salée</p></div><div class="dose"><b>20 min</b></div></li>
+                <li><div><h3>Tourteau, 2 kg</h3><p>Départ eau froide salée</p></div><div class="dose"><b>30 min</b></div></li>
+                <li><div><h3>Araignée de mer</h3><p>Départ eau froide salée. 20 min pour une moyenne</p></div><div class="dose"><b>18 à 25 min</b></div></li>
+                <li><div><h3>Crabe des neiges</h3><p>Départ eau bouillante salée. Taille moyenne</p></div><div class="dose"><b>10 à 14 min</b></div></li>
+                <li><div><h3>Crabe dormeur, 700 à 900 g</h3><p>Départ eau bouillante salée (<span lang="en">Dungeness</span>)</p></div><div class="dose"><b>18 à 20 min</b></div></li>
+                <li><div><h3>Homard, 500 g</h3><p>Départ eau bouillante salée. Ajoutez 3 min par 500 g en plus</p></div><div class="dose"><b>10 min</b></div></li>
+                <li><div><h3>Langoustines</h3><p>Départ eau bouillante salée. 2 min les petites, 3 min les grosses</p></div><div class="dose"><b>2 à 3 min</b></div></li>
+                <li><div><h3>Crevettes crues</h3><p>Départ eau bouillante salée</p></div><div class="dose"><b>2 à 3 min</b></div></li>
+                <li><div><h3>Écrevisses</h3><p>Départ eau bouillante salée</p></div><div class="dose"><b>3 à 4 min</b></div></li>
+                <li><div><h3>Bulots</h3><p>Départ eau froide salée. Laissez refroidir dans l’eau</p></div><div class="dose"><b>20 à 25 min</b></div></li>
+                <li><div><h3>Bigorneaux</h3><p>Départ eau froide salée. Laissez tiédir dans l’eau</p></div><div class="dose"><b>1 à 2 min</b></div></li>
+                <li><div><h3>Palourdes, praires</h3><p>À couvert avec un fond de vin blanc, sans sel</p></div><div class="dose"><b>2 à 4 min</b></div></li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Vérifier la cuisson</h2>
+            <ul class="ing-list">
+                <li>Crustacés : la chair doit être opaque, à 74 °C au centre.</li>
+                <li>Coquillages : jetez ceux qui restent fermés après la cuisson.</li>
+                <li>Viande de porc hachée (pâté, saucisse) : 71 °C au centre.</li>
+                <li>Refroidissez vite crevettes, langoustines et crabes dans de l’eau très froide pour arrêter la cuisson.</li>
+            </ul>
+        </div>
+        <p class="photo-credit">Les recettes en lien gardent leurs propres doses. Autres repères : Meats and Sausages, Taste of Artisan, La Bonne Cuisine française, évous, Noovo Moi, Safeway et Santé Canada.</p>
+    </div>
+    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <script>
+        // Every data-g is grams per kilo of meat, or per litre of water: multiply by what was typed
+        const nice = n => (n < 100 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString('fr');
+        function link(input, doses, unit) {
+            const update = () => {
+                const amount = input.valueAsNumber / unit;
+                for (const d of doses)
+                    d.textContent = amount >= 0 ? d.dataset.g.split('-').map(g => nice(g * amount)).join(' à ') + ' g' : '–';
+            };
+            input.addEventListener('input', update);
+            input.form.addEventListener('submit', e => { e.preventDefault(); input.blur(); });
+            update();
+        }
+        const water = [...document.querySelectorAll('[data-for="water"] [data-g]')];
+        const meat = [...document.querySelectorAll('[data-g]')].filter(d => !water.includes(d));
+        link(document.getElementById('poids'), meat, 1000);
+        link(document.getElementById('litres'), water, 1);
+    </script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 const SAME_WORDS = [
   'pork porc', 'beef boeuf', 'chicken poulet volaille poultry', 'duck canard volaille poultry', 'lamb agneau',
   'meat viande', 'liver foie', 'ham jambon', 'sausage saucisson saucisse', 'fish poisson', 'salmon saumon',
-  'lobster homard', 'anchovy anchois', 'egg oeuf', 'milk lait', 'butter beurre', 'cream creme',
+  'lobster homard', 'crab crabe', 'salt sel', 'anchovy anchois', 'egg oeuf', 'milk lait', 'butter beurre', 'cream creme',
   'cheese fromage', 'flour farine', 'yeast levure', 'sugar sucre', 'garlic ail', 'onion oignon',
   'shallot echalote', 'mushroom champignon', 'tomato tomate', 'carrot carotte', 'zucchini courgette',
   'eggplant aubergine', 'cabbage chou', 'cucumber concombre', 'avocado avocat', 'pea pois',
