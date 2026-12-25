@@ -12,7 +12,7 @@ const SAME_WORDS = [
   'eggplant aubergine', 'cabbage chou', 'cucumber concombre', 'avocado avocat', 'pea pois',
   'lentil lentille', 'arugula roquette rocket', 'chestnut marron', 'caper capre', 'lemon citron',
   'apple pomme', 'strawberry fraise', 'cranberry canneberge', 'grapefruit pamplemousse', 'mint menthe',
-  'basil basilic', 'parsley persil', 'cilantro coriandre coriander', 'thyme thym', 'dill aneth',
+  'basil basilic', 'parsley persil', 'cilantro coriandre coriander', 'thyme thym', 'rosemary romarin', 'bay laurier laurel', 'dill aneth',
   'mustard moutarde', 'cinnamon cannelle', 'ginger gingembre', 'chili piment', 'wine vin', 'rum rhum',
   'whiskey whisky bourbon', 'coffee cafe espresso', 'chocolate chocolat', 'cider cidre', 'bread pain',
   'dough pate', 'bean haricot', 'turmeric curcuma', 'almond amande', 'alcohol alcool', 'spinach epinard', 'broccoli brocoli', 'vegetable legume', 'shrimp crevette', 'coconut coco', 'lemongrass citronnelle', 'banana banane', 'pickle cornichon', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
