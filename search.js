@@ -34,7 +34,7 @@ for (const line of SAME_WORDS) {
 const byId = id => document.getElementById(id);
 const input = byId('search'), clearBtn = byId('clear-btn'), status = byId('status');
 const shelvesBox = byId('shelves'), results = byId('results');
-const tabs = [...document.querySelectorAll('.shelves-nav button')];
+const tabs = [...document.querySelectorAll('.categories button')];
 const shelves = [...document.querySelectorAll('.shelf')];
 
 const recipes = shelves.flatMap(shelf => [...shelf.querySelectorAll('.card')].map(card => {
@@ -111,7 +111,7 @@ function search(text) {
 
 function resultCard({ recipe, why }) {
   const card = recipe.card.cloneNode(true);
-  card.dataset.shelf = recipe.shelf;
+  card.removeAttribute('data-star');
   if (why.length) {
     const note = document.createElement('span');
     const names = document.createElement('b');
@@ -135,7 +135,7 @@ function emptyMessage(text, elsewhere) {
   const title = document.createElement('p'), help = document.createElement('p');
   if (elsewhere) {
     title.textContent = `Nothing here for “${text}”`;
-    help.append(linkButton(`Show ${elsewhere} in all recipes`, () => { shelf = 'all'; update(); }));
+    help.append(linkButton(`Show ${elsewhere} in all recipes`, () => goTo('all')));
   } else {
     title.textContent = `No recipe matches “${text}”`;
     help.textContent = 'Try fewer words, or a single ingredient such as pork, lemon or gin.';
@@ -149,6 +149,8 @@ function render() {
   const { found, guessed } = text ? search(text) : { found: recipes.map(recipe => ({ recipe })), guessed: false };
   const shown = found.filter(f => shelf === 'all' || f.recipe.shelf === shelf);
 
+  // "browsing" shrinks the big opening photo into a slim bar, leaving the page to the recipes
+  document.body.classList.toggle('browsing', !!text || shelf !== 'all');
   clearBtn.hidden = !input.value;
   for (const tab of tabs) {
     const id = tab.dataset.shelf;
@@ -164,46 +166,46 @@ function render() {
   results.replaceChildren(...(!text ? [] : shown.length ? shown.map(resultCard) : [emptyMessage(text, found.length)]));
   for (const s of shelves) s.hidden = shelf !== 'all' && s.dataset.shelf !== shelf;
 
-  if (!text) status.replaceChildren('Search in French or English, for example ',
-    ...['porc', 'lemon', 'gin'].flatMap((w, i) => [i ? ', ' : '', linkButton(w, () => { input.value = w; shelf = 'all'; update(); })]));
-  else status.textContent = !shown.length ? '' :
+  status.textContent = !text || !shown.length ? '' :
     `${shown.length} ${shown.length === 1 ? 'recipe' : 'recipes'}` + (guessed ? `, closest spelling to “${text}”` : '');
 }
 
-// Keep the search in the address, so coming back from a recipe finds it again
-let saving;
-function save() {
-  clearTimeout(saving);
-  saving = setTimeout(() => {
-    const p = new URLSearchParams();
-    if (input.value.trim()) p.set('q', input.value.trim());
-    if (shelf !== 'all') p.set('in', shelf);
-    history.replaceState(null, '', p.toString() ? '?' + p : location.pathname);
-  }, 250);
+// The address holds the search and category, so the back button and links bring them back
+function address() {
+  const p = new URLSearchParams();
+  if (input.value.trim()) p.set('q', input.value.trim());
+  if (shelf !== 'all') p.set('in', shelf);
+  return p.toString() ? '?' + p : location.pathname;
 }
-
-// After a change, bring the first recipes back into view under the sticky search bar
-function update() {
+let before = '';
+function readAddress() {
+  const p = new URLSearchParams(location.search);
+  input.value = before = p.get('q') || '';
+  shelf = tabs.some(t => t.dataset.shelf === p.get('in')) ? p.get('in') : 'all';
   render();
-  save();
-  const top = document.querySelector('.finder').offsetTop;
-  const start = document.querySelector('.masthead').offsetHeight;
-  if (top > start) window.scrollTo(0, start);
 }
 
-let wasEmpty = true;
+let saving;
+function update() {
+  const wasBrowsing = document.body.classList.contains('browsing');
+  render();
+  window.scrollTo(0, 0);
+  clearTimeout(saving);
+  // Leaving the front page adds a step for the back button; typing on does not
+  if (!wasBrowsing && document.body.classList.contains('browsing')) history.pushState(null, '', address());
+  else saving = setTimeout(() => history.replaceState(null, '', address()), 250);
+}
+function goTo(id) { shelf = id; update(); }
+
 input.addEventListener('input', () => {
-  const empty = !input.value.trim();
-  if (wasEmpty && !empty) shelf = 'all'; // a new search always looks everywhere
-  wasEmpty = empty;
+  const text = input.value.trim();
+  if (!before && text) shelf = 'all'; // a new search always looks everywhere
+  before = text;
   update();
 });
 byId('search-form').addEventListener('submit', e => { e.preventDefault(); input.blur(); });
-clearBtn.addEventListener('click', () => { input.value = ''; wasEmpty = true; update(); input.focus(); });
-for (const tab of tabs) tab.addEventListener('click', () => { shelf = tab.dataset.shelf; update(); });
+clearBtn.addEventListener('click', () => { input.value = before = ''; update(); input.focus(); });
+for (const b of [...tabs, ...document.querySelectorAll('.see-all')]) b.addEventListener('click', () => goTo(b.dataset.shelf));
+window.addEventListener('popstate', () => { clearTimeout(saving); readAddress(); });
 
-const start = new URLSearchParams(location.search);
-input.value = start.get('q') || '';
-wasEmpty = !input.value;
-if (tabs.some(t => t.dataset.shelf === start.get('in'))) shelf = start.get('in');
-render();
+readAddress();

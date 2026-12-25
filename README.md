@@ -7,7 +7,7 @@ The basic website will consist of a main index page which will have links to a f
 2. **Create the recipe page.** Copy an existing file in `recipes/` as a starting point (e.g. `recipes/margarita.html`) and save it as `recipes/<your-recipe-slug>.html`. Update:
    - `<html lang="en">` or `<html lang="fr">`
    - `<title>` and the `<h1>`
-   - `<body data-shelf="...">`: `food`, `baking` or `drinks` (this sets the colour)
+   - `<body data-shelf="...">`: `food`, `baking` or `drinks` (drinks get a taller photo)
    - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
    - the `Ingredients` list (`<ul class="ing-list">`) and `Instructions` steps (`<ol class="step-list">`)
@@ -15,13 +15,14 @@ The basic website will consist of a main index page which will have links to a f
    - `href`, image, title, time, and the type (Starter, Soup, Main, Gin, Rum...)
    - `data-ingredients`: the main ingredients, separated by commas, in the recipe's own language. The search uses these and shows them ("with porc").
    - `data-also` (optional): extra words to find it by, such as `vegetarian` or `dessert`
+   - `data-star` (optional): the homepage shows only the starred recipes of each section, in that order (5 for Food and Drinks, 3 for Baking & basics; Food's number 1 is the big photo). To feature a recipe, give it the star number of the one it replaces.
 
    The search already knows common French/English pairs (porc = pork). To teach it a new pair, add it to `SAME_WORDS` at the top of `search.js`.
 4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html`. Confirm the card shows up, the image loads, searching for one of its ingredients finds it, and the recipe page looks right.
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=2` (every page) and `search.js?v=2` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=3` (every page) and `search.js?v=3` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
