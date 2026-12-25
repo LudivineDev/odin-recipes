@@ -15,7 +15,7 @@ const SAME_WORDS = [
   'basil basilic', 'parsley persil', 'cilantro coriandre coriander', 'thyme thym', 'dill aneth',
   'mustard moutarde', 'cinnamon cannelle', 'ginger gingembre', 'chili piment', 'wine vin', 'rum rhum',
   'whiskey whisky bourbon', 'coffee cafe espresso', 'chocolate chocolat', 'cider cidre', 'bread pain',
-  'dough pate', 'spinach epinard', 'broccoli brocoli', 'vegetable legume', 'shrimp crevette', 'coconut coco', 'lemongrass citronnelle', 'banana banane', 'pickle cornichon', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
+  'dough pate', 'bean haricot', 'turmeric curcuma', 'spinach epinard', 'broccoli brocoli', 'vegetable legume', 'shrimp crevette', 'coconut coco', 'lemongrass citronnelle', 'banana banane', 'pickle cornichon', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
   'stew mijote', 'starter entree appetizer', 'main plat', 'drink boisson cocktail', 'vegetarian vegetarien',
 ];
 const FILLER = new Set('a au aux avec and de des du en et for la le les of or ou pour sans the with'.split(' '));
