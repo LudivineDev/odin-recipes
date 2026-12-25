@@ -19,6 +19,10 @@ The basic website will consist of a main index page which will have links to a f
    The search already knows common French/English pairs (porc = pork). To teach it a new pair, add it to `SAME_WORDS` at the top of `search.js`.
 4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html`. Confirm the card shows up, the image loads, searching for one of its ingredients finds it, and the recipe page looks right.
 
+## Changing the design or the search
+
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=2` (every page) and `search.js?v=2` (`index.html`), otherwise visitors can see the new page with the old look.
+
 cd /Users/Ludivine/repos/odin-recipes
 git status
 git add .
