@@ -45,11 +45,12 @@ img{display:block; max-width:100%;}
 }
 .masthead #clear-btn:focus-visible{outline-color:var(--wine); outline-offset:-4px;}
 .categories{border-bottom:1px solid var(--wine-line);}
-.categories button{
+.categories button,.categories a{
   display:flex; justify-content:space-between; width:100%; padding:13px 0; cursor:pointer;
-  border:0; border-top:1px solid var(--wine-line); background:none; color:var(--on-wine); font-size:19px; font-weight:500; text-align:left;
+  border:0; border-top:1px solid var(--wine-line); background:none; color:var(--on-wine); font-size:19px; font-weight:500; text-align:left; text-decoration:none;
 }
-.categories button:hover{text-decoration:underline; text-underline-offset:5px;}
+.browsing .categories a{display:none;}
+.categories button:hover,.categories a:hover{text-decoration:underline; text-underline-offset:5px;}
 .categories .n{font-variant-numeric:tabular-nums;}
 body:not(.browsing) .categories [data-shelf="all"]{display:none;}
 .cover{position:relative; display:block; min-width:0; text-decoration:none;}
