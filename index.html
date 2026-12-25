@@ -115,13 +115,13 @@
           <span class="card-meta"><span>15 min</span><span>Salad</span></span>
         </a>
 
-        <a class="card" href="./recipes/stir-fried-pea-shoots.html" data-kind="Salad" data-ingredients="pea shoots, garlic, oyster sauce, chicken stock" data-also="vegetables, greens, stir fry, cabbage, kale, spinach, broccoli, bok choy, zucchini, Asian">
+        <a class="card" href="./recipes/stir-fried-pea-shoots.html" data-ingredients="pea shoots, garlic, oyster sauce, chicken stock" data-also="vegetables, greens, stir fry, cabbage, kale, spinach, broccoli, bok choy, zucchini, Asian">
           <img src="./images/small/stir-fried-pea-shoots.jpg" alt="" loading="lazy">
           <span class="card-title">Stir-fried Pea Shoots</span>
           <span class="card-meta"><span>10 min</span><span>Side</span></span>
         </a>
 
-        <a class="card" href="./recipes/garlic-green-beans.html" data-kind="Salad" data-ingredients="green beans, garlic, butter, olive oil, chili flakes" data-also="vegetables, vegetarian">
+        <a class="card" href="./recipes/garlic-green-beans.html" data-ingredients="green beans, garlic, butter, olive oil, chili flakes" data-also="vegetables, vegetarian">
           <img src="./images/small/garlic-green-beans.jpg" alt="" loading="lazy">
           <span class="card-title">Garlic Green Beans</span>
           <span class="card-meta"><span>10 min</span><span>Side</span></span>
@@ -220,7 +220,34 @@
 
     <section class="shelf" data-shelf="drinks">
       <div class="wrap shelf-head"><h2>Drinks</h2><button type="button" class="see-all" data-shelf="drinks">See all 25</button></div>
+      <nav class="wrap kinds" aria-label="Kinds of drinks">
+        <button type="button" data-kind="" aria-pressed="true">All drinks</button>
+        <button type="button" data-kind="Non-alcoholic" aria-pressed="false">Non-alcoholic</button>
+        <button type="button" data-kind="Alcoholic" aria-pressed="false">Alcoholic</button>
+      </nav>
       <div class="wrap grid">
+
+        <h3 class="group" data-kind="Non-alcoholic" data-also="no alcohol, alcohol free, non-alcoholic, mocktail">Non-alcoholic</h3>
+
+        <a class="card" href="./recipes/iced-matcha-latte.html" data-ingredients="matcha, oat milk, sugar, ice" data-also="green tea, latte">
+          <img src="./images/iced-matcha-latte.jpg" alt="" loading="lazy">
+          <span class="card-title">Iced Matcha Latte</span>
+          <span class="card-meta"><span>3 min</span><span>Matcha</span></span>
+        </a>
+
+        <a class="card" href="./recipes/ginger-turmeric-shots.html" data-ingredients="ginger, lemon, turmeric, cayenne pepper" data-also="juice, wellness, immunity">
+          <img src="./images/small/ginger-turmeric-shots.jpg" alt="" loading="lazy">
+          <span class="card-title">Ginger Turmeric Shots</span>
+          <span class="card-meta"><span>20 min</span><span>Ginger</span></span>
+        </a>
+
+        <a class="card" href="./recipes/super-juice.html" data-ingredients="lime, lemon, orange, citric acid, malic acid">
+          <img src="./images/super%20juice.jpg" alt="" loading="lazy">
+          <span class="card-title">Super Juice</span>
+          <span class="card-meta"><span>15 min</span><span>Bar prep</span></span>
+        </a>
+
+        <h3 class="group" data-kind="Alcoholic" data-also="alcohol, alcoholic">Alcoholic</h3>
 
         <a class="card" href="./recipes/margarita.html" data-ingredients="tequila, orange liqueur, lime, agave syrup">
           <img src="./images/small/margarita.jpg" alt="" loading="lazy">
@@ -354,24 +381,6 @@
           <span class="card-meta"><span>10 min</span><span>Bourbon</span></span>
         </a>
 
-        <a class="card" href="./recipes/super-juice.html" data-ingredients="lime, lemon, orange, citric acid, malic acid">
-          <img src="./images/super%20juice.jpg" alt="" loading="lazy">
-          <span class="card-title">Super Juice</span>
-          <span class="card-meta"><span>15 min</span><span>Bar prep</span></span>
-        </a>
-
-        <a class="card" href="./recipes/ginger-turmeric-shots.html" data-ingredients="ginger, lemon, turmeric, cayenne pepper" data-also="no alcohol, juice, wellness, immunity">
-          <img src="./images/small/ginger-turmeric-shots.jpg" alt="" loading="lazy">
-          <span class="card-title">Ginger Turmeric Shots</span>
-          <span class="card-meta"><span>20 min</span><span>Ginger</span></span>
-        </a>
-
-        <a class="card" href="./recipes/iced-matcha-latte.html" data-ingredients="matcha, oat milk, sugar, ice" data-also="green tea, latte, no alcohol">
-          <img src="./images/iced-matcha-latte.jpg" alt="" loading="lazy">
-          <span class="card-title">Iced Matcha Latte</span>
-          <span class="card-meta"><span>3 min</span><span>Matcha</span></span>
-        </a>
-
       </div>
     </section>
 
@@ -438,6 +447,6 @@
 
   </div>
 </main>
-<script src="search.js?v=6"></script>
+<script src="search.js?v=7"></script>
 </body>
 </html>
