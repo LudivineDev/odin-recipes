@@ -15,7 +15,7 @@ const SAME_WORDS = [
   'basil basilic', 'parsley persil', 'cilantro coriandre coriander', 'thyme thym', 'dill aneth',
   'mustard moutarde', 'cinnamon cannelle', 'ginger gingembre', 'chili piment', 'wine vin', 'rum rhum',
   'whiskey whisky bourbon', 'coffee cafe espresso', 'chocolate chocolat', 'cider cidre', 'bread pain',
-  'dough pate', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
+  'dough pate', 'shrimp crevette', 'coconut coco', 'lemongrass citronnelle', 'banana banane', 'pickle cornichon', 'soup soupe', 'salad salade', 'cookie biscuit', 'christmas noel', 'meatball boulette',
   'stew mijote', 'starter entree appetizer', 'main plat', 'drink boisson cocktail', 'vegetarian vegetarien',
 ];
 const FILLER = new Set('a au aux avec and de des du en et for la le les of or ou pour sans the with'.split(' '));
@@ -35,13 +35,14 @@ const byId = id => document.getElementById(id);
 const input = byId('search'), clearBtn = byId('clear-btn'), status = byId('status');
 const shelvesBox = byId('shelves'), results = byId('results');
 const tabs = [...document.querySelectorAll('.categories button')];
+const kinds = [...document.querySelectorAll('.kinds button')];
 const shelves = [...document.querySelectorAll('.shelf')];
 
 const recipes = shelves.flatMap(shelf => [...shelf.querySelectorAll('.card')].map(card => {
   const title = card.querySelector('.card-title').textContent;
   const ingredients = card.dataset.ingredients.split(',').map(s => s.trim()).filter(Boolean);
   return {
-    card, shelf: shelf.dataset.shelf,
+    card, shelf: shelf.dataset.shelf, kind: card.querySelector('.card-meta span:last-child').textContent,
     title: words(title),
     about: words([
       ...[...card.querySelectorAll('.card-meta span')].map(s => s.textContent),
@@ -52,6 +53,7 @@ const recipes = shelves.flatMap(shelf => [...shelf.querySelectorAll('.card')].ma
 }));
 
 let shelf = 'all';
+let kind = ''; // inside Food: Starter, Charcuterie, Salad, Soup or Main; empty for all
 
 // Number of typos between two words
 function typos(a, b) {
@@ -165,6 +167,9 @@ function render() {
   results.className = shown.length ? 'wrap grid' : 'wrap';
   results.replaceChildren(...(!text ? [] : shown.length ? shown.map(resultCard) : [emptyMessage(text, found.length)]));
   for (const s of shelves) s.hidden = shelf !== 'all' && s.dataset.shelf !== shelf;
+  for (const r of recipes) r.card.hidden = !!kind && r.kind !== kind;
+  for (const h of document.querySelectorAll('.group')) h.hidden = !!kind; // one kind needs no headings
+  for (const b of kinds) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
 
   status.textContent = !text || !shown.length ? '' :
     `${shown.length} ${shown.length === 1 ? 'recipe' : 'recipes'}` + (guessed ? `, closest spelling to “${text}”` : '');
@@ -175,6 +180,7 @@ function address() {
   const p = new URLSearchParams();
   if (input.value.trim()) p.set('q', input.value.trim());
   if (shelf !== 'all') p.set('in', shelf);
+  if (kind) p.set('kind', kind);
   return p.toString() ? '?' + p : location.pathname;
 }
 let before = '';
@@ -182,6 +188,7 @@ function readAddress() {
   const p = new URLSearchParams(location.search);
   input.value = before = p.get('q') || '';
   shelf = tabs.some(t => t.dataset.shelf === p.get('in')) ? p.get('in') : 'all';
+  kind = shelf === 'food' && kinds.some(b => b.dataset.kind === p.get('kind')) ? p.get('kind') : '';
   render();
 }
 
@@ -195,17 +202,18 @@ function update() {
   if (!wasBrowsing && document.body.classList.contains('browsing')) history.pushState(null, '', address());
   else saving = setTimeout(() => history.replaceState(null, '', address()), 250);
 }
-function goTo(id) { shelf = id; update(); }
+function goTo(id, k = '') { shelf = id; kind = k; update(); }
 
 input.addEventListener('input', () => {
   const text = input.value.trim();
-  if (!before && text) shelf = 'all'; // a new search always looks everywhere
+  if (!before && text) { shelf = 'all'; kind = ''; } // a new search always looks everywhere
   before = text;
   update();
 });
 byId('search-form').addEventListener('submit', e => { e.preventDefault(); input.blur(); });
 clearBtn.addEventListener('click', () => { input.value = before = ''; update(); input.focus(); });
 for (const b of [...tabs, ...document.querySelectorAll('.see-all')]) b.addEventListener('click', () => goTo(b.dataset.shelf));
+for (const b of kinds) b.addEventListener('click', () => goTo('food', b.dataset.kind));
 window.addEventListener('popstate', () => { clearTimeout(saving); readAddress(); });
 
 readAddress();

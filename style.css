@@ -92,6 +92,13 @@ main{padding-bottom:env(safe-area-inset-bottom);}
   text-decoration:underline; text-underline-offset:5px;
 }
 .browsing .see-all{display:none;}
+.kinds{display:none;}
+.browsing .kinds{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;}
+.kinds button{min-height:44px; padding:0 16px; border:1px solid var(--soft); border-radius:4px; background:none; font-size:16px; font-weight:500; cursor:pointer;}
+.kinds button:hover{border-color:var(--ink); text-decoration:underline; text-underline-offset:4px;}
+.kinds button[aria-pressed="true"]{background:var(--wine); border-color:var(--wine); color:var(--on-wine); text-decoration:none;}
+.group{display:none;}
+.browsing .group{display:block; grid-column:1/-1; margin:8px 0 -12px; font-family:var(--serif); font-weight:400; font-size:26px; line-height:1.15;}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:32px 22px;}
 .card{display:block; min-width:0; text-decoration:none;}
 .card img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:2px; background:var(--blush);}

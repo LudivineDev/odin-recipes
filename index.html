@@ -6,7 +6,7 @@
     <title>Odin Recipes</title>
     <link rel="icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="masthead">
@@ -20,10 +20,10 @@
       </button>
     </form>
     <nav class="categories" aria-label="Categories">
-      <button type="button" data-shelf="all" aria-pressed="true">All <span class="n">53</span></button>
-      <button type="button" data-shelf="food" aria-pressed="false">Food <span class="n">23</span></button>
-      <button type="button" data-shelf="baking" aria-pressed="false">Baking &amp; basics <span class="n">7</span></button>
-      <button type="button" data-shelf="drinks" aria-pressed="false">Drinks <span class="n">23</span></button>
+      <button type="button" data-shelf="all" aria-pressed="true">All <span class="n">57</span></button>
+      <button type="button" data-shelf="food" aria-pressed="false">Food <span class="n">24</span></button>
+      <button type="button" data-shelf="baking" aria-pressed="false">Baking &amp; basics <span class="n">9</span></button>
+      <button type="button" data-shelf="drinks" aria-pressed="false">Drinks <span class="n">24</span></button>
     </nav>
   </div>
   <a class="cover" href="./recipes/boeuf-bourguignon.html">
@@ -38,8 +38,18 @@
   <div id="shelves">
 
     <section class="shelf" data-shelf="food">
-      <div class="wrap shelf-head"><h2>Food</h2><button type="button" class="see-all" data-shelf="food">See all 23</button></div>
+      <div class="wrap shelf-head"><h2>Food</h2><button type="button" class="see-all" data-shelf="food">See all 24</button></div>
+      <nav class="wrap kinds" aria-label="Kinds of food">
+        <button type="button" data-kind="" aria-pressed="true">All food</button>
+        <button type="button" data-kind="Starter" aria-pressed="false">Starters</button>
+        <button type="button" data-kind="Charcuterie" aria-pressed="false">Charcuterie</button>
+        <button type="button" data-kind="Salad" aria-pressed="false">Salads</button>
+        <button type="button" data-kind="Soup" aria-pressed="false">Soups</button>
+        <button type="button" data-kind="Main" aria-pressed="false">Mains</button>
+      </nav>
       <div class="wrap grid">
+
+        <h3 class="group" data-kind="Starter">Starters</h3>
 
         <a class="card" href="./recipes/chicken-liver.html" data-ingredients="chicken liver, shallots, cognac, heavy cream, butter, balsamic vinegar" data-also="pâté">
           <img src="./images/Chicken%20Liver%20pate.jpg" alt="" loading="lazy">
@@ -48,7 +58,7 @@
         </a>
 
         <a class="card" href="./recipes/tapenade.html" data-ingredients="olives noires, câpres, anchois, ail, huile d'olive">
-          <img src="./images/tapenade.jpeg" alt="" loading="lazy">
+          <img src="./images/small/tapenade.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Tapenade</span>
           <span class="card-meta"><span>10 min</span><span>Starter</span></span>
         </a>
@@ -65,41 +75,47 @@
           <span class="card-meta"><span>10 min</span><span>Starter</span></span>
         </a>
 
-        <a class="card" href="./recipes/rillettes-de-porc.html" data-ingredients="poitrine de porc, épaule de porc, saindoux, ail, thym, clou de girofle" data-also="charcuterie">
+        <h3 class="group" data-kind="Charcuterie">Charcuterie</h3>
+
+        <a class="card" href="./recipes/rillettes-de-porc.html" data-ingredients="poitrine de porc, épaule de porc, saindoux, ail, thym, clou de girofle" data-also="starter">
           <img src="./images/rillettes-de-porc.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Rillettes de Porc</span>
-          <span class="card-meta"><span>3 hr + rest</span><span>Starter</span></span>
+          <span class="card-meta"><span>3 hr + rest</span><span>Charcuterie</span></span>
         </a>
 
-        <a class="card" href="./recipes/pate-de-porc.html" data-ingredients="gorge de porc, foie de porc, poitrine de porc, échine de porc, oignons, ail, œufs, porto rouge, persil, quatre-épices" data-also="charcuterie, terrine, pork jowl, pork belly">
-          <img src="./images/pate-de-porc.jpg" alt="" loading="lazy">
+        <a class="card" href="./recipes/pate-de-porc.html" data-ingredients="gorge de porc, foie de porc, poitrine de porc, échine de porc, oignons, ail, œufs, porto rouge, persil, quatre-épices" data-also="starter, terrine, pork jowl, pork belly">
+          <img src="./images/small/pate-de-porc.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Pâté de porc</span>
-          <span class="card-meta"><span>2 hr + rest</span><span>Starter</span></span>
+          <span class="card-meta"><span>2 hr + rest</span><span>Charcuterie</span></span>
         </a>
 
-        <a class="card" href="./recipes/saucisson-sans-boyau.html" data-star="2" data-ingredients="épaule de porc, gras de porc, vin rouge, ail, poivre, piment d'Espelette, genièvre, baies roses, thym, laurier" data-also="charcuterie">
-          <img src="./images/saucisson-sans-boyau.jpg" alt="" loading="lazy">
+        <a class="card" href="./recipes/saucisson-sans-boyau.html" data-star="2" data-ingredients="épaule de porc, gras de porc, vin rouge, ail, poivre, piment d'Espelette, genièvre, baies roses, thym, laurier" data-also="starter">
+          <img src="./images/small/saucisson-sans-boyau.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Saucisson sans boyau</span>
-          <span class="card-meta"><span>3 weeks</span><span>Starter</span></span>
+          <span class="card-meta"><span>3 weeks</span><span>Charcuterie</span></span>
         </a>
 
-        <a class="card" href="./recipes/magret-seche.html" data-ingredients="magret de canard, sel, épices" data-also="charcuterie, duck breast">
+        <a class="card" href="./recipes/magret-seche.html" data-ingredients="magret de canard, sel, épices" data-also="starter, duck breast">
           <img src="./images/magret-seche.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Magret séché</span>
-          <span class="card-meta"><span>5 days + 2 weeks</span><span>Starter</span></span>
+          <span class="card-meta"><span>5 days + 2 weeks</span><span>Charcuterie</span></span>
         </a>
 
+        <h3 class="group" data-kind="Salad">Salads</h3>
+
         <a class="card" href="./recipes/pates-roquette.html" data-ingredients="pasta, roquette, jambon cru, tomates cerise, courgettes, fromage Boursin">
-          <img src="./images/pates-roquette.jpg" alt="" loading="lazy">
+          <img src="./images/small/pates-roquette.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Salade de Pâtes Roquette &amp; Boursin</span>
           <span class="card-meta"><span>25 min</span><span>Salad</span></span>
         </a>
 
         <a class="card" href="./recipes/salade-grecque.html" data-star="5" data-ingredients="tomates, concombre, poivron, oignon rouge, olives, fromage feta, origan, câpres">
-          <img src="./images/salade-grecque.jpg" alt="" loading="lazy">
+          <img src="./images/small/salade-grecque.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Salade Grecque</span>
           <span class="card-meta"><span>15 min</span><span>Salad</span></span>
         </a>
+
+        <h3 class="group" data-kind="Soup">Soups</h3>
 
         <a class="card" href="./recipes/cream-mushroom.html" data-ingredients="mushrooms, onions, garlic, thyme, Marsala wine, chicken broth, heavy cream, butter">
           <img src="./images/Cream-of-Mushroom-Soup-IMAGE-135.jpg" alt="" loading="lazy">
@@ -119,6 +135,14 @@
           <span class="card-meta"><span>45 min</span><span>Soup</span></span>
         </a>
 
+        <a class="card" href="./recipes/coconut-lemongrass-soup.html" data-ingredients="coconut milk, lemongrass, shrimp, shiitake mushrooms, ginger, red curry paste, chicken broth, fish sauce, lime, cilantro" data-also="Thai, seafood">
+          <img src="./images/coconut-lemongrass-soup.jpg" alt="" loading="lazy">
+          <span class="card-title">Coconut Lemongrass Soup</span>
+          <span class="card-meta"><span>30 min</span><span>Soup</span></span>
+        </a>
+
+        <h3 class="group" data-kind="Main">Mains</h3>
+
         <a class="card" href="./recipes/matar-paneer.html" data-ingredients="paneer cheese, green peas, onion, tomatoes, ginger, garlic, cream, cashews, cumin, garam masala" data-also="vegetarian">
           <img src="./images/matar-paneer.jpg" alt="" loading="lazy">
           <span class="card-title">Matar Paneer</span>
@@ -126,7 +150,7 @@
         </a>
 
         <a class="card" href="./recipes/lobster-roll.html" data-ingredients="lobster, mayonnaise, celery, chives, tarragon, mustard, lemon, butter, lettuce, bread buns" data-also="seafood">
-          <img src="./images/New-England-Lobster-Rolls-243-scaled.jpg.webp" alt="" loading="lazy">
+          <img src="./images/small/new-england-lobster-rolls-243-scaled.jpg" alt="" loading="lazy">
           <span class="card-title">Lobster Roll</span>
           <span class="card-meta"><span>20 min</span><span>Main</span></span>
         </a>
@@ -150,19 +174,19 @@
         </a>
 
         <a class="card" href="./recipes/boeuf-bourguignon.html" data-ingredients="bœuf, lardons, porc fumé, carottes, champignons, oignons, ail, vin rouge, orange, chocolat noir">
-          <img src="./images/boeuf%20bourguignon.jpg" alt="" loading="lazy">
+          <img src="./images/small/boeuf-bourguignon.jpg" alt="" loading="lazy">
           <span class="card-title" lang="fr">Boeuf Bourguignon</span>
           <span class="card-meta"><span>3.5 hr</span><span>Main</span></span>
         </a>
 
         <a class="card" href="./recipes/dumplings.html" data-ingredients="ground pork, napa cabbage, green onion, garlic, shiitake mushrooms, soy sauce, sesame oil, flour">
-          <img src="./images/dumplings.jpg" alt="" loading="lazy">
+          <img src="./images/small/dumplings.jpg" alt="" loading="lazy">
           <span class="card-title">Pork &amp; Cabbage Dumplings</span>
           <span class="card-meta"><span>45 min</span><span>Main</span></span>
         </a>
 
         <a class="card" href="./recipes/moussaka.html" data-ingredients="eggplant, beef, lamb, potatoes, onions, garlic, tomatoes, red wine, cinnamon, milk, parmesan cheese" data-also="Greek">
-          <img src="./images/moussaka.jpg" alt="" loading="lazy">
+          <img src="./images/small/moussaka.jpg" alt="" loading="lazy">
           <span class="card-title">Moussaka</span>
           <span class="card-meta"><span>1 hr 45 min</span><span>Main</span></span>
         </a>
@@ -183,11 +207,11 @@
     </section>
 
     <section class="shelf" data-shelf="drinks">
-      <div class="wrap shelf-head"><h2>Drinks</h2><button type="button" class="see-all" data-shelf="drinks">See all 23</button></div>
+      <div class="wrap shelf-head"><h2>Drinks</h2><button type="button" class="see-all" data-shelf="drinks">See all 24</button></div>
       <div class="wrap grid">
 
         <a class="card" href="./recipes/margarita.html" data-ingredients="tequila, orange liqueur, lime, agave syrup">
-          <img src="./images/margarita.jpg" alt="" loading="lazy">
+          <img src="./images/small/margarita.jpg" alt="" loading="lazy">
           <span class="card-title">Margarita</span>
           <span class="card-meta"><span>5 min</span><span>Tequila</span></span>
         </a>
@@ -235,7 +259,7 @@
         </a>
 
         <a class="card" href="./recipes/st-germain-gin-tonic.html" data-ingredients="gin, St-Germain elderflower liqueur, tonic water, lime">
-          <img src="./images/st-germain-gin-tonic.jpg" alt="" loading="lazy">
+          <img src="./images/small/st-germain-gin-tonic.jpg" alt="" loading="lazy">
           <span class="card-title">St-Germain Gin and Tonic</span>
           <span class="card-meta"><span>3 min</span><span>Gin</span></span>
         </a>
@@ -259,7 +283,7 @@
         </a>
 
         <a class="card" href="./recipes/st-germain-margarita.html" data-ingredients="tequila, St-Germain elderflower liqueur, lime">
-          <img src="./images/st-germain-margarita.jpg" alt="" loading="lazy">
+          <img src="./images/small/st-germain-margarita.jpg" alt="" loading="lazy">
           <span class="card-title">St-Germain Margarita</span>
           <span class="card-meta"><span>5 min</span><span>Tequila</span></span>
         </a>
@@ -295,7 +319,7 @@
         </a>
 
         <a class="card" href="./recipes/tomatini.html" data-ingredients="vodka, tomatoes, white balsamic vinegar, simple syrup">
-          <img src="./images/tomatini.jpg" alt="" loading="lazy">
+          <img src="./images/small/tomatini.jpg" alt="" loading="lazy">
           <span class="card-title">Tomatini</span>
           <span class="card-meta"><span>8 min</span><span>Vodka</span></span>
         </a>
@@ -324,11 +348,17 @@
           <span class="card-meta"><span>15 min</span><span>Bar prep</span></span>
         </a>
 
+        <a class="card" href="./recipes/iced-matcha-latte.html" data-ingredients="matcha, oat milk, sugar, ice" data-also="green tea, latte, no alcohol">
+          <img src="./images/iced-matcha-latte.jpg" alt="" loading="lazy">
+          <span class="card-title">Iced Matcha Latte</span>
+          <span class="card-meta"><span>3 min</span><span>Matcha</span></span>
+        </a>
+
       </div>
     </section>
 
     <section class="shelf" data-shelf="baking">
-      <div class="wrap shelf-head"><h2>Baking &amp; basics</h2><button type="button" class="see-all" data-shelf="baking">See all 7</button></div>
+      <div class="wrap shelf-head"><h2>Baking &amp; basics</h2><button type="button" class="see-all" data-shelf="baking">See all 9</button></div>
       <div class="wrap grid">
 
         <a class="card" href="./recipes/sourdough-bread.html" data-star="1" data-ingredients="flour, sourdough starter">
@@ -373,11 +403,23 @@
           <span class="card-meta"><span>20 hr</span><span>Basic</span></span>
         </a>
 
+        <a class="card" href="./recipes/banana-bread.html" data-ingredients="bananas, flour, butter, brown sugar, eggs, vanilla" data-also="dessert, breakfast">
+          <img src="./images/small/banana-bread.jpg" alt="" loading="lazy">
+          <span class="card-title">Banana Bread</span>
+          <span class="card-meta"><span>1 hr bake</span><span>Cake</span></span>
+        </a>
+
+        <a class="card" href="./recipes/dill-pickles.html" data-ingredients="cucumbers, dill, garlic, rice vinegar, mustard seeds, bay leaf" data-also="cornichons">
+          <img src="./images/small/dill-pickles.jpg" alt="" loading="lazy">
+          <span class="card-title">Refrigerator Dill Pickles</span>
+          <span class="card-meta"><span>1 day</span><span>Pickles</span></span>
+        </a>
+
       </div>
     </section>
 
   </div>
 </main>
-<script src="search.js?v=3"></script>
+<script src="search.js?v=4"></script>
 </body>
 </html>

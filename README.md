@@ -11,8 +11,8 @@ The basic website will consist of a main index page which will have links to a f
    - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
    - the `Ingredients` list (`<ul class="ing-list">`) and `Instructions` steps (`<ol class="step-list">`)
-3. **Add a card on the homepage.** In `index.html`, find the right section and copy an existing `<a class="card">`. There are only three: **Food**, **Baking & basics** and **Drinks**. Please don't add more; the search does the rest. Update:
-   - `href`, image, title, time, and the type (Starter, Soup, Main, Gin, Rum...)
+3. **Add a card on the homepage.** In `index.html`, find the right section and copy an existing `<a class="card">`. There are only three: **Food**, **Baking & basics** and **Drinks**. Please don't add more; the search does the rest. In Food, put it under its heading (Starters, Charcuterie, Salads, Soups or Mains) and use the matching type: `Starter`, `Charcuterie`, `Salad`, `Soup` or `Main`. Then raise the "See all" number. Update:
+   - `href`, image, title, time, and the type (for drinks: Gin, Rum...). If the photo is heavy, put a copy about 1000 pixels wide in `images/small/` for the card.
    - `data-ingredients`: the main ingredients, separated by commas, in the recipe's own language. The search uses these and shows them ("with porc").
    - `data-also` (optional): extra words to find it by, such as `vegetarian` or `dessert`
    - `data-star` (optional): the homepage shows only the starred recipes of each section, in that order (5 for Food and Drinks, 3 for Baking & basics; Food's number 1 is the big photo). To feature a recipe, give it the star number of the one it replaces.
@@ -22,7 +22,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=3` (every page) and `search.js?v=3` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=4` (every page) and `search.js?v=4` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
