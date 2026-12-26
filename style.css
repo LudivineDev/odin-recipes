@@ -31,7 +31,7 @@ img{display:block; max-width:100%;}
 .banner{width:100%; height:auto; aspect-ratio:1920/660; object-fit:cover; object-position:right;}
 .panel{
   display:grid; grid-template-columns:minmax(260px,1fr) auto; align-items:center; gap:clamp(20px,3vw,36px);
-  max-width:1480px; margin:0 auto; padding:10px var(--gutter) 30px;
+  max-width:1480px; margin:0 auto; padding:30px var(--gutter);
 }
 .masthead h1{margin:0; font-family:var(--serif); font-weight:400; font-size:4.7vw; line-height:1.02;}
 .masthead h1 span{display:inline-block;}
@@ -132,7 +132,7 @@ body:not(.browsing) [data-shelf="baking"] .grid{grid-template-columns:repeat(3,m
 body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
 
 @media (max-width:820px){
-  .banner{aspect-ratio:1150/660;}
+  .banner{aspect-ratio:1250/660;}
   .panel{display:flex; flex-direction:column; align-items:stretch; gap:22px; padding-top:18px; padding-bottom:34px;}
   body:not(.browsing) .masthead h1{position:static; color:inherit; font-size:clamp(36px,10.4vw,60px);}
   body:not(.browsing) .categories{display:block; border-bottom:1px solid var(--wine-line);}

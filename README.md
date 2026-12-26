@@ -1,6 +1,6 @@
 # Chez Aurélie & Ludivine
 
-The recipe site at https://ludivinedev.github.io/odin-recipes/ (the address keeps its old name so saved links still work). The homepage banner is `images/banner.jpg`; the name on it is real text in `index.html`. The tab icon is drawn in `favicon.svg`; `favicon.ico`, `favicon-32.png` and `apple-touch-icon.png` (iPhone home screen) are copies of it. If it changes, raise `?v=2` on the icon links of every page.
+The recipe site at https://ludivinedev.github.io/odin-recipes/ (the address keeps its old name so saved links still work). The homepage banner is `images/banner.jpg`, exported from the drawing `images/banner.svg` (after replacing it, raise `banner.jpg?v=2` in `index.html`); the name on it is real text in `index.html`. The tab icon is drawn in `favicon.svg`; `favicon.ico`, `favicon-32.png` and `apple-touch-icon.png` (iPhone home screen) are copies of it. If it changes, raise `?v=2` on the icon links of every page.
 The basic website will consist of a main index page which will have links to a few recipes to practice my HTML knowledge
 
 ## Adding a new recipe
@@ -24,7 +24,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=6` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=7` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
