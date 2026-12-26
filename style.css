@@ -1,4 +1,4 @@
-/* "La grande table": one big photo, wine red, a serif for dish names. */
+/* "La grande table": an illustrated banner, wine red, a serif for dish names. */
 @font-face{font-family:"Young Serif"; src:url("fonts/young-serif.woff2") format("woff2"); font-weight:400; font-display:swap;}
 @font-face{font-family:Figtree; src:url("fonts/figtree.woff2") format("woff2"); font-weight:400 700; font-display:swap;}
 :root{
@@ -27,9 +27,18 @@ img{display:block; max-width:100%;}
 .wrap{max-width:1480px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter);}
 
 /* ---------- homepage: opening ---------- */
-.masthead{display:grid; grid-template-columns:minmax(340px,1fr) 1.7fr; background:var(--wine); color:var(--on-wine);}
-.panel{display:flex; flex-direction:column; justify-content:center; gap:28px; min-width:0; padding:48px var(--gutter);}
-.masthead h1{margin:0; font-family:var(--serif); font-weight:400; font-size:clamp(42px,4.6vw,68px); line-height:1.02;}
+.masthead{position:relative; background:var(--wine); color:var(--on-wine);}
+.banner{width:100%; height:auto; aspect-ratio:1920/660; object-fit:cover; object-position:right;}
+.panel{
+  display:grid; grid-template-columns:minmax(260px,1fr) auto; align-items:center; gap:clamp(20px,3vw,36px);
+  max-width:1480px; margin:0 auto; padding:10px var(--gutter) 30px;
+}
+.masthead h1{margin:0; font-family:var(--serif); font-weight:400; font-size:4.7vw; line-height:1.02;}
+.masthead h1 span{display:inline-block;}
+.masthead h1 small{display:block; margin-top:.6em; font:500 max(.38em,16px)/1.3 Figtree,sans-serif;}
+/* On a computer the name is written on the banner's sky */
+body:not(.browsing) .masthead h1{position:absolute; left:var(--gutter); top:3.6vw; color:var(--wine);}
+body:not(.browsing) .masthead h1 span{display:block;}
 .masthead h1 a{text-decoration:none;}
 .search{position:relative; display:flex; align-items:center; margin:0; color:#2A1214;}
 .search > svg{position:absolute; left:19px; pointer-events:none;}
@@ -44,23 +53,19 @@ img{display:block; max-width:100%;}
   background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer;
 }
 .masthead #clear-btn:focus-visible{outline-color:var(--wine); outline-offset:-4px;}
-.categories{border-bottom:1px solid var(--wine-line);}
+.categories{display:flex; gap:clamp(14px,2.2vw,28px);}
 .categories button,.categories a{
-  display:flex; justify-content:space-between; width:100%; padding:13px 0; cursor:pointer;
-  border:0; border-top:1px solid var(--wine-line); background:none; color:var(--on-wine); font-size:19px; font-weight:500; text-align:left; text-decoration:none;
+  display:flex; justify-content:space-between; gap:7px; padding:13px 0; cursor:pointer; white-space:nowrap;
+  border:0; background:none; color:var(--on-wine); font-size:clamp(16px,1.5vw,18px); font-weight:500; text-align:left; text-decoration:none;
 }
 .browsing .categories a{display:none;}
 .categories button:hover,.categories a:hover{text-decoration:underline; text-underline-offset:5px;}
 .categories .n{font-variant-numeric:tabular-nums;}
 body:not(.browsing) .categories [data-shelf="all"]{display:none;}
-.cover{position:relative; display:block; min-width:0; text-decoration:none;}
-.cover img{width:100%; height:clamp(420px,44vw,680px); object-fit:cover;}
-.cover-label{position:absolute; left:0; bottom:0; display:flex; flex-direction:column; padding:16px 26px 14px 22px; background:var(--wine);}
-.cover-label .card-title{font-size:24px;}
 
 /* ---------- homepage: slim bar while searching or inside a category ---------- */
-.browsing .masthead{position:-webkit-sticky; position:sticky; top:0; z-index:20; display:block;}
-.browsing .cover{display:none;}
+.browsing .masthead{position:-webkit-sticky; position:sticky; top:0; z-index:20;}
+.browsing .banner,.browsing .masthead h1 small{display:none;}
 .browsing .panel{
   display:grid; grid-template-columns:auto minmax(0,620px); align-items:center; justify-content:start; gap:4px 40px;
   max-width:1480px; margin:0 auto; padding-top:14px; padding-bottom:0;
@@ -106,7 +111,7 @@ main{padding-bottom:env(safe-area-inset-bottom);}
 .shelf[data-shelf="drinks"] .card img{aspect-ratio:.76;}
 .card-title{display:block; font-family:var(--serif); font-size:18px; line-height:1.22;}
 .card .card-title{margin-top:11px;}
-.card:hover .card-title,.cover:hover .card-title{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
+.card:hover .card-title{text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px;}
 .card-meta{display:flex; flex-wrap:wrap; gap:0 12px; margin-top:4px; font-size:15px; line-height:1.4; color:var(--soft);}
 .card-meta b{font-weight:600; color:var(--ink);}
 .empty{padding:40px 0; max-width:34em;}
@@ -127,10 +132,12 @@ body:not(.browsing) [data-shelf="baking"] .grid{grid-template-columns:repeat(3,m
 body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
 
 @media (max-width:820px){
-  .masthead{display:flex; flex-direction:column-reverse;}
-  .panel{gap:22px; padding-top:28px; padding-bottom:34px;}
-  .cover img{height:clamp(260px,56vw,440px);}
-  .browsing .panel{display:flex; flex-direction:column; align-items:stretch; gap:8px; padding-top:12px; padding-bottom:0;}
+  .banner{aspect-ratio:1150/660;}
+  .panel{display:flex; flex-direction:column; align-items:stretch; gap:22px; padding-top:18px; padding-bottom:34px;}
+  body:not(.browsing) .masthead h1{position:static; color:inherit; font-size:clamp(36px,10.4vw,60px);}
+  body:not(.browsing) .categories{display:block; border-bottom:1px solid var(--wine-line);}
+  body:not(.browsing) .categories button,body:not(.browsing) .categories a{width:100%; border-top:1px solid var(--wine-line); font-size:19px;}
+  .browsing .panel{display:flex; align-items:stretch; gap:8px; padding-top:12px; padding-bottom:0;}
   .browsing .masthead h1{font-size:22px;}
   .shelf{padding:40px 0 44px;}
   .grid,body:not(.browsing) .shelf .grid{grid-template-columns:1fr 1fr; gap:24px 16px;}

@@ -1,4 +1,6 @@
-# odin-recipes
+# Chez Aurélie & Ludivine
+
+The recipe site at https://ludivinedev.github.io/odin-recipes/ (the address keeps its old name so saved links still work). The homepage banner is `images/banner.jpg`; the name on it is real text in `index.html`.
 The basic website will consist of a main index page which will have links to a few recipes to practice my HTML knowledge
 
 ## Adding a new recipe
@@ -22,7 +24,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=5` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=6` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
