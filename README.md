@@ -1,6 +1,6 @@
 # Chez Aurélie & Ludivine
 
-The recipe site at https://ludivinedev.github.io/odin-recipes/ (the address keeps its old name so saved links still work). The homepage banner is `images/banner.jpg`; the name on it is real text in `index.html`.
+The recipe site at https://ludivinedev.github.io/odin-recipes/ (the address keeps its old name so saved links still work). The homepage banner is `images/banner.jpg`; the name on it is real text in `index.html`. The tab icon is drawn in `favicon.svg`; `favicon.ico`, `favicon-32.png` and `apple-touch-icon.png` (iPhone home screen) are copies of it. If it changes, raise `?v=2` on the icon links of every page.
 The basic website will consist of a main index page which will have links to a few recipes to practice my HTML knowledge
 
 ## Adding a new recipe
