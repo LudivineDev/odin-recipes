@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="../style.css?v=9">
+    <title>Conversion guide</title>
+    <style>
+        .recipe-body{max-width:calc(68rem + 2*var(--gutter));}
+        .chart{display:grid; gap:44px 36px; margin-top:28px;}
+        .ch{--head:color-mix(in srgb,var(--c) 20%,var(--page)); --t:var(--c); min-width:0;}
+        .oven{--c:#B3231F;} .grams{--c:#8A1C3F;} .liquid{--c:#BF4F08;} .volume{--c:#1D6A86;} .small{--c:#7A5A00;} .weight{--c:#56661B;} .eggs{--c:#7A5A00;}
+        @media (prefers-color-scheme:dark){
+            .oven{--t:#FF9C8A;} .grams{--t:#FF9DB6;} .liquid{--t:#FFAD72;} .volume{--t:#86CDE6;} .small,.eggs{--t:#F0C75E;} .weight{--t:#C5D67E;}
+            .ch{--head:color-mix(in srgb,var(--c) 45%,var(--page));}
+        }
+        .ch h2{margin:0 0 12px; color:var(--t);}
+        .card-t{overflow:hidden; border:1.5px solid var(--t); border-radius:14px;}
+        .ch table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;}
+        .ch table th,.ch table td{padding:8px 10px; text-align:center; font-weight:400; line-height:1.25;}
+        .ch table tbody th{font-weight:600;}
+        .ch thead{background:var(--head);}
+        .ch thead th{font-size:15px; vertical-align:bottom;}
+        .ch thead th,.ch tbody th,.ch tbody td{border-left:1px solid color-mix(in srgb,var(--t) 35%,transparent);}
+        .ch tr>:first-child{border-left:0!important;}
+        .ch tbody tr:nth-child(even){background:color-mix(in srgb,var(--c) 10%,var(--page));}
+        .grams tbody th,.small tbody th{text-align:left!important;}
+        .even{table-layout:fixed;}
+        .ic{display:block; width:36px; height:36px; margin:2px auto 4px; color:var(--t);}
+        .ic.tea{padding:9px 4px 0; box-sizing:border-box;}
+        .note{margin:12px 0 0; font-size:16px; color:var(--soft);}
+        .ch ul{list-style:none; margin:0; padding:0;}
+        .ch li b{display:block;}
+        .ch li span{display:block; font-size:16px;}
+        .thermo tbody tr:nth-child(n){background:none;}
+        .thermo th,.thermo td{border-left:0!important; height:42px; padding-block:0!important;}
+        .thermo .tube{width:30px; padding:0!important;}
+        .tube i{display:block; width:22px; height:42px; margin:0 auto; border:solid var(--t); border-width:0 4px;}
+        .thermo tbody tr:first-child td{padding-top:14px!important;}
+        .thermo tbody tr:first-child th{padding-top:14px!important;}
+        .thermo tbody tr:first-child i{border-top-width:4px; border-radius:15px 15px 0 0; height:46px;}
+        .thermo .bulb td{height:52px; vertical-align:top;}
+        .bulb i{width:46px; height:46px; margin:-6px 0 0 -8px; border-width:4px; border-radius:50%; background:#F7D382;}
+        .cups{display:grid; grid-template-columns:repeat(3,1fr); gap:22px 12px;}
+        .cups li{text-align:center;}
+        .cups svg{display:block; width:100%; max-width:130px; margin:0 auto 6px;}
+        .cups b{font-size:20px; color:var(--t);}
+        .fill{fill:var(--c);} .rim{fill:none; stroke:var(--t); stroke-width:4; stroke-linejoin:round;}
+        .handle{fill:none; stroke:var(--t); stroke-width:7;} .thick{stroke:var(--c); stroke-width:13;}
+        .packs{display:flex; justify-content:center; align-items:flex-end; gap:4%; margin-top:30px!important;}
+        .packs li:nth-child(1){width:26%; max-width:150px;} .packs li:nth-child(2){width:28%; max-width:162px;} .packs li:nth-child(3){width:38%; max-width:220px;}
+        .packs svg{display:block; width:100%;}
+        .packs text{fill:#fff; text-anchor:middle; font-size:20px;} .packs .big{font-size:24px; font-weight:700;}
+        .spoons{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px!important;}
+        .spoons li{display:flex; align-items:center; gap:10px;}
+        .sp{flex:none; width:76px; height:76px; color:var(--t);} .sp.tea{width:52px; height:52px;}
+        .egg{display:grid; grid-template-columns:repeat(3,1fr); padding:18px 0!important; text-align:center; border:1.5px solid var(--t); border-radius:14px;}
+        .egg svg{width:58px;} .egg .white{fill:#FFFDF8; stroke:var(--t); stroke-width:3;} .egg b{font-size:20px; color:var(--t);}
+        @media (min-width:900px){
+            .chart{grid-template-columns:repeat(12,1fr);}
+            .grams{grid-column:1/8; grid-row:1;} .oven{grid-column:8/13; grid-row:1;} .liquid{grid-row:2;}
+            .liquid{grid-column:1/-1;} .cups{grid-template-columns:repeat(6,1fr);}
+            .volume{grid-column:1/8; grid-row:3;} .weight{grid-column:8/13; grid-row:3;} .eggs{grid-column:1/8; grid-row:4;} .small{grid-column:8/13; grid-row:4;}
+        }
+        @media (max-width:480px){
+            .ch table th,.ch table td{padding:8px 4px; font-size:16px;}
+            .ch table thead th{font-size:14px;}
+            .ch tbody th:first-child{padding-left:9px!important;}
+            .ic{width:28px; height:28px;} .ic.tea{padding:7px 3px 0;} .ch td{white-space:nowrap;}
+            .sp{width:52px; height:52px;} .sp.tea{width:38px; height:38px;}
+            .spoons li{gap:6px;} .spoons b{font-size:16px;} .ch li span{font-size:15px;}
+        }
+    </style>
+</head>
+<body data-shelf="baking">
+    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-hero">
+        <h1>Conversion guide</h1>
+        <div class="meta"><span>Oven, cups, spoons, grams, ounces</span><span>Guide</span></div>
+        <img src="../images/conversion-guide.jpg" alt="A set of white measuring cups and spoons">
+    </div>
+    <div class="recipe-body">
+        <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Matm%C3%A5tt.jpg">User Tor Svensson</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <symbol id="i-cup" viewBox="0 0 40 40"><path d="M4 9h25v10c0 9-5 14-12.500 14S4 28 4 19z" fill="currentColor"/><path d="M29 13h3a4.500 4.500 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+            <symbol id="i-spoon" viewBox="0 0 40 40"><g transform="rotate(-45 20 20)" fill="currentColor"><ellipse cx="20" cy="7" rx="6.500" ry="9.500"/><path d="M18.800 15h2.400l1.300 22a2.500 2.500 0 0 1-5 0z"/></g></symbol>
+            <symbol id="i-scale" viewBox="0 0 40 40"><path d="M5 5h30c0 5-4 7-8 7H13c-4 0-8-2-8-7zM11 14h18l5 21H6z" fill="currentColor"/><circle cx="20" cy="24.500" r="6.500" fill="var(--head)"/><path d="M20 25l3-4" stroke="currentColor" stroke-width="2"/></symbol>
+            <symbol id="i-drop" viewBox="0 0 40 40"><path d="M20 4c6 9 11 14 11 21a11 11 0 0 1-22 0c0-7 5-12 11-21z" fill="currentColor"/></symbol>
+            <symbol id="i-jug" viewBox="0 0 40 40"><path d="M5 6h24l-2 28H9z" fill="currentColor"/><path d="M28 12h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 15h6M10.500 21h6M11 27h6" stroke="var(--head)" stroke-width="2"/></symbol>
+            <symbol id="i-weight" viewBox="0 0 40 40"><path d="M10 15h20l5 20H5z" fill="currentColor"/><circle cx="20" cy="10" r="4.500" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+        </svg>
+        <div class="chart">
+        <section class="ch oven" id="oven">
+            <h2>Oven</h2>
+            <div class="card-t"><table class="thermo">
+                <thead><tr><th scope="col">°F</th><td></td><th scope="col">°C</th><th scope="col">Fan °C</th><th scope="col">Thermostat</th></tr></thead>
+                <tbody>
+                    <tr><td>500</td><td class="tube"><i style="background:#7A0F1E"></i></td><th scope="row">260</th><td>240</td><td>8–9</td></tr>
+                    <tr><td>475</td><td class="tube"><i style="background:#97161F"></i></td><th scope="row">245</th><td>225</td><td>8</td></tr>
+                    <tr><td>450</td><td class="tube"><i style="background:#B3231F"></i></td><th scope="row">230</th><td>210</td><td>7–8</td></tr>
+                    <tr><td>425</td><td class="tube"><i style="background:#C8361D"></i></td><th scope="row">220</th><td>200</td><td>7–8</td></tr>
+                    <tr><td>400</td><td class="tube"><i style="background:#D94E1C"></i></td><th scope="row">200</th><td>180</td><td>6–7</td></tr>
+                    <tr><td>375</td><td class="tube"><i style="background:#E4671D"></i></td><th scope="row">190</th><td>170</td><td>6–7</td></tr>
+                    <tr><td>350</td><td class="tube"><i style="background:#EC8022"></i></td><th scope="row">180</th><td>160</td><td>6</td></tr>
+                    <tr><td>325</td><td class="tube"><i style="background:#F0982F"></i></td><th scope="row">160</th><td>140</td><td>5–6</td></tr>
+                    <tr><td>300</td><td class="tube"><i style="background:#F3AE45"></i></td><th scope="row">150</th><td>130</td><td>5</td></tr>
+                    <tr><td>275</td><td class="tube"><i style="background:#F5C261"></i></td><th scope="row">140</th><td>120</td><td>4–5</td></tr>
+                    <tr><td>250</td><td class="tube"><i style="background:#F7D382"></i></td><th scope="row">120</th><td>100</td><td>4</td></tr>
+                    <tr class="bulb" aria-hidden="true"><td></td><td class="tube"><i></i></td><td colspan="3"></td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">With a fan oven (chaleur tournante), use the Fan column: 20 °C lower.</p>
+        </section>
+        <section class="ch grams" id="grams">
+            <h2>Cups to grams</h2>
+            <div class="card-t"><table>
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grams</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>1 cup</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>½ cup</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>¼ cup</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>1 tbsp</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Flour</th><td>120</td><td>60</td><td>30</td><td>8</td></tr>
+                    <tr><th scope="row">Whole wheat flour</th><td>113</td><td>57</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Almond flour</th><td>96</td><td>48</td><td>24</td><td>6</td></tr>
+                    <tr><th scope="row">Cornstarch</th><td>112</td><td>56</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Cocoa powder</th><td>84</td><td>42</td><td>21</td><td>5</td></tr>
+                    <tr><th scope="row">White sugar</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Brown sugar, packed</th><td>213</td><td>107</td><td>53</td><td>13</td></tr>
+                    <tr><th scope="row">Icing sugar</th><td>113</td><td>57</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Butter</th><td>227</td><td>113</td><td>57</td><td>14</td></tr>
+                    <tr><th scope="row">Oil</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Honey</th><td>336</td><td>168</td><td>84</td><td>21</td></tr>
+                    <tr><th scope="row">Maple syrup</th><td>312</td><td>156</td><td>78</td><td>20</td></tr>
+                    <tr><th scope="row">Water, milk</th><td>240</td><td>120</td><td>60</td><td>15</td></tr>
+                    <tr><th scope="row">Cream, yogurt</th><td>227</td><td>113</td><td>57</td><td>14</td></tr>
+                    <tr><th scope="row">Rolled oats</th><td>89</td><td>45</td><td>22</td><td>6</td></tr>
+                    <tr><th scope="row">Rice, uncooked</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Parmesan, grated</th><td>100</td><td>50</td><td>25</td><td>6</td></tr>
+                    <tr><th scope="row">Chocolate chips</th><td>170</td><td>85</td><td>43</td><td>11</td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">Flour is spooned into the cup, then levelled. Scooped straight from the bag, a cup can reach 140 g. If a recipe gives its own grams, follow those.</p>
+            <p class="note">One American stick of butter is ½ cup, or 113 g.</p>
+        </section>
+        <section class="ch liquid" id="liquid">
+            <h2>Cups and bottles</h2>
+            <ul class="cups">
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k0"><rect x="0" y="69" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k0)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>¼ cup</b><span>60 ml</span><span>4 tbsp</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k1"><rect x="0" y="63" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k1)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>⅓ cup</b><span>80 ml</span><span>5⅓ tbsp</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k2"><rect x="0" y="50" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k2)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>½ cup</b><span>120 ml</span><span>8 tbsp</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k3"><rect x="0" y="37" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k3)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>⅔ cup</b><span>160 ml</span><span>10⅔ tbsp</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k4"><rect x="0" y="31" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k4)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>¾ cup</b><span>180 ml</span><span>12 tbsp</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k5"><rect x="0" y="14" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k5)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>1 cup</b><span>240 ml</span><span>16 tbsp</span></li>
+            </ul>
+            <ul class="packs">
+                <li><svg viewBox="0 0 140 170" role="img" aria-label="1 pint: 2 cups, 16 fl oz, 480 ml"><path class="fill" d="M28 4h84v16l24 26V160a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V46L28 20z"/><text class="big" x="70" y="64">1 pint</text><text x="70" y="94">2 cups</text><text x="70" y="119">16 fl oz</text><text x="70" y="144">480 ml</text></svg></li>
+                <li><svg viewBox="0 0 150 200" role="img" aria-label="1 quart: 2 pints, 4 cups, 32 fl oz, 960 ml"><path class="fill" d="M30 4h90v16l26 26V190a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V46L30 20z"/><text class="big" x="75" y="68">1 quart</text><text x="75" y="98">2 pints</text><text x="75" y="123">4 cups</text><text x="75" y="148">32 fl oz</text><text x="75" y="173">960 ml</text></svg></li>
+                <li><svg viewBox="0 0 204 230" role="img" aria-label="1 gallon: 4 quarts, 16 cups, 128 fl oz, 3.8 litres"><path class="handle thick" d="M160 54h20a16 16 0 0 1 16 16v62a16 16 0 0 1-16 16h-10"/><path class="fill" d="M8 4c8 8 16 4 24 4h122c-6 40 18 100 18 200 0 14-10 18-20 18H34c-14 0-20-6-20-18 0-90 22-130 14-160C24 30 14 24 8 4z"/><text class="big" x="94" y="84">1 gallon</text><text x="94" y="114">4 quarts</text><text x="94" y="139">16 cups</text><text x="94" y="164">128 fl oz</text><text x="94" y="189">3.8 litres</text></svg></li>
+            </ul>
+            <p class="note">These are American cups. A Canadian cup (une tasse) is 250 ml, so ½ is 125 ml.</p>
+        </section>
+        <section class="ch volume" id="volume">
+            <h2>Spoons, cups and ml</h2>
+            <ul class="spoons">
+                <li><svg class="sp tea" aria-hidden="true"><use href="#i-spoon"/></svg><div><b>1 tsp = 5 ml</b><span>1 cuillère à café</span></div></li>
+                <li><svg class="sp" aria-hidden="true"><use href="#i-spoon"/></svg><div><b>1 tbsp = 15 ml</b><span>1 cuillère à soupe, or 3 tsp</span></div></li>
+            </ul>
+            <div class="card-t"><table class="even">
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>cup</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>tbsp</th><th scope="col"><svg class="ic tea" aria-hidden="true"><use href="#i-spoon"/></svg>tsp</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>fl oz</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-jug"/></svg>ml</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-jug"/></svg>cl</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row"><span aria-label="none">–</span></th><td>1</td><td>3</td><td>½</td><td>15</td><td>1.5</td></tr>
+                    <tr><th scope="row">⅛</th><td>2</td><td>6</td><td>1</td><td>30</td><td>3</td></tr>
+                    <tr><th scope="row">¼</th><td>4</td><td>12</td><td>2</td><td>60</td><td>6</td></tr>
+                    <tr><th scope="row">⅓</th><td>5⅓</td><td>16</td><td>2⅔</td><td>80</td><td>8</td></tr>
+                    <tr><th scope="row">½</th><td>8</td><td>24</td><td>4</td><td>120</td><td>12</td></tr>
+                    <tr><th scope="row">⅔</th><td>10⅔</td><td>32</td><td>5⅓</td><td>160</td><td>16</td></tr>
+                    <tr><th scope="row">¾</th><td>12</td><td>36</td><td>6</td><td>180</td><td>18</td></tr>
+                    <tr><th scope="row">1</th><td>16</td><td>48</td><td>8</td><td>240</td><td>24</td></tr>
+                    <tr><th scope="row">2</th><td>32</td><td>96</td><td>16</td><td>480</td><td>48</td></tr>
+                    <tr><th scope="row">4</th><td>64</td><td>192</td><td>32</td><td>960</td><td>96</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section class="ch weight" id="weight">
+            <h2>Ounces and pounds</h2>
+            <div class="card-t"><table class="even">
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-weight"/></svg>oz</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>lb</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grams</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">1</th><td>–</td><td>28 g</td></tr>
+                    <tr><th scope="row">2</th><td>–</td><td>57 g</td></tr>
+                    <tr><th scope="row">4</th><td>¼</td><td>113 g</td></tr>
+                    <tr><th scope="row">8</th><td>½</td><td>227 g</td></tr>
+                    <tr><th scope="row">12</th><td>¾</td><td>340 g</td></tr>
+                    <tr><th scope="row">16</th><td>1</td><td>454 g</td></tr>
+                    <tr><th scope="row">32</th><td>2</td><td>907 g</td></tr>
+                    <tr><th scope="row">35</th><td>2.2</td><td>1 kg</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section class="ch small" id="small">
+            <h2>Small spoons to grams</h2>
+            <div class="card-t"><table>
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grams</th><th scope="col"><svg class="ic tea" aria-hidden="true"><use href="#i-spoon"/></svg>1 tsp</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>1 tbsp</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Fine salt</th><td>5–6</td><td>15–18</td></tr>
+                    <tr><th scope="row">Kosher salt (Diamond Crystal)</th><td>3</td><td>8</td></tr>
+                    <tr><th scope="row">Baking powder</th><td>4</td><td>12</td></tr>
+                    <tr><th scope="row">Baking soda</th><td>5–6</td><td>15–18</td></tr>
+                    <tr><th scope="row">Instant yeast</th><td>3</td><td>9</td></tr>
+                    <tr><th scope="row">Ground spices</th><td>2–3</td><td>6–8</td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">For curing meat, always weigh the salt: see the <a href="./guide-salaison.html" lang="fr">guide de salaison</a>.</p>
+        </section>
+        <section class="ch eggs" id="eggs">
+            <h2>Boiled eggs</h2>
+            <ul class="egg">
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F08A1D"/></svg><b>3 min</b><span>Runny</span><span lang="fr">à la coque</span></li>
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F4A62E"/></svg><b>6 min</b><span>Soft</span><span lang="fr">mollet</span></li>
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F7CF6B"/></svg><b>10 min</b><span>Hard</span><span lang="fr">dur</span></li>
+            </ul>
+            <p class="note">Count from when the egg goes into boiling water.</p>
+        </section>
+        </div>
+        <p class="photo-credit">Most ingredient weights: <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur Baking</a>, rounded to the gram</p>
+    </div>
+    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+</body>
+</html>
