@@ -24,7 +24,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=9` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css` and `search.js`. After editing either one, raise the number in `style.css?v=10` (every page) and `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
