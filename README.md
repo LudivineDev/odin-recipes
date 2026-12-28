@@ -27,7 +27,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js` and `search.js`. After editing one, raise its number in `style.css?v=13` (every page), `refresh.js?v=1` (every page), `lang.js?v=1` (recipe pages), `half.js?v=2` (the pâté page) or `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js` and `search.js`. After editing one, raise its number in `style.css?v=13` (every page), `refresh.js?v=2` (every page), `lang.js?v=1` (recipe pages), `half.js?v=2` (the pâté page) or `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

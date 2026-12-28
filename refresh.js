@@ -2,7 +2,10 @@
 // its iPhone Home Screen icon has none, so this runs only there: pull down from the very top
 // and let go once the circle is complete. (Same gesture as the portfolio tracker.)
 (() => {
-  if (!navigator.standalone) return;
+  // Any one sign is enough: the iPhone versions differ, but only a browser says "Safari/" in its name
+  const fromIcon = navigator.standalone || matchMedia('(display-mode: standalone)').matches
+    || (/iPhone|iPad/.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent));
+  if (!fromIcon) return;
 
   const TRIGGER = 80, HIDDEN = -56;
   const circle = document.createElement('div');
@@ -26,7 +29,7 @@
   const on = (name, run) => window.addEventListener(name, run, { passive: true });
   on('touchstart', e => {
     pulled = 0;
-    start = busy || e.touches.length !== 1 || !atTop() || e.target.closest('input') ? null : finger(e);
+    start = busy || e.touches.length !== 1 || !atTop() ? null : finger(e);
   });
   on('touchmove', e => {
     if (start === null) return;
@@ -37,7 +40,8 @@
     ring.style.strokeDasharray = `${Math.max(4, done * 80)} 100`;
     place(Math.min(pulled, 110) + HIDDEN, Math.min(1, done * 1.4), pulled * 2.2);
   });
-  on('touchend', () => {
+  // iPhone can end a pull with touchcancel when its own scrolling takes over: same as letting go
+  for (const end of ['touchend', 'touchcancel']) on(end, () => {
     if (start === null) return;
     start = null;
     if (pulled < TRIGGER) { hide(); return; }
@@ -47,5 +51,4 @@
     place(TRIGGER + HIDDEN, 1);
     setTimeout(() => location.reload(), 350);
   });
-  on('touchcancel', () => { start = null; if (!busy) hide(); });
 })();
