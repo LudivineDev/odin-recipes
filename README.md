@@ -13,6 +13,7 @@ The basic website will consist of a main index page which will have links to a f
    - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
    - the `Ingredients` list (`<ul class="ing-list">`) and `Instructions` steps (`<ol class="step-list">`)
+   - weights in the ingredients: grams with pounds beside them from 100 g up, `600 g (1.3 lb)`, ounces from 20 to 99 g; a decimal comma on French pages
    - optional: the "Moitié" button, used only on the pâté page for now (`recipes/pate-de-porc.html`). It switches every amount written as `<span data-half="25 g">50 g</span>`.
 3. **Add a card on the homepage.** In `index.html`, find the right section and copy an existing `<a class="card">`. There are only three: **Food**, **Baking & basics** and **Drinks**. Please don't add more; the search does the rest. In Food, put it under its heading (Starters, Charcuterie, Salads & sides, Soups or Mains); in Drinks, under **Non-alcoholic** or **Alcoholic**. The heading a card sits under decides its subcategory. Then raise the "See all" number. Update:
    - `href`, image, title, time, and the type (for drinks: Gin, Rum...). If the photo is heavy, put a copy about 1000 pixels wide in `images/small/` for the card.
