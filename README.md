@@ -9,7 +9,7 @@ The basic website will consist of a main index page which will have links to a f
 2. **Create the recipe page.** Copy an existing file in `recipes/` as a starting point (e.g. `recipes/margarita.html`) and save it as `recipes/<your-recipe-slug>.html`. Update:
    - `<html lang="en">` or `<html lang="fr">`
    - `<title>` and the `<h1>`
-   - both languages: every recipe is on its page in French and in English. The title, `.meta` line and `.recipe-body` are each written twice, marked `data-lang="fr" lang="fr"` and `data-lang="en" lang="en"`, with the same amounts. `<html lang="...">` is the language it opens in; the flags at the top switch it, and the choice is remembered for the other recipes.
+   - both languages: every recipe is on its page in French and in English. The title, `.meta` line and `.recipe-body` are each written twice, marked `data-lang="fr" lang="fr"` and `data-lang="en" lang="en"`, with the same amounts. The French is French from France (farine T55, c. à café, papier cuisson), not from Québec. The flags at the top switch every page, homepage included, and the choice is remembered; before any choice, the device's language decides.
    - `<body data-shelf="...">`: `food`, `baking` or `drinks` (drinks get a taller photo)
    - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
@@ -18,7 +18,8 @@ The basic website will consist of a main index page which will have links to a f
    - optional: the "Moitié" button, used only on the pâté page for now (`recipes/pate-de-porc.html`). It switches every amount written as `<span data-half="25 g">50 g</span>`.
 3. **Add a card on the homepage.** In `index.html`, find the right section and copy an existing `<a class="card">`. There are only three: **Food**, **Baking & basics** and **Drinks**. Please don't add more; the search does the rest. In Food, put it under its heading (Starters, Charcuterie, Salads & sides, Soups or Mains); in Drinks, under **Non-alcoholic** or **Alcoholic**. The heading a card sits under decides its subcategory. Then raise the "See all" number. Update:
    - `href`, image, title, time, and the type (for drinks: Gin, Rum...). If the photo is heavy, put a copy about 1000 pixels wide in `images/small/` for the card.
-   - `data-ingredients`: the main ingredients, separated by commas, in the recipe's own language. The search uses these and shows them ("with porc").
+   - the title, time and type in both languages, `<span data-lang="en" lang="en">…</span><span data-lang="fr" lang="fr">…</span>` (once is enough when they are the same). Use the same titles as on the recipe page.
+   - `data-ingredients` (English) and `data-ingredients-fr` (French): the main ingredients, separated by commas, in the same order. The search uses both and shows the page's language ("with pork", "avec porc").
    - `data-also` (optional): extra words to find it by, such as `vegetarian` or `dessert`
    - `data-star` (optional): the homepage shows only the starred recipes of each section, in that order (5 for Food and Drinks, 3 for Baking & basics; Food's number 1 is the big photo). To feature a recipe, give it the star number of the one it replaces.
 
@@ -27,7 +28,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js` and `search.js`. After editing one, raise its number in `style.css?v=13` (every page), `refresh.js?v=2` (every page), `lang.js?v=1` (recipe pages), `half.js?v=2` (the pâté page) or `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js` and `search.js`. After editing one, raise its number in `style.css?v=14` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page) or `search.js?v=12` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

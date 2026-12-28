@@ -1,6 +1,7 @@
 // Homepage search and category filter.
 // Everything comes from the cards in index.html: the title, the small print,
-// data-ingredients (shown in results as "with …") and data-also (extra words, never shown).
+// data-ingredients and data-ingredients-fr (the same list in both languages, shown in results
+// as "with …") and data-also (extra words, never shown). Both languages are always searched.
 
 // Words that mean the same thing. Add a line here to teach the search a new pair.
 const SAME_WORDS = [
@@ -23,13 +24,33 @@ const FILLER = new Set('a au aux avec and de des du en et for la le les of or ou
 const plain = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // "tomatoes" and "tomato", "anchovies" and "anchovy", "œufs" and "œuf" become the same word
 const stem = w => w.length < 4 ? w : w.replace(/oes$/, 'o').replace(/[sx]$/, '').replace(/y$/, 'ie');
-const words = s => (plain(s).match(/[a-z0-9]+/g) || []).map(stem);
+// Without its accent, "pâtes" (pasta) looks the same as pâté and pâte (dough)
+const pasta = s => s.replace(/(^|[^\p{L}])pâtes(?!\p{L})(?!\s+[àa]\s)/giu, '$1pasta');
+const words = s => (plain(pasta(s)).match(/[a-z0-9]+/g) || []).map(stem);
 
 const synonyms = new Map();
 for (const line of SAME_WORDS) {
   const group = words(line);
   for (const w of group) synonyms.set(w, new Set([...(synonyms.get(w) || []), ...group]));
 }
+
+// What this script writes on the page
+const TEXTS = {
+  en: {
+    placeholder: 'Dish or ingredient', search: 'Search by dish or ingredient', clear: 'Clear search', with: 'with ',
+    count: n => `${n} ${n === 1 ? 'recipe' : 'recipes'}`, closest: text => `, closest spelling to “${text}”`,
+    notHere: text => `Nothing here for “${text}”`, elsewhere: n => `Show ${n} in all recipes`,
+    none: text => `No recipe matches “${text}”`, help: 'Try fewer words, or a single ingredient such as pork, lemon or gin.',
+  },
+  fr: {
+    placeholder: 'Plat ou ingrédient', search: 'Chercher un plat ou un ingrédient', clear: 'Effacer la recherche', with: 'avec ',
+    count: n => `${n} ${n === 1 ? 'recette' : 'recettes'}`, closest: text => `, orthographe la plus proche de « ${text} »`,
+    notHere: text => `Rien ici pour « ${text} »`, elsewhere: n => `Voir ${n} dans toutes les recettes`,
+    none: text => `Aucune recette pour « ${text} »`, help: 'Essayez moins de mots, ou un seul ingrédient comme porc, citron ou gin.',
+  },
+};
+const lang = () => document.documentElement.lang;
+const texts = () => TEXTS[lang()];
 
 const byId = id => document.getElementById(id);
 const input = byId('search'), clearBtn = byId('clear-btn'), status = byId('status');
@@ -46,18 +67,20 @@ function headingOf(card) {
   return el ? el.dataset : {};
 }
 
+// The words of an element in both languages, one piece of text at a time
+const written = el => el.children.length ? [...el.children].flatMap(written) : words(el.textContent);
+
 const recipes = shelves.flatMap(shelf => [...shelf.querySelectorAll('.card')].map(card => {
   const heading = headingOf(card);
-  const title = card.querySelector('.card-title').textContent;
-  const ingredients = card.dataset.ingredients.split(',').map(s => s.trim()).filter(Boolean);
+  const list = text => (text || '').split(',').map(s => s.trim()).filter(Boolean);
+  const french = list(card.dataset.ingredientsFr);
   return {
     card, shelf: shelf.dataset.shelf, kind: heading.kind,
-    title: words(title),
+    title: written(card.querySelector('.card-title')),
     about: words([
-      ...[...card.querySelectorAll('.card-meta span')].map(s => s.textContent),
-      card.dataset.also || '', heading.also || '', shelf.querySelector('h2').textContent,
-    ].join(' ')),
-    ingredients: ingredients.map(text => ({ text, words: words(text) })),
+      card.dataset.also || '', heading.also || '',
+    ].join(' ')).concat(written(card.querySelector('.card-meta')), written(shelf.querySelector('h2'))),
+    ingredients: list(card.dataset.ingredients).map((en, i) => ({ en, fr: french[i], words: words(`${en} ${french[i]}`) })),
   };
 }));
 
@@ -81,7 +104,7 @@ function place(recipe, test) {
   if (recipe.title.some(test)) return { score: 3 };
   if (recipe.about.some(test)) return { score: 2 };
   const found = recipe.ingredients.find(i => i.words.some(test));
-  return found && { score: 1, why: found.text };
+  return found && { score: 1, why: found };
 }
 
 // Match one typed word against every recipe: whole word, else start of a word, else close spelling
@@ -103,8 +126,6 @@ function matchWord(word) {
 }
 
 function search(text) {
-  // Without its accent, "pâtes" (pasta) looks the same as pâté and pâte (dough)
-  text = text.replace(/\bpâtes\b(?!\s+[àa]\s)/gi, 'pasta');
   // "sans" and "without" are normally skipped, but here they change the meaning
   const all = words(text.replace(/\b(sans|without)\s+(alcool|alcohol)/gi, 'no alcohol'));
   const useful = all.filter(w => !FILLER.has(w));
@@ -129,8 +150,8 @@ function resultCard({ recipe, why }) {
   if (why.length) {
     const note = document.createElement('span');
     const names = document.createElement('b');
-    names.textContent = why.join(', ');
-    note.append('with ', names);
+    names.textContent = why.map(ingredient => ingredient[lang()]).join(', ');
+    note.append(texts().with, names);
     card.querySelector('.card-meta').append(note);
   }
   return card;
@@ -148,11 +169,11 @@ function emptyMessage(text, elsewhere) {
   box.className = 'empty';
   const title = document.createElement('p'), help = document.createElement('p');
   if (elsewhere) {
-    title.textContent = `Nothing here for “${text}”`;
-    help.append(linkButton(`Show ${elsewhere} in all recipes`, () => goTo('all')));
+    title.textContent = texts().notHere(text);
+    help.append(linkButton(texts().elsewhere(elsewhere), () => goTo('all')));
   } else {
-    title.textContent = `No recipe matches “${text}”`;
-    help.textContent = 'Try fewer words, or a single ingredient such as pork, lemon or gin.';
+    title.textContent = texts().none(text);
+    help.textContent = texts().help;
   }
   box.append(title, help);
   return box;
@@ -165,6 +186,9 @@ function render() {
 
   // "browsing" shrinks the big opening photo into a slim bar, leaving the page to the recipes
   document.body.classList.toggle('browsing', !!text || shelf !== 'all');
+  input.placeholder = texts().placeholder;
+  input.setAttribute('aria-label', texts().search);
+  clearBtn.setAttribute('aria-label', texts().clear);
   clearBtn.hidden = !input.value;
   for (const tab of tabs) {
     const id = tab.dataset.shelf;
@@ -184,7 +208,7 @@ function render() {
   for (const b of kinds) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
 
   status.textContent = !text || !shown.length ? '' :
-    `${shown.length} ${shown.length === 1 ? 'recipe' : 'recipes'}` + (guessed ? `, closest spelling to “${text}”` : '');
+    texts().count(shown.length) + (guessed ? texts().closest(text) : '');
 }
 
 // The address holds the search and category, so the back button and links bring them back
@@ -229,3 +253,4 @@ for (const b of kinds) b.addEventListener('click', () => goTo(shelfOf(b), b.data
 window.addEventListener('popstate', () => { clearTimeout(saving); readAddress(); });
 
 readAddress();
+document.addEventListener('language', render);
