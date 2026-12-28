@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Salade Grecque</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Salade Grecque</h1>
-        <div class="meta"><span>15 min</span><span>Salad</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Salade Grecque</h1>
+        <h1 data-lang="en" lang="en">Greek Salad</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>15 min</span><span>Salade</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>15 min</span><span>Salad</span></div>
         <img src="../images/salade-grecque.jpg" alt="Salade grecque">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo: Scudsvlad, CC BY-SA 4.0, via Wikimedia Commons</p>
         <div class="recipe-section">
             <p>Une salade grecque toute simple, fraîche et généreuse en feta et en olives — parfaite en accompagnement ou en repas léger. Pour 4 personnes.</p>
@@ -46,6 +55,37 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo: Scudsvlad, CC BY-SA 4.0, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <p>A simple, fresh Greek salad, generous with feta and olives — perfect as a side or a light meal. Serves 4.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>5 large red tomatoes, in wedges</li>
+                <li>1 English cucumber, sliced</li>
+                <li>1 green bell pepper, in strips</li>
+                <li>1 small red onion, thinly sliced</li>
+                <li>1 big pinch of sea salt</li>
+                <li>Freshly ground pepper, to taste</li>
+                <li>A tiny drizzle of red wine vinegar</li>
+                <li>About fifteen Kalamata olives</li>
+                <li>200 g (0.44 lb) feta</li>
+                <li>Dried oregano, a generous amount</li>
+                <li>A big drizzle of extra virgin olive oil</li>
+                <li>A few capers, to taste (optional)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>In a large bowl, gently toss the tomatoes, cucumber, bell pepper and red onion with the salt, pepper and drizzle of vinegar.</li>
+                <li>Top with the olives and the block of feta, sprinkle generously with oregano, then drizzle with olive oil.</li>
+                <li>Enjoy right away.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

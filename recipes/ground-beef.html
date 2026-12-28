@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Ground beef</title>
     <style>
         .blends{width:100%; border-collapse:collapse;}
@@ -18,13 +19,21 @@
     </style>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Ground beef</h1>
-        <div class="meta"><span>20 min + 30 min chill</span><span>1 kg</span><span>Basic</span></div>
+        <h1 data-lang="en" lang="en">Ground beef</h1>
+        <h1 data-lang="fr" lang="fr">Bœuf haché</h1>
+        <div class="meta" data-lang="en" lang="en"><span>20 min + 30 min chill</span><span>1 kg</span><span>Basic</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>20 min + 30 min au frais</span><span>1 kg</span><span>Base</span></div>
         <img src="../images/ground-beef.jpg" alt="A plate of freshly ground beef">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg">Rainer Zenz</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Blends (for 1 kg or 2.2 lb)</h2>
@@ -88,6 +97,70 @@
             </ul>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg">Rainer Zenz</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Mélanges (pour 1 kg ou 2,2 lb)</h2>
+            <table class="blends">
+                <thead><tr><th scope="col">Pour</th><th scope="col">Bœuf</th><th scope="col">Gras</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Burger classique</th><td>800 g (1,8 lb) de palette + 200 g (0,44 lb) de poitrine</td><td>20 %</td></tr>
+                    <tr><th scope="row">Burger premium</th><td>500 g (1,1 lb) de palette + 250 g (0,55 lb) de poitrine + 250 g (0,55 lb) de côtes courtes</td><td>20 %</td></tr>
+                    <tr><th scope="row">Steak haché français</th><td>950 g (2,1 lb) de bœuf maigre + 50 g (1,8 oz) de parures de gras</td><td>5 %</td></tr>
+                    <tr><th scope="row"><a href="./boulettes-de-viande.html">Boulettes</a></th><td>800 g (1,8 lb) de palette + 200 g (0,44 lb) de parures de gras</td><td>20 %</td></tr>
+                </tbody>
+            </table>
+            <p>Pour 2 kg (4,4 lb) de steak haché français : 1 900 g (4,2 lb) de bœuf maigre + 100 g (0,22 lb) de gras. Prenez un morceau très maigre, comme le rond de gîte ou la tende de tranche (<span lang="en">eye of round, inside round</span>), sans gras visible.</p>
+            <p>Pour les boulettes, parez d’abord la palette et comptez le gras retiré dans les parures. Une palette bien persillée et non parée peut déjà approcher 20 % de gras : dans ce cas, hachez-la seule.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Retirez les nerfs et les membranes. Coupez la viande et le gras en cubes de 3 cm.</li>
+                <li>Étalez les cubes sur un plateau et mettez-les environ 30 minutes au congélateur : ils doivent être fermes, mais pas gelés durs. Refroidissez aussi les pièces du hachoir : un gras froid se coupe net au lieu de s’écraser.</li>
+                <li>Mélangez les cubes de maigre et de gras, pour bien répartir le gras.</li>
+                <li>Hachez à la grosse grille (environ 8 mm). Pour les burgers, une fois suffit. Pour le steak haché ou les boulettes, vous pouvez hacher une deuxième fois à la grille plus fine (environ 5&nbsp;mm).</li>
+                <li>Manipulez la viande le moins possible. Formez les steaks doucement, sans pétrir ni tasser.</li>
+                <li>Salez l’extérieur des burgers et des steaks juste avant la cuisson. Mélangé trop tôt, le sel les rend fermes.</li>
+                <li>Faites cuire à 71 °C (160 °F) à cœur.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Quels morceaux</h2>
+            <ul class="ing-list">
+                <li><strong>Palette, épaule</strong> (<span lang="en">chuck, blade or shoulder</span>) : le meilleur choix pour tout. Bon goût, bien persillé et bon prix.</li>
+                <li><strong>Poitrine</strong> (<span lang="en">brisket</span>) : goût de bœuf prononcé et bon gras. Excellente mélangée à la palette.</li>
+                <li><strong>Côtes courtes désossées</strong> (<span lang="en">boneless short rib</span>) : très persillées et pleines de goût. Plus chères, pour des burgers premium.</li>
+                <li><strong>Contre-filet, surlonge</strong> (<span lang="en">sirloin</span>) : tendre et plus maigre. Bon pour le steak haché.</li>
+                <li><strong>Rond de gîte, tende de tranche</strong> (<span lang="en">eye of round, inside round</span>) : les plus maigres, pour le steak haché français à 5 % de gras.</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Quel gras</h2>
+            <ul class="ing-list">
+                <li><strong>Parures de gras de bœuf</strong> (gras de dos ou de couverture ; <span lang="en">beef fat trimmings</span>) : le premier choix. Goût de bœuf doux et bonne texture.</li>
+                <li><strong>Gras de poitrine</strong> (<span lang="en">brisket fat cap</span>) : excellent aussi, avec un goût de bœuf plus marqué.</li>
+                <li><strong>Graisse de rognon</strong> (<span lang="en">suet</span>) : à éviter ici. Elle est plus dure et plus cireuse, meilleure pour les puddings.</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Que demander au boucher</h2>
+            <ul class="ing-list">
+                <li>Un rôti de palette de bœuf (ou d’épaule)</li>
+                <li>De la poitrine de bœuf</li>
+                <li>Pour le steak haché français : rond de gîte ou tende de tranche</li>
+                <li>Des parures de gras de bœuf, en précisant que vous ne voulez pas de graisse de rognon</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Conservation</h2>
+            <ul class="ing-list">
+                <li>Au réfrigérateur : faites-le cuire le jour même si possible, ou dans les 1 à 2 jours.</li>
+                <li>Au congélateur : 2 à 3 mois, en paquets plats pour une décongélation rapide.</li>
+                <li>Lavez le hachoir, la planche et vos mains à l’eau chaude savonneuse aussitôt après.</li>
+            </ul>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

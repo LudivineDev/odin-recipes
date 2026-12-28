@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Guide de salaison</title>
     <style>
         .calc{padding:20px; background:var(--blush); border-radius:4px;}
@@ -24,13 +25,21 @@
     </style>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Guide de salaison</h1>
-        <div class="meta"><span>Sel, épices et temps de cuisson</span><span>Charcuterie et fruits de mer</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Guide de salaison</h1>
+        <h1 data-lang="en" lang="en">Curing Guide</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>Sel, épices et temps de cuisson</span><span>Charcuterie et fruits de mer</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>Salt, spices and cooking times</span><span>Charcuterie and seafood</span></div>
         <img src="../images/guide-salaison.jpg" alt="Assiette de charcuterie">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo d’illustration : <a href="https://commons.wikimedia.org/wiki/File:Meat_platter_starter_at_the_White_Hart_Inn,_Moreton,_Essex,_England.jpg">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</p>
         <form class="calc recipe-section">
             <label for="poids">Poids de viande</label>
@@ -141,28 +150,146 @@
         </div>
         <p class="photo-credit">Les recettes en lien gardent leurs propres doses. Autres repères : Meats and Sausages, Taste of Artisan, La Bonne Cuisine française, évous, Noovo Moi et Santé Canada.</p>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo (illustration): <a href="https://commons.wikimedia.org/wiki/File:Meat_platter_starter_at_the_White_Hart_Inn,_Moreton,_Essex,_England.jpg">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons</p>
+        <form class="calc recipe-section">
+            <label for="poids-en">Weight of meat</label>
+            <div><input id="poids-en" type="number" inputmode="decimal" min="0" step="any" value="1000"> g</div>
+            <p>Change the weight: every amount in the next two lists is worked out again.</p>
+        </form>
+        <div class="recipe-section">
+            <h2>Cooked charcuterie</h2>
+            <ul class="doses">
+                <li>
+                    <div><h3><a href="./pate-de-porc.html">Pork pâté</a></h3><p>Pepper <span data-g="2.3">2.3 g</span></p><p><a href="./quatre-epices.html">Quatre-épices</a>, garlic, parsley, port, bay leaf, thyme</p></div>
+                    <div class="dose"><b><span data-g="17">17 g</span></b><span>of salt (1.7%)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./rillettes-de-porc.html">Rillettes</a></h3><p>Peppercorns, garlic, thyme, cloves</p></div>
+                    <div class="dose"><b><span data-g="15-18">15 to 18 g</span></b><span>of salt (1.5 to 1.8%)</span></div>
+                </li>
+                <li>
+                    <div><h3>Country pâté (<span lang="fr">pâté de campagne</span>), terrine</h3><p>Pepper <span data-g="3-5">3 to 5 g</span>, more peppery than our pork pâté</p><p>Quatre-épices, garlic, thyme, bay leaf, cognac</p></div>
+                    <div class="dose"><b><span data-g="15-18">15 to 18 g</span></b><span>of salt (1.5 to 1.8%)</span></div>
+                </li>
+                <li>
+                    <div><h3>Fresh sausage</h3><p>Pepper <span data-g="4">4 g</span></p><p>Garlic, nutmeg, wine</p></div>
+                    <div class="dose"><b><span data-g="18">18 g</span></b><span>of salt (1.8%)</span></div>
+                </li>
+                <li>
+                    <div><h3>Semi-cooked foie gras (<span lang="fr">mi-cuit</span>)</h3><p>Pepper <span data-g="2-3">2 to 3 g</span></p><p>Quatre-épices, sugar, cognac or port</p></div>
+                    <div class="dose"><b><span data-g="12-14">12 to 14 g</span></b><span>of salt (1.2 to 1.4%)</span></div>
+                </li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Dried charcuterie</h2>
+            <ul class="doses">
+                <li>
+                    <div><h3><a href="./saucisson-sans-boyau.html">Dry sausage (saucisson)</a></h3><p>Pepper <span data-g="2.5">2.5 g</span>, sugar <span data-g="5">5 g</span>, granulated garlic <span data-g="5">5 g</span></p><p>Drying: about 3 weeks, 45 to 50% weight loss</p></div>
+                    <div class="dose"><b><span data-g="25">25 g</span></b><span>of salt (2.5%)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./magret-seche.html">Dry-cured duck breast</a></h3><p>Pepper and spices to taste</p><p>Curing: 5 days. Drying: 2 weeks or more, 40% weight loss</p></div>
+                    <div class="dose"><b><span data-g="25">25 g</span></b><span>of salt (2.5%)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./guanciale.html">Guanciale (pork jowl)</a></h3><p>Sugar <span data-g="15">15 g</span></p><p>Pepper, bay leaf, thyme, rosemary to taste</p><p>Curing: 5 days. Drying: 3 to 5 weeks, 35 to 40% weight loss</p></div>
+                    <div class="dose"><b><span data-g="22.5">22.5 g</span></b><span>of salt (2.25%)</span></div>
+                </li>
+                <li>
+                    <div><h3>Coppa</h3><p>Pepper, garlic, bay leaf, juniper, chili to taste</p><p>Curing: 15 days. Drying: 2 to 3 months, 35 to 40% weight loss</p></div>
+                    <div class="dose"><b><span data-g="22.5">22.5 g</span></b><span>of salt (2.25%)</span></div>
+                </li>
+                <li>
+                    <div><h3>Dried pork belly</h3><p>Pepper <span data-g="2">2 g</span>, sugar <span data-g="3.5">3.5 g</span></p><p>Curing: 7 days. Drying: about 6 weeks, 30 to 40% weight loss</p></div>
+                    <div class="dose"><b><span data-g="35">35 g</span></b><span>of salt (3.5%)</span></div>
+                </li>
+                <li>
+                    <div><h3><a href="./gravlax.html">Salmon gravlax</a></h3><p>Dill, pepper, lime, maple syrup</p><p>Freeze it for 24 h first. Curing: 12 to 24 h, up to 48 h at 3%</p></div>
+                    <div class="dose"><b><span data-g="25-30">25 to 30 g</span></b><span>of salt (2.5 to 3%)</span></div>
+                </li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Getting the cure right</h2>
+            <ul class="ing-list">
+                <li>Weigh the salt and the meat on a scale, never by the spoon: coarse salt and fine salt don’t take up the same space.</li>
+                <li>The sum: weight of meat in grams × percentage ÷ 100. For 800 g at 2.5%, you need 800 × 2.5 ÷ 100 = 20 g.</li>
+                <li>Cooked or dried: cooked meat is salted mostly for taste. Dried meat is never cooked, and the salt protects it: don’t go below the amount given.</li>
+                <li>Weight loss is counted from the weight you wrote down when drying started. For a 40% loss, 1 kg must come down to 600 g.</li>
+                <li>For meat that is ground then dried, like saucisson, many recipes use a curing salt with nitrite against botulism. If you use one, follow the maker’s amount exactly and count it in the total salt.</li>
+            </ul>
+        </div>
+        <form class="calc recipe-section">
+            <label for="litres-en">Cooking water</label>
+            <div><input id="litres-en" type="number" inputmode="decimal" min="0" step="any" value="4"> litres</div>
+        </form>
+        <div class="recipe-section" data-for="water">
+            <h2>Salt in the water</h2>
+            <ul class="doses">
+                <li><div><h3>Crabs, lobster, shrimp, whelks</h3><p>Almost as salty as sea water</p></div><div class="dose"><b><span data-g="30">30 g</span></b><span>of salt (30 g per litre)</span></div></li>
+                <li><div><h3>Purging shellfish of sand</h3><p>Clams: 1 to 2 h in cold water</p></div><div class="dose"><b><span data-g="35">35 g</span></b><span>of salt (35 g per litre)</span></div></li>
+                <li><div><h3>Pasta</h3><p>7.5 g if the sauce is already salty, like <a href="./carbonara.html">carbonara</a></p></div><div class="dose"><b><span data-g="7.5-10">7.5 to 10 g</span></b><span>of salt (7.5 to 10 g per litre)</span></div></li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Seafood cooking times</h2>
+            <p>Always count from when the water boils with the seafood in it.</p>
+            <ul class="doses">
+                <li><div><h3>Brown crab (<span lang="fr">tourteau</span>), Dungeness crab</h3><p>Salted water or steam, lid ajar</p><p>That is 7 to 8 min per pound. For 800 g: 13 min. For 1.5 kg: 24 min</p><p>Cook 2 to 3 min longer if the flesh isn’t opaque</p></div><div class="dose"><b>16 min</b><span>per kilo</span></div></li>
+                <li><div><h3>Spider crab</h3><p>Start in cold salted water. 20 min for a medium one</p></div><div class="dose"><b>18 to 25 min</b></div></li>
+                <li><div><h3>Snow crab</h3><p>Start in boiling salted water. Medium size</p></div><div class="dose"><b>10 to 14 min</b></div></li>
+                <li><div><h3>Lobster, 500 g</h3><p>Start in boiling salted water. Add 3 min per extra 500 g</p></div><div class="dose"><b>10 min</b></div></li>
+                <li><div><h3>Langoustines (scampi)</h3><p>Start in boiling salted water. 2 min for small ones, 3 min for large ones</p></div><div class="dose"><b>2 to 3 min</b></div></li>
+                <li><div><h3>Raw shrimp</h3><p>Start in boiling salted water</p></div><div class="dose"><b>2 to 3 min</b></div></li>
+                <li><div><h3>Crayfish</h3><p>Start in boiling salted water</p></div><div class="dose"><b>3 to 4 min</b></div></li>
+                <li><div><h3>Whelks</h3><p>Start in cold salted water. Let them cool in the water</p></div><div class="dose"><b>20 to 25 min</b></div></li>
+                <li><div><h3>Periwinkles</h3><p>Start in cold salted water. Let them cool slightly in the water</p></div><div class="dose"><b>1 to 2 min</b></div></li>
+                <li><div><h3>Clams</h3><p>Covered, with a splash of white wine, no salt</p></div><div class="dose"><b>2 to 4 min</b></div></li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Checking it is cooked</h2>
+            <ul class="ing-list">
+                <li>Crustaceans: the flesh must be opaque, at 74 °C (165 °F) in the centre.</li>
+                <li>Shellfish: throw away any that stay closed after cooking.</li>
+                <li>Ground pork (sausage): at least 71 °C (160 °F) in the centre.</li>
+                <li>Pâté in a terrine: 75 °C (167 °F) in the centre. Take it out of the oven at around 72 °C, as the temperature keeps rising.</li>
+                <li>Cool shrimp, langoustines and crabs quickly in very cold water to stop the cooking.</li>
+            </ul>
+        </div>
+        <p class="photo-credit">The linked recipes keep their own amounts. Other references: Meats and Sausages, Taste of Artisan, La Bonne Cuisine française, évous, Noovo Moi and Health Canada.</p>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
     <script>
-        // Every data-g is grams per kilo of meat, or per litre of water: multiply by what was typed
-        const nice = n => (n < 100 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString('fr');
-        function link(input, doses, unit) {
-            const update = () => {
-                const amount = input.valueAsNumber / unit;
-                for (const d of doses)
-                    d.textContent = amount >= 0 ? d.dataset.g.split('-').map(g => nice(g * amount)).join(' à ') + ' g' : '–';
+        // Every data-g is grams per kilo of meat, or per litre of water: multiply by what was typed.
+        // The page holds the guide in both languages, so each number box has a twin that follows it.
+        const nice = (n, lang) => (n < 100 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString(lang);
+        function link(inputs, doses, unit) {
+            const update = value => {
+                const amount = value === '' ? NaN : value / unit;
+                for (const d of doses) {
+                    const lang = d.closest('[data-lang]').lang;
+                    d.textContent = amount >= 0
+                        ? d.dataset.g.split('-').map(g => nice(g * amount, lang)).join(lang === 'fr' ? ' à ' : ' to ') + ' g' : '–';
+                }
             };
-            input.addEventListener('input', update);
+            const set = value => { inputs.forEach(input => { if (input.value !== value) input.value = value; }); update(value); };
             // Tapping the box empties it, ready to type; leaving it empty brings the last number back
-            let last = input.value;
-            input.addEventListener('focus', () => { last = input.value || last; input.value = ''; });
-            input.addEventListener('blur', () => { if (!input.value) { input.value = last; update(); } });
-            input.form.addEventListener('submit', e => { e.preventDefault(); input.blur(); });
-            update();
+            let last = inputs[0].value;
+            for (const input of inputs) {
+                input.addEventListener('input', () => set(input.value));
+                input.addEventListener('focus', () => { last = input.value || last; input.value = ''; });
+                input.addEventListener('blur', () => { if (!input.value) set(last); });
+                input.form.addEventListener('submit', e => { e.preventDefault(); input.blur(); });
+            }
+            update(last);
         }
         const water = [...document.querySelectorAll('[data-for="water"] [data-g]')];
         const meat = [...document.querySelectorAll('[data-g]')].filter(d => !water.includes(d));
-        link(document.getElementById('poids'), meat, 1000);
-        link(document.getElementById('litres'), water, 1);
+        link(document.querySelectorAll('#poids, #poids-en'), meat, 1000);
+        link(document.querySelectorAll('#litres, #litres-en'), water, 1);
     </script>
 </body>
 </html>

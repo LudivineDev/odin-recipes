@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Red Lentil Soup</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Red Lentil Soup</h1>
-        <div class="meta"><span>45 min</span><span>Soup</span></div>
+        <h1 data-lang="en" lang="en">Red Lentil Soup</h1>
+        <h1 data-lang="fr" lang="fr">Soupe de lentilles corail</h1>
+        <div class="meta" data-lang="en" lang="en"><span>45 min</span><span>Soup</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>45 min</span><span>Soupe</span></div>
         <img src="../images/red-lentil-soup.jpg.webp" alt="Red lentil soup in a bowl">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <p>Based on a Turkish lentil soup (mercimek çorbası): light, spicy and a bold red color. Half the soup is puréed for a balance between chunky and smooth, and a squeeze of lemon brightens the cumin and chile. Serves 4. Adapted from Melissa Clark, NYT Cooking.</p>
         </div>
@@ -47,6 +56,38 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <p>D’après une soupe turque aux lentilles (mercimek çorbası) : légère, épicée et d’un beau rouge vif. La moitié de la soupe est mixée, pour un équilibre entre morceaux et velouté, et un trait de citron réveille le cumin et le piment. Pour 4 personnes. Adaptée de Melissa Clark, NYT Cooking.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>3 c. à soupe d’huile d’olive, et un peu plus pour servir</li>
+                <li>1 gros oignon, haché</li>
+                <li>2 gousses d’ail, hachées</li>
+                <li>1 c. à soupe de concentré de tomate</li>
+                <li>1 c. à café de cumin moulu</li>
+                <li>Sel et poivre noir</li>
+                <li>Une pincée de piment en poudre ou de Cayenne, et un peu plus au goût</li>
+                <li>1 quart (environ 950 ml) de bouillon de poulet ou de légumes</li>
+                <li>1 tasse de lentilles corail</li>
+                <li>1 grosse carotte, épluchée et coupée en dés</li>
+                <li>Le jus de ½ citron, ou plus au goût</li>
+                <li>3 c. à soupe de coriandre fraîche hachée</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Dans une grande casserole, faites chauffer 3 c. à soupe d’huile à feu vif jusqu’à ce qu’elle soit bien chaude et brillante. Ajoutez l’oignon et l’ail et faites-les dorer, environ 4 minutes.</li>
+                <li>Ajoutez le concentré de tomate, le cumin, ¼ c. à café de sel, autant de poivre noir, et le piment en poudre. Faites revenir encore 2 minutes.</li>
+                <li>Ajoutez le bouillon, 2 tasses d’eau, les lentilles et la carotte. Portez à frémissement, puis couvrez à moitié et baissez à feu moyen-doux. Laissez mijoter jusqu’à ce que les lentilles soient tendres, environ 30 minutes. Goûtez et salez si besoin.</li>
+                <li>Avec un mixeur plongeant, un blender ou un robot, mixez la moitié de la soupe, puis remettez-la dans la casserole. Il doit rester des morceaux.</li>
+                <li>Réchauffez si besoin, puis ajoutez le jus de citron et la coriandre. Servez avec un filet de bonne huile d’olive et, si vous aimez, un peu de piment en poudre.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

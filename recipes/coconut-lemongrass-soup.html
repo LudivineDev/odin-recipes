@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Coconut Lemongrass Soup</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Coconut Lemongrass Soup</h1>
-        <div class="meta"><span>30 min</span><span>Serves 8</span><span>Soup · Thai</span></div>
+        <h1 data-lang="en" lang="en">Coconut Lemongrass Soup</h1>
+        <h1 data-lang="fr" lang="fr">Soupe coco et citronnelle</h1>
+        <div class="meta" data-lang="en" lang="en"><span>30 min</span><span>Serves 8</span><span>Soup · Thai</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>30 min</span><span>8 personnes</span><span>Soupe · Thaï</span></div>
         <img src="../images/coconut-lemongrass-soup.jpg" alt="Coconut soup with mushrooms and fresh cilantro">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4711943668--Tom_kha_gai.jpg">Evan Joshua Swigart</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingredients</h2>
@@ -47,6 +56,38 @@
         </div>
         <p class="photo-credit">Recipe adapted from <a href="https://www.allrecipes.com/recipe/146035/the-best-thai-coconut-soup/">Allrecipes</a></p>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Flickr_preppybyday_4711943668--Tom_kha_gai.jpg">Evan Joshua Swigart</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>1 c. à soupe d’huile végétale</li>
+                <li>2 c. à soupe de gingembre frais râpé</li>
+                <li>2 c. à café de pâte de curry rouge</li>
+                <li>1 tige de citronnelle, hachée</li>
+                <li>4 tasses de bouillon de poulet</li>
+                <li>3 c. à soupe de sauce de poisson</li>
+                <li>1 c. à soupe de cassonade blonde</li>
+                <li>3 boîtes (13,5 oz, ou 400 ml, chacune) de lait de coco</li>
+                <li>1/2 livre de shiitakés frais, émincés</li>
+                <li>1 livre de crevettes moyennes, décortiquées et déveinées</li>
+                <li>2 c. à soupe de jus de citron vert frais</li>
+                <li>Sel, au goût</li>
+                <li>1/4 tasse de coriandre fraîche hachée</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Faites chauffer l’huile dans une grande casserole à feu moyen. Faites revenir le gingembre, la pâte de curry et la citronnelle 1 minute, en remuant.</li>
+                <li>Versez doucement le bouillon de poulet, puis la sauce de poisson et la cassonade. Laissez mijoter 15 minutes à feu doux.</li>
+                <li>Ajoutez le lait de coco et les champignons. Faites cuire, en remuant, jusqu’à ce que les champignons soient tendres, environ 5 minutes.</li>
+                <li>Ajoutez les crevettes et faites-les cuire jusqu’à ce qu’elles ne soient plus translucides, environ 5 minutes.</li>
+                <li>Ajoutez le jus de citron vert, salez et parsemez de coriandre.</li>
+            </ol>
+        </div>
+        <p class="photo-credit">Recette adaptée d’<a href="https://www.allrecipes.com/recipe/146035/the-best-thai-coconut-soup/">Allrecipes</a></p>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

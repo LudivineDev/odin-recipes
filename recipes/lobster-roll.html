@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Lobster Roll Recipe</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Lobster Roll</h1>
-        <div class="meta"><span>20 min</span><span>Main · Seafood</span></div>
+        <h1 data-lang="en" lang="en">Lobster Roll</h1>
+        <h1 data-lang="fr" lang="fr">Lobster roll (guédille au homard)</h1>
+        <div class="meta" data-lang="en" lang="en"><span>20 min</span><span>Main · Seafood</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>20 min</span><span>Plat · Fruits de mer</span></div>
         <img src="../images/New-England-Lobster-Rolls-243-scaled.jpg.webp" alt="Lobster roll served on a plate">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -44,6 +53,35 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>1 lb (450 g) de chair de homard, en gros morceaux</li>
+                <li>3 c. à soupe (45 ml) de mayonnaise</li>
+                <li>2 c. à soupe de céleri en petits dés</li>
+                <li>1 c. à soupe de ciboulette fraîche hachée</li>
+                <li>1 c. à café d’estragon frais haché</li>
+                <li>1 c. à café (5 ml) de moutarde à l’ancienne</li>
+                <li>1 c. à café (5 ml) de jus de citron</li>
+                <li>1 pincée de piment de Cayenne</li>
+                <li>8 pains à hot-dog</li>
+                <li>3 c. à soupe (40 g) de beurre mou</li>
+                <li>8 feuilles de laitue Boston</li>
+                <li>Mayonnaise, au goût</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Dans un bol, mélangez délicatement tous les ingrédients de la garniture au homard. Salez légèrement. Gardez au réfrigérateur jusqu’au moment de servir.</li>
+                <li>Beurrez l’extérieur des pains à hot-dog.</li>
+                <li>Dans une poêle antiadhésive à feu moyen-vif, faites dorer les pains des deux côtés.</li>
+                <li>Sur un plan de travail, tartinez l’intérieur des pains de mayonnaise, ajoutez les feuilles de laitue et garnissez généreusement de homard.</li>
+                <li>Servez aussitôt. Délicieux avec des rondelles d’oignon frites à la bière.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

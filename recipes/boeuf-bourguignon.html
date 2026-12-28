@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Boeuf Bourguignon</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Boeuf Bourguignon</h1>
-        <div class="meta"><span>25 min prep</span><span>3 hr cook</span><span>Main · Beef</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Boeuf Bourguignon</h1>
+        <h1 data-lang="en" lang="en">Beef Bourguignon</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>25 min de préparation</span><span>3 h de cuisson</span><span>Plat · Bœuf</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>25 min prep</span><span>3 hr cook</span><span>Main · Beef</span></div>
         <img src="../images/boeuf bourguignon.jpg" alt="boeuf bourguignon">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <h2>Ingrédients pour 4 personnes</h2>
             <ul class="ing-list">
@@ -65,6 +74,56 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <h2>Ingredients for 4 people</h2>
+            <ul class="ing-list">
+                <li>1 kg (2.2 lb) stewing beef (chuck roast, blade roast or cheek), cut into large cubes (<span lang="fr">paleron, joue ou gîte</span>)</li>
+                <li>200 g (0.44 lb) smoked bacon lardons, cut into cubes</li>
+                <li>3 carrots, peeled</li>
+                <li>300 g (0.66 lb) button mushrooms, cleaned (cremini)</li>
+                <li>300 g (0.66 lb) pearl onions, peeled</li>
+                <li>2 garlic cloves, peeled, germ removed, crushed</li>
+                <li>3 tbsp flour</li>
+                <li>400 ml red wine (Burgundy if possible)</li>
+                <li>1 bouquet garni (thyme, bay leaf, parsley stems)</li>
+                <li>1 litre beef stock (or chicken stock)</li>
+                <li>Zest of 1 orange</li>
+                <li>20 g (0.7 oz) dark chocolate, chopped</li>
+                <li>Olive oil</li>
+                <li>Fine salt and freshly ground pepper</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <h3>Step 1 - Cooking the meat</h3>
+            <ol class="step-list">
+                <li>Pour a drizzle of olive oil into a Dutch oven. Add the pieces of beef and season with salt and pepper.</li>
+                <li>Brown for 6 to 8 minutes over medium heat, turning regularly. Don’t pile up the meat, so every piece browns well. Work in batches if needed.</li>
+                <li>Set the meat aside on a plate.</li>
+            </ol>
+            <h3>Step 2 - The vegetables</h3>
+            <ol class="step-list">
+                <li>Cut the carrots into slices 1 cm thick.</li>
+                <li>Cut the mushrooms into quarters.</li>
+                <li>In the same pot, add the lardons, carrots, mushrooms, pearl onions and garlic. Add a drizzle of olive oil and cook for 4 minutes over medium heat, stirring with a spatula.</li>
+            </ol>
+            <h3>Step 3 - Cooking the vegetables</h3>
+            <ol class="step-list">
+                <li>Sprinkle the flour over the vegetables and stir well (this is called “<span lang="fr">singer</span>”).</li>
+                <li>Add the wine, bouquet garni and stock. Stir and simmer for 15 minutes over low heat.</li>
+            </ol>
+            <h3>Step 4 - The meat and the sauce</h3>
+            <ol class="step-list">
+                <li>Put the meat back in the pot. Cover and simmer for 2h to 2h30 over low heat, adding a little stock or water if needed.</li>
+                <li>When the meat is meltingly tender, add the grated orange zest and dark chocolate. Stir to bind the sauce.</li>
+            </ol>
+            <h3>Step 5 - Serving</h3>
+            <ol class="step-list">
+                <li>Serve the bourguignon hot, with steamed potatoes, a vegetable purée or fresh tagliatelle.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

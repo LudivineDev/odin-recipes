@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Vegetarian Lasagna</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Vegetarian Lasagna</h1>
-        <div class="meta"><span>1.5 hr</span><span>Main · Vegetarian</span></div>
+        <h1 data-lang="en" lang="en">Vegetarian Lasagna</h1>
+        <h1 data-lang="fr" lang="fr">Lasagnes végétariennes</h1>
+        <div class="meta" data-lang="en" lang="en"><span>1.5 hr</span><span>Main · Vegetarian</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>1 h 30</span><span>Plat · Végétarien</span></div>
         <img src="../images/Vegetarian-Lasagna-1.jpg" alt="vegetarian lasagna">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <h3>For the roasted vegetables:</h3>
@@ -90,6 +99,81 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <h3>Pour les légumes rôtis :</h3>
+            <ul class="ing-list">
+                <li>2 courgettes moyennes, en demi-rondelles</li>
+                <li>2 carottes moyennes, en fines rondelles</li>
+                <li>1 poivron rouge, en morceaux</li>
+                <li>1 poivron jaune, en morceaux</li>
+                <li>1 petite aubergine, en dés</li>
+                <li>1 oignon moyen, émincé</li>
+                <li>3 c. à soupe d’huile d’olive</li>
+                <li>Sel et poivre</li>
+                <li>1 c. à café d’origan séché (ou d’herbes italiennes)</li>
+            </ul>
+            <h3>Pour la sauce tomate :</h3>
+            <ul class="ing-list">
+                <li>2 c. à soupe d’huile d’olive</li>
+                <li>3 gousses d’ail, hachées</li>
+                <li>1 grande boîte (28 oz / 800 g) de tomates concassées</li>
+                <li>2 c. à soupe de concentré de tomate</li>
+                <li>1 c. à café de sucre (facultatif, contre l’acidité)</li>
+                <li>1 c. à café de basilic ou d’origan séché</li>
+                <li>Sel et poivre</li>
+            </ul>
+            <h3>Pour la béchamel (sauce blanche) :</h3>
+            <ul class="ing-list">
+                <li>4 c. à soupe de beurre</li>
+                <li>4 c. à soupe de farine</li>
+                <li>4 tasses de lait (tiède)</li>
+                <li>1 pincée de muscade (facultatif)</li>
+                <li>Sel et poivre</li>
+            </ul>
+            <h3>Pour le montage :</h3>
+            <ul class="ing-list">
+                <li>12 feuilles de lasagne (précuites ou sans précuisson)</li>
+                <li>2 tasses de mozzarella râpée</li>
+                <li>1 tasse de parmesan râpé</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <h3>1. Rôtir les légumes</h3>
+            <ol class="step-list">
+                <li>Préchauffez le four à 400°F (200°C).</li>
+                <li>Mélangez les courgettes, les carottes, les poivrons, l’aubergine et l’oignon avec l’huile d’olive, le sel, le poivre et l’origan.</li>
+                <li>Étalez sur une plaque et faites rôtir 20–25 minutes, jusqu’à ce que les légumes soient tendres et légèrement caramélisés.</li>
+            </ol>
+            <h3>2. Préparer la sauce tomate</h3>
+            <ol class="step-list">
+                <li>Faites chauffer l’huile d’olive dans une casserole. Ajoutez l’ail et faites-le revenir 1 min.</li>
+                <li>Ajoutez les tomates concassées, le concentré de tomate, les herbes et le sucre (si vous en mettez).</li>
+                <li>Laissez mijoter sans couvercle 15-20 minutes. Assaisonnez selon votre goût.</li>
+            </ol>
+            <h3>3. Préparer la béchamel</h3>
+            <ol class="step-list">
+                <li>Dans une casserole, faites fondre le beurre. Ajoutez la farine au fouet et faites cuire 1 min.</li>
+                <li>Versez le lait tiède petit à petit, en fouettant sans arrêt, jusqu’à ce que la sauce soit lisse et épaisse (environ 8 min).</li>
+                <li>Assaisonnez de sel, de poivre et de muscade.</li>
+            </ol>
+            <h3>4. Monter les lasagnes</h3>
+            <ol class="step-list">
+                <li>Graissez un plat à four de 9x13 pouces (environ 23x33 cm).</li>
+                <li>Étalez une fine couche de sauce tomate au fond.</li>
+                <li>Superposez pâtes → légumes rôtis → sauce tomate → béchamel → un peu de fromage.</li>
+                <li>Recommencez jusqu’à épuisement des ingrédients, en finissant par la béchamel et une généreuse couche de mozzarella et de parmesan.</li>
+            </ol>
+            <h3>5. Cuire</h3>
+            <ol class="step-list">
+                <li>Couvrez de papier d’aluminium et enfournez à 375°F (190°C) pendant 30 minutes.</li>
+                <li>Retirez le papier d’aluminium et poursuivez 15 minutes, jusqu’à ce que ce soit doré et bouillonnant.</li>
+                <li>Laissez reposer 10 minutes avant de couper.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

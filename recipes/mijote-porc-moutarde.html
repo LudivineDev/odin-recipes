@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Mijoté de porc à la moutarde</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Mijoté de porc à la moutarde</h1>
-        <div class="meta"><span>30 min prep</span><span>2 hr cook</span><span>Main · Pork</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Mijoté de porc à la moutarde</h1>
+        <h1 data-lang="en" lang="en">Pork Stew with Mustard</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>30 min de préparation</span><span>2 h de cuisson</span><span>Plat · Porc</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>30 min prep</span><span>2 hr cook</span><span>Main · Pork</span></div>
         <img src="../images/mijote-porc-moutarde.jpg.webp" alt="Mijoté de porc à la moutarde">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <p>Un mijoté réconfortant de porc à la moutarde, servi avec des pommes de terre ou des pâtes fraîches. Pour 6 à 8 portions. Recette de Frédéric Gagnon, Mordu (Radio-Canada).</p>
         </div>
@@ -68,6 +77,59 @@
             </ul>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <p>A comforting pork and mustard stew, served with potatoes or fresh pasta. Serves 6 to 8. Recipe by Frédéric Gagnon, Mordu (Radio-Canada).</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <h3>For the stew</h3>
+            <ul class="ing-list">
+                <li>1.5 kg (3 lb) pork shoulder, cut into 2.5 cm (1 in) cubes</li>
+                <li>Salt and freshly ground pepper, to taste</li>
+                <li>Vegetable oil, as needed</li>
+                <li>250 ml (1 cup) cider or apple juice, divided</li>
+                <li>1 large onion, peeled and cut into 8 wedges</li>
+                <li>1 large carrot, peeled and cut into 3 large pieces</li>
+                <li>2 garlic cloves, roughly chopped</li>
+                <li>60 ml (¼ cup) all-purpose flour</li>
+                <li>500 ml (2 cups) chicken stock or water</li>
+                <li>2 bay leaves</li>
+                <li>30 ml (2 tbsp) mustard powder</li>
+            </ul>
+            <h3>To serve</h3>
+            <ul class="ing-list">
+                <li>45 ml (3 tbsp) Dijon mustard, or more to taste</li>
+                <li>1 large apple, diced (optional)</li>
+                <li>60 ml (¼ cup) dry smoked sausage, finely diced (optional)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <h3>The stew</h3>
+            <ol class="step-list">
+                <li>Season the pork cubes generously with salt and pepper.</li>
+                <li>In a hot pot over medium heat, brown the meat in a little vegetable oil. Cook the pork in several small batches, so it colours nicely. Set the meat aside in a bowl.</li>
+                <li>Deglaze the pot with about 60 ml (¼ cup) of cider or apple juice. Scrape the bottom with a wooden spoon to loosen the browned bits.</li>
+                <li>Put the onion, carrot and garlic in the pot. Over medium heat, sweat the onion for 2 to 3 minutes, until it starts to soften.</li>
+                <li>Return the meat to the pot and sprinkle the flour evenly over the pork. Stir to coat everything.</li>
+                <li>Pour the rest of the cider and the chicken stock into the pot. Add the bay leaves and mustard powder. Stir well and, still stirring, bring to a boil.</li>
+                <li>Turn the heat down to low. Cook the meat for 80 to 90 minutes, or until it is tender but doesn’t fall apart too easily.</li>
+                <li>Once the meat is cooked, remove the pieces of carrot and the bay leaves.</li>
+            </ol>
+            <h3>Serving</h3>
+            <ol class="step-list">
+                <li>Just before serving, add the Dijon mustard and stir the stew well. Serve with pieces of apple and diced smoked sausage.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Tips</h2>
+            <ul class="ing-list">
+                <li>You can finish cooking the stew in the oven at 175 °C (350 °F). Check it after 1 hour 15 minutes, so the meat doesn’t overcook.</li>
+                <li>The stew freezes well.</li>
+            </ul>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

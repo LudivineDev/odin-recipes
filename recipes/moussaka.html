@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Moussaka</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Moussaka</h1>
-        <div class="meta"><span>45 min prep</span><span>60 min cook</span><span>Main · Greek</span></div>
+        <h1 data-lang="en" lang="en">Moussaka</h1>
+        <h1 data-lang="fr" lang="fr">Moussaka</h1>
+        <div class="meta" data-lang="en" lang="en"><span>45 min prep</span><span>60 min cook</span><span>Main · Greek</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>45 min de préparation</span><span>60 min de cuisson</span><span>Plat · Grec</span></div>
         <img src="../images/moussaka.jpg" alt="A slice of moussaka showing layers of potato, eggplant, meat sauce, and béchamel">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: Key West Wedding Photography, CC BY 2.0, via Wikimedia Commons</p>
         <div class="recipe-section">
             <p>The very best traditional Greek moussaka. Imagine layers of juicy beef mince, sweet eggplants, and creamy béchamel sauce baked to perfection! Yield: 8 pieces.</p>
@@ -85,6 +94,76 @@
             </ul>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : Key West Wedding Photography, CC BY 2.0, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <p>La meilleure des moussakas grecques traditionnelles : des couches de bœuf haché juteux, d’aubergines fondantes et de béchamel crémeuse, gratinées à la perfection ! Pour 8 parts.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingrédients de base</h2>
+            <ul class="ing-list">
+                <li>6 aubergines</li>
+                <li>5 pommes de terre (facultatif) — toute pomme de terre farineuse convient, par exemple Russet, Yukon Gold ou Netted Gem</li>
+                <li>Huile végétale, pour frire les aubergines</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Sauce à la viande</h2>
+            <ul class="ing-list">
+                <li>750g de bœuf ou d’agneau haché (1,65 lb)</li>
+                <li>2 oignons rouges, hachés</li>
+                <li>2 gousses d’ail, hachées</li>
+                <li>1 boîte de tomates concassées (400g / 0,88 lb)</li>
+                <li>2 c. à soupe de concentré de tomate</li>
+                <li>1 c. à café de sucre</li>
+                <li>1 verre de vin rouge</li>
+                <li>Une pincée de sel de mer et de poivre noir fraîchement moulu</li>
+                <li>1 feuille de laurier</li>
+                <li>3–4 clous de girofle entiers (facultatif)</li>
+                <li>Une pincée de cannelle, ou un bâton de cannelle</li>
+                <li>¼ tasse d’huile d’olive</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Sauce béchamel</h2>
+            <ul class="ing-list">
+                <li>900ml de lait (31 fl.oz)</li>
+                <li>120g de beurre (4 oz)</li>
+                <li>120g de farine (4 oz)</li>
+                <li>Une pincée de muscade</li>
+                <li>2 jaunes d’œufs</li>
+                <li>100g de Parmigiano-Reggiano, de Kefalotyri ou de votre fromage à pâte dure préféré (3,5 oz)</li>
+                <li>Sel, au goût</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Retirez le pédoncule des aubergines et coupez-les en tranches de 1cm d’épaisseur. Salez-les et laissez-les dans une passoire environ une demi-heure.</li>
+                <li>Rincez les aubergines à grande eau et pressez-les avec les mains pour retirer l’excès d’eau. Séchez-les et faites-les frire dans beaucoup d’huile jusqu’à ce qu’elles soient bien dorées, puis égouttez-les sur du papier absorbant. (Version plus légère : arrosez d’un filet d’huile d’olive et passez au four 20 minutes au lieu de frire.)</li>
+                <li>Si vous mettez des pommes de terre, coupez-les en rondelles de 0,5–1cm, de la même épaisseur que les aubergines, et faites-les frire ou cuire au four de la même façon. Salez et réservez.</li>
+                <li>Pour la sauce à la viande, faites chauffer l’huile d’olive dans une grande poêle à feu moyen-vif. Ajoutez les oignons et faites-les revenir jusqu’à ce qu’ils soient tendres et légèrement colorés.</li>
+                <li>Ajoutez la viande hachée en l’émiettant avec une cuillère en bois. Quand elle commence à dorer, ajoutez l’ail et le concentré de tomate, et faites revenir jusqu’à ce que l’ail soit tendre.</li>
+                <li>Versez le vin rouge pour déglacer et laissez-le s’évaporer. Ajoutez les tomates en boîte, le sucre, la cannelle, le laurier, les clous de girofle et une bonne pincée de sel et de poivre.</li>
+                <li>Portez à ébullition, puis baissez le feu et laissez mijoter à couvert environ 30 minutes, ou jusqu’à ce que presque tout le jus se soit évaporé. Réservez.</li>
+                <li>Pour la béchamel, faites fondre le beurre dans une grande casserole à feu doux-moyen. Ajoutez la farine en fouettant sans arrêt pour former une pâte. Versez le lait tiède en filet, en fouettant toujours, pour éviter les grumeaux. Si besoin, continuez à remuer à feu doux jusqu’à obtenir une crème épaisse.</li>
+                <li>Retirez du feu et ajoutez les jaunes d’œufs, le sel, le poivre, une pincée de muscade et presque tout le fromage râpé, en gardant un peu pour le dessus. Fouettez vite pour que les œufs ne cuisent pas. Mélangez une cuillerée de béchamel à la sauce à la viande, puis réservez la béchamel.</li>
+                <li>Beurrez un grand plat à four (environ 20x30cm/8x12in, 8cm/3in de profondeur). Disposez les pommes de terre (si vous en mettez), puis la moitié des aubergines. Étalez la sauce à la viande dessus, sans le laurier ni les clous de girofle.</li>
+                <li>Ajoutez une deuxième couche d’aubergines, puis versez toute la béchamel et lissez à la spatule. Parsemez du reste du fromage.</li>
+                <li>Préchauffez le four à 180°C (350°F) et faites cuire environ 60 minutes, jusqu’à ce que le dessus soit bien doré.</li>
+                <li>Laissez la moussaka tiédir avant de la couper, pour que la béchamel ne coule pas. Servez avec une salade grecque et un verre de vin.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Conseils</h2>
+            <ul class="ing-list">
+                <li>Cuire et réchauffer : faites cuire, laissez refroidir, emballez et mettez au réfrigérateur ; réchauffez 30 minutes à 150°C/300°F avant de servir.</li>
+                <li>Préparer à l’avance : emballez la moussaka crue et mettez-la au réfrigérateur, puis faites-la cuire comme indiqué le jour même.</li>
+                <li>Congeler crue : emballez et congelez bien à plat (pour que la béchamel ne bouge pas), jusqu’à un mois ; faites cuire encore congelée à 180°C/350°F environ 1 heure 30 minutes.</li>
+                <li>Servez avec une salade grecque, du tzatziki ou du pain croustillant.</li>
+            </ul>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

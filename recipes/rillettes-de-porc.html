@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Rillettes de Porc</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Rillettes de Porc</h1>
-        <div class="meta"><span>3 hr cook</span><span>12 hr rest</span><span>Appetizer · Charcuterie</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Rillettes de Porc</h1>
+        <h1 data-lang="en" lang="en">Pork Rillettes</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>3 h de cuisson</span><span>12 h de repos</span><span>Entrée · Charcuterie</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>3 hr cook</span><span>12 hr rest</span><span>Appetizer · Charcuterie</span></div>
         <img src="../images/rillettes-de-porc.jpg" alt="Rillettes served in a jar">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo: Nikchick, CC BY-SA 2.0, via Wikimedia Commons</p>
         <div class="recipe-section">
             <p>Un classique de charcuterie maison : du porc confit tout doucement dans sa graisse jusqu'à devenir fondant, puis effiloché et tassé en pots. Se déguste bien froid, sur une tranche de pain grillé.</p>
@@ -49,6 +58,40 @@
             <p>Pour une autre quantité : <a href="./guide-salaison.html">guide de salaison</a></p>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo: Nikchick, CC BY-SA 2.0, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <p>A homemade charcuterie classic: pork cooked very slowly in its own fat until meltingly tender, then shredded and packed into jars. Best cold, on a slice of toast.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingredients (for 4 people)</h2>
+            <ul class="ing-list">
+                <li>250 g (0.55 lb) pork belly</li>
+                <li>250 g (0.55 lb) pork shoulder</li>
+                <li>300 g (0.66 lb) lard (or half lard, half duck fat, for more flavour)</li>
+                <li>3 garlic cloves</li>
+                <li>3 sprigs of thyme</li>
+                <li>1 tsp peppercorns</li>
+                <li>2 whole cloves</li>
+                <li>Salt, about 15 to 18 g per kilo of meat (7 to 8 g per lb)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Cut the meat into large cubes.</li>
+                <li>Heat the lard in a cast-iron pot with the garlic, thyme, peppercorns and cloves for a few minutes.</li>
+                <li>Add the meat and salt, cover, and cook very gently — over very low heat on the stove for about 4 hours, or in the oven at 160°C (320°F) for about 3 hours — until the meat is meltingly tender.</li>
+                <li>Drain, separating the meat from the fat, then let cool for about 30 minutes.</li>
+                <li>Shred the meat with a fork or by hand, removing the bones and rind.</li>
+                <li>Pack the shredded meat into jars, then cover with the reserved fat.</li>
+                <li>Let cool completely, then refrigerate for at least 12 hours before eating. Keeps for about 10 days in the refrigerator (more than a month in sterilized jars).</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <p>For another amount: <a href="./guide-salaison.html">curing guide</a></p>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

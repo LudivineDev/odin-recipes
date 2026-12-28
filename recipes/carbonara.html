@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Carbonara aux œufs entiers</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Carbonara aux œufs entiers</h1>
-        <div class="meta"><span>25 min</span><span>4 personnes</span><span>Plat</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Carbonara aux œufs entiers</h1>
+        <h1 data-lang="en" lang="en">Whole-egg Carbonara</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>25 min</span><span>4 personnes</span><span>Plat</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>25 min</span><span>Serves 4</span><span>Main</span></div>
         <img src="../images/carbonara.jpg" alt="Spaghetti alla carbonara dans une assiette creuse">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo d’illustration : <a href="https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg">Luca Nebuloni</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingrédients</h2>
@@ -44,6 +53,35 @@
         </div>
         <p class="photo-credit">Adapté de la carbonara 2023 de Vincenzo, avec des œufs entiers</p>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo (illustration): <a href="https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg">Luca Nebuloni</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>400 g (0.88 lb) thick spaghetti</li>
+                <li>200 g (0.44 lb) <a href="./guanciale.html">guanciale</a> (cured pork jowl, <span lang="fr">joue de porc séchée</span>), or plain salt-cured pork belly if you have none</li>
+                <li>3 large whole eggs</li>
+                <li>120 g (0.26 lb) finely grated pecorino romano, or parmesan, plus a little more to serve</li>
+                <li>2 garlic cloves, chopped (optional)</li>
+                <li>Plenty of freshly ground black pepper</li>
+                <li>30 g salt for 4 l of cooking water (the guanciale and pecorino are already salty)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Cut the guanciale into thin strips. Brown it over medium-low heat in a large pan, without oil, until crisp. Put it on paper towels and keep the fat in the pan.</li>
+                <li>Bring about 4 l of water to a boil in a large pot. Add the salt, then the spaghetti, and cook until al dente (about 13 minutes, or as the package says).</li>
+                <li>Beat the whole eggs with a fork and plenty of pepper. Add the pecorino little by little, until you have a thick cream.</li>
+                <li>Put the pan back over medium-low heat. If you use garlic, cook it for 1 minute in the fat.</li>
+                <li>Set aside a large cup of cooking water. With tongs, move the pasta to the pan, add a little of that water and toss.</li>
+                <li>Keep the pot of hot water on the heat and set the pan on top: the steam is enough to cook the sauce gently, without scrambling the eggs.</li>
+                <li>Add a handful of guanciale and the egg cream. Stir without stopping, with a little cooking water at a time, until the sauce is creamy.</li>
+                <li>Serve right away, with the sauce left in the pan, pecorino, the rest of the guanciale and plenty of pepper.</li>
+            </ol>
+        </div>
+        <p class="photo-credit">Adapted from Vincenzo’s 2023 carbonara, with whole eggs</p>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

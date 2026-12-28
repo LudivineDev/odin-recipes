@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Pizza Dough Recipe</title>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Pizza Dough</h1>
-        <div class="meta"><span>6 hr</span><span>Bread &amp; Dough</span></div>
+        <h1 data-lang="en" lang="en">Pizza Dough</h1>
+        <h1 data-lang="fr" lang="fr">Pâte à pizza</h1>
+        <div class="meta" data-lang="en" lang="en"><span>6 hr</span><span>Bread &amp; Dough</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>6 h</span><span>Pain et pâtes</span></div>
         <img src="../images/overnight-thin-crust-pizza-dough-1x1-9193-1.webp" alt="Pizza Dough">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -44,6 +53,35 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>500g (1,1 lb) de farine</li>
+                <li>350g (0,77 lb) d’eau</li>
+                <li>10g de sel</li>
+                <li>1g de levure</li>
+                <li>500 °F (260 °C), 7 min</li>
+                <li>Sous le gril, 2/3 min</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Hydrater la levure : versez 350 grammes d’eau entre 90 °F et 95 °F (32 °C à 35 °C) dans un récipient. Mettez 1 gramme (½ c. à café) de levure dans un autre petit récipient. Ajoutez à la levure environ 3 cuillères à soupe de l’eau entre 90 °F et 95 °F (32 °C à 35 °C) et réservez.</li>
+                <li>Autolyse : mélangez les 500 grammes de farine et le reste de l’eau entre 90 °F et 95 °F (32 °C à 35 °C) dans un bac rond de 12 quarts (environ 11 litres). Mélangez à la main, juste assez pour incorporer. Couvrez et laissez reposer 20 à 30 minutes.</li>
+                <li>Mélanger : répartissez les 10 grammes de sel sur la pâte. Remuez la levure avec le doigt, puis versez-la sur la pâte. Avec un petit morceau de pâte, essuyez ce qui reste de levure dans le récipient, puis remettez-le dans le bac.</li>
+                <li>Mélangez à la main, en la mouillant avant pour que la pâte ne colle pas. (Vous pouvez la remouiller trois ou quatre fois pendant le mélange.)</li>
+                <li>Glissez la main sous la pâte et prenez-en environ un quart. Étirez-le doucement et rabattez-le par-dessus, de l’autre côté. Recommencez trois fois avec le reste de la pâte, jusqu’à ce que le sel et la levure soient bien enfermés.</li>
+                <li>Alternez la méthode de la pince et les rabats pour bien intégrer les ingrédients. Coupez et rabattez, coupez et rabattez. À la fin, la pâte doit être entre 77 °F et 78 °F (25 °C à 26 °C).</li>
+                <li>Rabattre : cette pâte demande un seul rabat (voir l’étape 3 du livre, « Fold the Dough »). Le mieux est de le faire 30 à 60 minutes après le mélange. Ensuite, huilez légèrement la pâte et le fond du bac avec de l’huile d’olive pour éviter qu’elle colle. Quand la pâte a à peu près doublé de volume, environ 6 heures après le mélange, elle est prête à être divisée.</li>
+                <li>Diviser : farinez modérément un plan de travail d’environ 2 pieds (60 cm) de large. Les mains farinées, sortez doucement la pâte du bac. Toujours avec les mains farinées, soulevez-la et reposez-la en lui donnant une forme régulière. Farinez tout le dessus, puis coupez la pâte en 5 morceaux égaux avec un couteau ou une corne. Chaque morceau doit peser environ 340 grammes, à l’œil ou à la balance. (Pour une pizza fine à la poêle en fonte ou une focaccia, divisez cette partie de la pâte en morceaux de 200 grammes.)</li>
+                <li>Former les boules : façonnez chaque morceau en boule moyennement serrée, en travaillant doucement pour ne pas dégazer la pâte.</li>
+                <li>Réfrigérer : posez les boules sur une plaque légèrement farinée, en laissant de l’espace pour qu’elles gonflent. Huilez ou farinez légèrement le dessus, couvrez de film plastique et laissez reposer 30 à 60 minutes à température ambiante. Mettez au réfrigérateur au moins 30 minutes pour que la pâte soit plus facile à étaler.</li>
+                <li>Pour étaler, garnir et cuire les pizzas, voyez le chapitre 14 du livre. Bien couverte au réfrigérateur, la pâte restante se garde jusqu’à 2 jours. Vous la préférerez peut-être le lendemain, car elle prend du goût avec le temps.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

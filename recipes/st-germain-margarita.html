@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>St-Germain Margarita Recipe</title>
 </head>
 <body data-shelf="drinks">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>St-Germain Margarita</h1>
-        <div class="meta"><span>5 min</span><span>Cocktail · Tequila</span></div>
+        <h1 data-lang="en" lang="en">St-Germain Margarita</h1>
+        <h1 data-lang="fr" lang="fr">Margarita au St-Germain</h1>
+        <div class="meta" data-lang="en" lang="en"><span>5 min</span><span>Cocktail · Tequila</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>5 min</span><span>Cocktail · Tequila</span></div>
         <img src="../images/st-germain-margarita.jpg" alt="St-Germain Margarita">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -35,6 +44,26 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>25 ml de liqueur de fleur de sureau St-Germain</li>
+                <li>45 ml de tequila Patrón Silver</li>
+                <li>20 ml de jus de citron vert frais</li>
+                <li>Garniture : quartier de citron vert</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Mettez le St-Germain, la tequila et le jus de citron vert dans un shaker avec des glaçons.</li>
+                <li>Secouez énergiquement jusqu’à ce que ce soit bien froid.</li>
+                <li>Filtrez dans un verre bas rempli de glaçons.</li>
+                <li>Garnissez d’un quartier de citron vert.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

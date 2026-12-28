@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Spring First Bloom Recipe</title>
 </head>
 <body data-shelf="drinks">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Spring First Bloom</h1>
-        <div class="meta"><span>10 min</span><span>Cocktail · Gin</span></div>
+        <h1 data-lang="en" lang="en">Spring First Bloom</h1>
+        <h1 data-lang="fr" lang="fr">Spring First Bloom</h1>
+        <div class="meta" data-lang="en" lang="en"><span>10 min</span><span>Cocktail · Gin</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>10 min</span><span>Cocktail · Gin</span></div>
         <img src="../images/spring-first-bloom.webp" alt="Spring First Bloom cocktail">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -39,6 +48,30 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>1 1/2 once de gin Hendrick’s</li>
+                <li>1/2 once de liqueur St-Germain</li>
+                <li>3/4 once de sirop simple à la citronnelle (recette plus bas)</li>
+                <li>3/4 once de jus de citron fraîchement pressé</li>
+                <li>1 trait de bitter à la lavande</li>
+                <li>1 blanc d’œuf</li>
+                <li>Garniture : feuille de menthe ou micropousse</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Versez le gin Hendrick’s, le St-Germain, le sirop à la citronnelle, le jus de citron, le bitter à la lavande et le blanc d’œuf dans un shaker et secouez énergiquement à sec (sans glaçons).</li>
+                <li>Ajoutez des glaçons et secouez à nouveau jusqu’à ce que ce soit bien froid.</li>
+                <li>Filtrez deux fois, à travers une passoire fine, dans un verre à cocktail.</li>
+                <li>Garnissez d’une seule feuille de menthe ou d’une micropousse.</li>
+                <li>Pour le sirop simple à la citronnelle : mélangez 4 tasses de sucre et 4 tasses d’eau jusqu’à ce que le sucre soit complètement dissous. Retirez la couche extérieure de 6 tiges de citronnelle, puis coupez et jetez les bouts. Coupez les tiges en petits morceaux et mixez-les par à-coups avec le sirop, jusqu’à ce que la citronnelle soit finement hachée. Laissez reposer une heure, puis filtrez et jetez les morceaux. Se garde au réfrigérateur, bien fermé, jusqu’à 1 semaine.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Recette de Tapenade</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Tapenade</h1>
-        <div class="meta"><span>10 min</span><span>Appetizer · Sauce</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Tapenade</h1>
+        <h1 data-lang="en" lang="en">Tapenade</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>10 min</span><span>Entrée · Sauce</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>10 min</span><span>Appetizer · Sauce</span></div>
         <img src="../images/tapenade.jpeg" alt="Tapenade">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <h2>Ingrédients</h2>
             <ul class="ing-list">
@@ -37,6 +46,28 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>60 g (2.1 oz) capers in vinegar</li>
+                <li>50 g (1.8 oz) anchovy fillets in oil</li>
+                <li>400 g (0.88 lb) pitted black olives</li>
+                <li>1 garlic clove</li>
+                <li>15 cl olive oil</li>
+                <li>Pepper</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Drain the capers and olives.</li>
+                <li>Drain the oil from the anchovies.</li>
+                <li>Put all the ingredients in a bowl.</li>
+                <li>Blend with an immersion blender or in a food processor until even.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

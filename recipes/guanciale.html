@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Guanciale maison</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Guanciale maison</h1>
-        <div class="meta"><span>5 jours de salage</span><span>3 à 5 semaines de séchage</span><span>Charcuterie</span><span lang="en">Pork jowl</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Guanciale maison</h1>
+        <h1 data-lang="en" lang="en">Homemade Guanciale</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>5 jours de salage</span><span>3 à 5 semaines de séchage</span><span>Charcuterie</span><span>Joue de porc</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>5 days curing</span><span>3 to 5 weeks drying</span><span>Charcuterie</span><span>Pork jowl</span></div>
         <img src="../images/guanciale.jpg" alt="Guanciale au poivre, coupé pour montrer le gras et la viande">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo d’illustration : <a href="https://commons.wikimedia.org/wiki/File:2019-01-31_Guanciale_al_Pepe_ca_800g.JPG">Sir James</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingrédients</h2>
@@ -49,6 +58,40 @@
             <p>Pour une autre quantité : <a href="./guide-salaison.html">guide de salaison</a></p>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo (illustration): <a href="https://commons.wikimedia.org/wiki/File:2019-01-31_Guanciale_al_Pepe_ca_800g.JPG">Sir James</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>1 pork jowl (<span lang="fr">joue de porc</span>)</li>
+                <li>Salt: 2.25% of the weight of the jowl (22.5 g for 1 kg or 2.2 lb)</li>
+                <li>Sugar: 1.5% of the weight of the jowl (15 g for 1 kg or 2.2 lb)</li>
+                <li>Black pepper, to taste</li>
+                <li>Bay leaf, thyme and rosemary (optional)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Remove the glands and any loose pieces, if there are any left.</li>
+                <li>Weigh the jowl, then work out the salt (weight in grams × 0.0225) and the sugar (weight in grams × 0.015).</li>
+                <li>Mix the salt, sugar, pepper and herbs, then rub the jowl on all sides.</li>
+                <li>Seal it in a ziploc bag with all of the mixture and leave it in the refrigerator for 5 days. Turn the bag from time to time.</li>
+                <li>Take the jowl out of the bag, wipe it and add more pepper if you like. Weigh it and write down its weight.</li>
+                <li>Let it dry in the refrigerator, out of the bag, until it has lost 35 to 40% of its weight (a 1 kg jowl should weigh 600 to 650 g). Allow about 3 to 5 weeks.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Tips</h2>
+            <ul class="ing-list">
+                <li>A very fatty jowl loses less weight, because fat holds very little water. It may never reach 35%: in that case, check that it is firm all the way to the centre.</li>
+                <li>Fry it in a pan, for example for <a href="./carbonara.html">whole-egg carbonara</a>.</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <p>For another amount: <a href="./guide-salaison.html">curing guide</a></p>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

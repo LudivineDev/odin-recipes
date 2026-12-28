@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Pizza Sauce Recipe</title>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Pizza Sauce</h1>
-        <div class="meta"><span>20 min</span><span>Sauce</span></div>
+        <h1 data-lang="en" lang="en">Pizza Sauce</h1>
+        <h1 data-lang="fr" lang="fr">Sauce à pizza</h1>
+        <div class="meta" data-lang="en" lang="en"><span>20 min</span><span>Sauce</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>20 min</span><span>Sauce</span></div>
         <img src="../images/AR-11771-easy-homemade-pizza-sauce-DDMFS-4x3-beauty-bca339ff20164b66a4bb4bd3efc37e94.jpg" alt="Pizza Sauce">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -40,6 +49,31 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>2 c. à soupe d’huile d’olive</li>
+                <li>1 gousse d’ail, hachée</li>
+                <li>Boîte de 28 oz de tomates concassées, 800g</li>
+                <li>Boîte de 6 oz de concentré de tomate, 170g</li>
+                <li>1/2 c. à soupe de sucre</li>
+                <li>3/4 c. à café de sel</li>
+                <li>1 c. à café de basilic</li>
+                <li>1/2 c. à café d’origan séché</li>
+                <li>Poivre fraîchement moulu</li>
+                <li>Pincée de piment rouge broyé, facultatif</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Mettez l’huile d’olive et l’ail dans une casserole et faites cuire à feu moyen 1-2 minutes, juste assez pour que l’ail soit tendre et parfumé.</li>
+                <li>Ajoutez les tomates concassées, le concentré de tomate, le sucre, le sel, le basilic, l’origan, du poivre fraîchement moulu (10-15 tours de moulin) et une pincée de flocons de piment. Mélangez.</li>
+                <li>Couvrez et portez à frémissement, puis baissez à feu doux et laissez mijoter 15 minutes au minimum, ou jusqu’à 30 minutes (je la laisse souvent mijoter pendant que je prépare ma pâte à pizza).</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

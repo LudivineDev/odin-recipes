@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Super Juice Recipe</title>
 </head>
 <body data-shelf="drinks">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Maximize Your Citrus: A Smarter, Sustainable Approach</h1>
-        <div class="meta"><span>15 min</span><span>Bar prep</span></div>
+        <h1 data-lang="en" lang="en">Maximize Your Citrus: A Smarter, Sustainable Approach</h1>
+        <h1 data-lang="fr" lang="fr">Tirer le maximum des agrumes : une approche plus maligne et plus durable</h1>
+        <div class="meta" data-lang="en" lang="en"><span>15 min</span><span>Bar prep</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>15 min</span><span>Préparation de bar</span></div>
         <img src="../images/super juice.jpg" alt="Super Juice">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <p>Ever wondered if you could get more out of a single citrus fruit? Citrus is a staple in countless cocktails, but using an entire fruit for just one drink—and then tossing it—feels wasteful. What if there were a way to be more sustainable while also cutting costs?</p>
             <p>With the right technique, you can extract up to <strong>eight times more juice</strong> from each citrus fruit, extend its shelf life, and enhance its flavor in cocktails. It’s a win for sustainability, a win for your wallet, and a win for better-tasting drinks.</p>
@@ -59,6 +68,50 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <p>Vous êtes-vous déjà demandé si on pouvait tirer plus d’un seul agrume ? Les agrumes sont à la base d’innombrables cocktails, mais utiliser un fruit entier pour un seul verre, puis le jeter, c’est du gaspillage. Et s’il existait une façon plus durable de faire, qui coûte aussi moins cher ?</p>
+            <p>Avec la bonne technique, vous pouvez extraire jusqu’à <strong>huit fois plus de jus</strong> de chaque agrume, le conserver plus longtemps et renforcer son goût dans les cocktails. C’est gagnant pour la planète, pour votre portefeuille et pour vos verres.</p>
+            <p>Cette méthode, appelée <strong>Super Juice</strong>, a été mise au point par Nickle Morris, barman et propriétaire de l’Expo Cocktail Bar à Louisville, dans le Kentucky. J’ai étudié son approche, repris des idées des formules d’acides de Dave Arnold, et adapté le tout à ma façon de faire. Nos recettes diffèrent un peu, mais le principe reste le même : <strong>moins de déchets, plus de goût et un bar plus malin.</strong></p>
+            <p>Prêt à changer votre façon d’utiliser les agrumes ? Place au Super Juice !</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <h3>Super Juice de citron vert</h3>
+            <ul class="ing-list">
+                <li>Citron vert bio</li>
+                <li>Acide citrique : 0,66 × le poids des zestes de citron vert</li>
+                <li>Acide malique : 0,33 × le poids des zestes de citron vert</li>
+                <li>Eau : 16,66 × le poids des zestes de citron vert</li>
+            </ul>
+            <h3>Super Juice de citron</h3>
+            <ul class="ing-list">
+                <li>Citron bio</li>
+                <li>Acide citrique : le même poids que les zestes de citron</li>
+                <li>Eau : 16,66 × le poids des zestes de citron</li>
+            </ul>
+            <h3>Super Juice d’orange</h3>
+            <ul class="ing-list">
+                <li>Orange bio</li>
+                <li>Acide citrique : 0,9 × le poids des zestes d’orange</li>
+                <li>Acide malique : 0,1 × le poids des zestes d’orange</li>
+                <li>Eau : 16,66 × le poids des zestes d’orange</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Prélevez le zeste des agrumes choisis, pesez-le et mettez-le dans un bocal avec la bonne quantité d’acide citrique (et d’acide malique, pour le citron vert et l’orange). Voyez la formule plus haut.</li>
+                <li>Secouez bien et laissez reposer jusqu’à deux heures. Cela crée un « oleo citrate », qui apporte de l’acidité et renforce le goût d’agrume.</li>
+                <li>Versez tout le contenu du bocal (zestes compris) dans un blender.</li>
+                <li>Ajoutez l’eau (voyez la formule plus haut). Rincez bien l’intérieur du bocal avec cette eau pour récupérer tout l’oleo citrate.</li>
+                <li>Pressez le citron vert, le citron ou l’orange et ajoutez le jus frais dans le blender.</li>
+                <li>Mixez environ 30 secondes.</li>
+                <li>Filtrez le mélange à travers une étamine.</li>
+                <li>Mettez le Super Juice en bouteille, gardez-le au réfrigérateur et utilisez-le dans la semaine.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Hot and Sour Soup</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Hot and Sour Soup</h1>
-        <div class="meta"><span>25 min</span><span>Soup</span></div>
+        <h1 data-lang="en" lang="en">Hot and Sour Soup</h1>
+        <h1 data-lang="fr" lang="fr">Soupe aigre-piquante</h1>
+        <div class="meta" data-lang="en" lang="en"><span>25 min</span><span>Soup</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>25 min</span><span>Soupe</span></div>
         <img src="../images/Chinese-Hot-and-Sour-Soup-Recipe-1-2.webp" alt="Hot and Sour Soup">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -48,6 +57,39 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>8 tasses de bouillon de poulet ou de légumes</li>
+                <li>8 onces de shiitakés (ou de champignons bruns), finement émincés, sans les pieds</li>
+                <li>1 boîte (8 onces) de pousses de bambou, égouttées (facultatif)</li>
+                <li>1/4 tasse de vinaigre de riz, ou plus au goût, de type Chinkiang ou Zhenjiang</li>
+                <li>1/4 tasse de sauce soja réduite en sel</li>
+                <li>2 c. à café de gingembre moulu</li>
+                <li>1 c. à café de sauce chili à l’ail</li>
+                <li>1/4 tasse de fécule de maïs</li>
+                <li>2 gros œufs, battus</li>
+                <li>8 onces de tofu ferme, en cubes de 1/2 pouce (environ 1 cm)</li>
+                <li>4 oignons verts, finement tranchés</li>
+                <li>1 c. à café d’huile de sésame grillé</li>
+                <li>Sel casher et poivre blanc (ou noir)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Gardez ¼ tasse du bouillon pour plus tard.</li>
+                <li>Dans une grande marmite, versez les 7 ¾ tasses de bouillon restantes, les champignons, les pousses de bambou (si vous en mettez), le vinaigre de riz, la sauce soja, le gingembre et la sauce chili à l’ail. Mélangez et chauffez à feu moyen-vif jusqu’à frémissement.</li>
+                <li>Pendant que la soupe chauffe, fouettez le ¼ tasse de bouillon réservé avec la fécule dans un petit bol, jusqu’à ce que ce soit bien lisse.</li>
+                <li>Quand la soupe frémit, versez le mélange de fécule et remuez environ 1 minute, jusqu’à ce que la soupe épaississe.</li>
+                <li>Continuez à remuer en cercle et versez les œufs battus en un mince filet, sans arrêter de tourner, pour former des rubans d’œuf.</li>
+                <li>Ajoutez le tofu, la moitié des oignons verts et l’huile de sésame.</li>
+                <li>Assaisonnez de sel et d’une pincée de poivre blanc ou noir. Pour une soupe plus aigre, ajoutez du vinaigre de riz. Pour une soupe plus piquante, ajoutez de la sauce chili à l’ail.</li>
+                <li>Servez aussitôt, avec le reste des oignons verts.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

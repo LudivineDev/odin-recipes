@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Matar Paneer Recipe</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Matar Paneer</h1>
-        <div class="meta"><span>30 min</span><span>Main · Vegetarian</span></div>
+        <h1 data-lang="en" lang="en">Matar Paneer</h1>
+        <h1 data-lang="fr" lang="fr">Matar paneer</h1>
+        <div class="meta" data-lang="en" lang="en"><span>30 min</span><span>Main · Vegetarian</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>30 min</span><span>Plat · Végétarien</span></div>
         <img src="../images/matar-paneer.jpg" alt="Matar Paneer">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <h3>Main Ingredients</h3>
@@ -53,6 +62,44 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <h3>Ingrédients principaux</h3>
+            <ul class="ing-list">
+                <li>200g (0,44 lb) de paneer, en cubes</li>
+                <li>1 tasse de petits pois (frais ou surgelés)</li>
+                <li>1/2 tasse d’eau (à ajuster)</li>
+                <li>2 c. à soupe de crème fraîche liquide (facultatif)</li>
+                <li>1 c. à soupe de kasuri methi (feuilles de fenugrec séchées)</li>
+            </ul>
+            <h3>Pour la sauce</h3>
+            <ul class="ing-list">
+                <li>2 c. à soupe d’huile ou de ghee</li>
+                <li>1 c. à café de graines de cumin</li>
+                <li>1 gros oignon, finement haché</li>
+                <li>1 c. à soupe de pâte de gingembre et d’ail frais</li>
+                <li>3 grosses tomates, mixées avec quelques noix de cajou</li>
+                <li>1 piment vert, haché (facultatif)</li>
+                <li>1/2 c. à café de curcuma en poudre</li>
+                <li>1 c. à café de piment rouge en poudre</li>
+                <li>1 c. à café de coriandre en poudre</li>
+                <li>1/2 c. à café de garam masala</li>
+                <li>1/2 c. à café de cumin en poudre</li>
+                <li>Sel, au goût</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Faites chauffer l’huile dans une poêle, ajoutez les graines de cumin et laissez-les crépiter. Ajoutez l’oignon haché et faites-le revenir jusqu’à ce qu’il soit bien doré.</li>
+                <li>Ajoutez la pâte de gingembre et d’ail et faites cuire une minute. Ajoutez ensuite la purée de tomates et de noix de cajou, et faites cuire jusqu’à ce que l’huile se sépare.</li>
+                <li>Ajoutez les épices : curcuma, piment rouge, coriandre et cumin en poudre. Faites cuire encore 2 minutes.</li>
+                <li>Ajoutez les petits pois et l’eau. Laissez mijoter 5 minutes, jusqu’à ce que les pois soient tendres.</li>
+                <li>Ajoutez délicatement les cubes de paneer, le garam masala et le kasuri methi. Laissez mijoter 5 minutes. C’est prêt.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

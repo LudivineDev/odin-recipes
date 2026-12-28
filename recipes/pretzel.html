@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Soft Pretzels Recipe</title>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Soft Pretzels</h1>
-        <div class="meta"><span>15 min prep</span><span>1 hr rest</span><span>20 min bake</span><span>Bread &amp; Dough</span></div>
+        <h1 data-lang="en" lang="en">Soft Pretzels</h1>
+        <h1 data-lang="fr" lang="fr">Bretzels moelleux</h1>
+        <div class="meta" data-lang="en" lang="en"><span>15 min prep</span><span>1 hr rest</span><span>20 min bake</span><span>Bread &amp; Dough</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>15 min de préparation</span><span>1 h de repos</span><span>20 min de cuisson</span><span>Pain et pâtes</span></div>
         <img src="../images/pretzel.jpg" alt="Soft pretzel">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: A.Savin, CC BY-SA 4.0, via Wikimedia Commons</p>
         <div class="recipe-section">
             <p>Makes 12 pretzels. A baking-soda boil before the oven is what gives these their deep golden color and chewy, pretzel-shop crust.</p>
@@ -60,6 +69,51 @@
             </ul>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : A.Savin, CC BY-SA 4.0, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <p>Pour 12 bretzels. C’est le passage dans l’eau bouillante au bicarbonate, avant le four, qui leur donne leur belle couleur dorée et leur croûte de vrai bretzel.</p>
+        </div>
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>2 tasses d’eau chaude, 110–115 °F, soit 43–46 °C (480g)</li>
+                <li>1½ c. à soupe de cassonade blonde</li>
+                <li>1 sachet de levure sèche active (8g)</li>
+                <li>1½ c. à café de sel de mer</li>
+                <li>3 oz de beurre doux, fondu (85g)</li>
+                <li>5¼ tasses de farine tout usage (750g)</li>
+                <li>1 c. à soupe d’huile, pour le bol de levée</li>
+                <li>¾ tasse de bicarbonate de soude, pour l’eau bouillante</li>
+                <li>1 jaune d’œuf battu avec 1 c. à soupe d’eau froide, pour la dorure</li>
+                <li>Gros sel casher ou sel de mer, pour le dessus</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Préchauffez le four à 450 °F (230 °C).</li>
+                <li>Dans le bol d’un robot pâtissier, fouettez l’eau, la cassonade et la levure. Laissez reposer 5–7 minutes, jusqu’à ce qu’une mousse se forme en surface.</li>
+                <li>Installez le crochet, ajoutez le sel et le beurre fondu, puis la farine, une tasse à la fois. Pétrissez 5 minutes à vitesse lente-moyenne, jusqu’à ce que la pâte soit lisse, souple et non collante.</li>
+                <li>Huilez un grand bol, mettez-y la pâte, couvrez et laissez doubler de volume, environ 1 heure.</li>
+                <li>Vers la fin de la levée, portez à ébullition le bicarbonate et 1 gallon (3,8 litres) d’eau dans une grande marmite.</li>
+                <li>Roulez un morceau de pâte en une corde de 24 pouces (60 cm). Formez un U, croisez les deux bouts l’un sur l’autre, puis pressez-les sur le bas du U pour former le bretzel. Recommencez avec le reste de la pâte.</li>
+                <li>Baissez l’eau à frémissement et pochez chaque bretzel 30 secondes, un ou deux à la fois, puis posez-les sur une plaque couverte de papier cuisson.</li>
+                <li>Badigeonnez le dessus de dorure et parsemez généreusement de gros sel.</li>
+                <li>Enfournez 12–15 minutes, jusqu’à ce qu’ils soient bien dorés.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Conseils</h2>
+            <ul class="ing-list">
+                <li>Pour réchauffer : dans du papier d’aluminium à 350 °F (175 °C) pendant 5–6 minutes, ou au micro-ondes jusqu’à ce qu’ils soient chauds.</li>
+                <li>Vous pouvez les préparer jusqu’à 1 jour à l’avance et les réchauffer avant de servir ; emballés, ils se gardent jusqu’à 4 jours au réfrigérateur.</li>
+                <li>Vous pouvez aussi former des bouchées ou des bâtonnets.</li>
+                <li>Si le bol de votre robot est froid, commencez avec une eau plus proche de 118 °F (48 °C) pour compenser.</li>
+                <li>La pâte doit être souple mais pas collante : ajoutez un peu de farine pendant le pétrissage si besoin.</li>
+            </ul>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

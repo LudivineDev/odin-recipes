@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Poulet Farci</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Poulet Farci</h1>
-        <div class="meta"><span>2 hr</span><span>Main · Poultry</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Poulet Farci</h1>
+        <h1 data-lang="en" lang="en">Stuffed Chicken</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>2 h</span><span>Plat · Volaille</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>2 hr</span><span>Main · Poultry</span></div>
         <img src="../images/farce-pour-volailles-de-noel5.jpg" alt="Volaille Farci">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <h2>Ingrédients</h2>
             <ul class="ing-list">
@@ -54,6 +63,45 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>150g (0.33 lb) chicken breast</li>
+                <li>150g (0.33 lb) smoked pork belly</li>
+                <li>150g (0.33 lb) chicken livers</li>
+                <li>100g (0.22 lb) block of foie gras</li>
+                <li>40g (1.4 oz) bread</li>
+                <li>10cl milk</li>
+                <li>100g (0.22 lb) button mushrooms</li>
+                <li>200g (0.44 lb) whole chestnuts</li>
+                <li>15g parsley</li>
+                <li>100g (0.22 lb) onion</li>
+                <li>50g (1.8 oz) shallots</li>
+                <li>10g garlic</li>
+                <li>60g (2.1 oz) butter</li>
+                <li>30ml cognac</li>
+                <li>Salt</li>
+                <li>Pepper</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Cut the bread into pieces, put it in a bowl and pour in the milk. Let it soak while you prepare the other ingredients.</li>
+                <li>Finely slice the onion and shallots. Crush the garlic cloves. Chop the parsley. Cut the mushrooms into pieces.</li>
+                <li>Cut the chicken breast and smoked pork belly into pieces. Chop everything coarsely with a knife (avoid an electric grinder, to keep some texture). Put the meat in a large bowl.</li>
+                <li>In a hot pan, melt <strong>10 g of butter</strong> over high heat. Add the mushrooms and a pinch of salt. Cook for 3 minutes, stirring, then let cool.</li>
+                <li>In another pan, melt <strong>40 g of butter</strong> over low heat. Add the onion and shallots and cook for 5 minutes, stirring. Pour in <strong>30 ml of cognac</strong>, stir for 10 seconds, then take off the heat and let cool.</li>
+                <li>Melt <strong>10 g of butter</strong> in a pan over low heat. Add the chicken livers, brown them 1 minute on each side, salt lightly, then cook for another 10 minutes. Let cool.</li>
+                <li>In a large bowl, mix the chicken, smoked pork belly, chicken livers, onion and shallots with cognac, mushrooms, whole chestnuts, parsley, garlic, and <strong>100 g of foie gras cut into pieces</strong>. Add the soaked bread, <strong>1 tsp of salt</strong> and some <strong>pepper</strong>. Mix by hand without crushing the chestnuts.</li>
+                <li>Stuff the bird with the mixture. Close the opening with wooden picks, or tie it up carefully with string.</li>
+                <li>Put the bird in an ovenproof dish. Add <strong>10 cl of water</strong>, a drizzle of olive oil and a little salt. Bake at <strong>180°C (350°F)</strong> for <strong>1 h 15</strong>.</li>
+                <li>Turn the bird twice during cooking (every 25 minutes) and baste it with its juices each time. Keep cooking until it is nicely golden.</li>
+                <li>Remove the picks before serving. Spoon the cooking juices over and serve hot.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

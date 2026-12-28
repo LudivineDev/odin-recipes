@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Gravlax Salmon Recipe</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Salmon Gravlax</h1>
-        <div class="meta"><span>2 days</span><span>Appetizer · Seafood</span></div>
+        <h1 data-lang="en" lang="en">Salmon Gravlax</h1>
+        <h1 data-lang="fr" lang="fr">Gravlax de saumon</h1>
+        <div class="meta" data-lang="en" lang="en"><span>2 days</span><span>Appetizer · Seafood</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>2 jours</span><span>Entrée · Fruits de mer</span></div>
         <img src="../images/gavlax.jpg.webp" alt="Salmon Gravlax">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -43,6 +52,34 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>Saumon frais de l’Atlantique ou du Pacifique, ou truite</li>
+                <li>1 bouquet d’aneth frais</li>
+                <li>Poivre noir fraîchement moulu (au goût)</li>
+                <li>Sel de mer fin</li>
+                <li>Sirop d’érable</li>
+                <li>1 citron vert (le zeste seulement)</li>
+                <li>Balance de cuisine (pour peser le poisson)</li>
+                <li>1 grand sac ziplock</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li><strong>Congelez le saumon</strong> au moins 24 heures pour tuer les parasites éventuels. Décongelez-le au réfrigérateur avant de commencer la salaison.</li>
+                <li>Prélevez le zeste du citron vert et gardez-le.</li>
+                <li>Pesez le saumon avec une balance de cuisine. Multipliez le poids par 0,025 (2,5 %) pour trouver la quantité de sel. Pour une salaison plus longue et une chair plus ferme, allez jusqu’à 0,03 (3 %).</li>
+                <li>Frottez les deux faces du saumon avec le sel pesé, le zeste de citron vert, le poivre noir, l’aneth haché et un filet de sirop d’érable.</li>
+                <li>Mettez le saumon assaisonné dans un sac ziplock, fermez-le et laissez 12 à 24 heures au réfrigérateur, ou jusqu’à 48 heures avec 3 % de sel.</li>
+                <li>Sortez le saumon du sac. Jetez l’aneth et le zeste, puis séchez le poisson des deux côtés avec du papier absorbant.</li>
+                <li>Posez le saumon sur une grille (au-dessus d’un plateau ou d’une assiette) au réfrigérateur et laissez-le sécher à l’air au moins 4 heures.</li>
+                <li>Après le séchage, le saumon est prêt à trancher et à servir. Bon appétit !</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

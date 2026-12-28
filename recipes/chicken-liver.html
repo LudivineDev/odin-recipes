@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Chicken Liver Mousse Recipe</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Chicken Liver Mousse</h1>
-        <div class="meta"><span>45 min</span><span>Appetizer</span></div>
+        <h1 data-lang="en" lang="en">Chicken Liver Mousse</h1>
+        <h1 data-lang="fr" lang="fr">Mousse de foies de volaille</h1>
+        <div class="meta" data-lang="en" lang="en"><span>45 min</span><span>Appetizer</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>45 min</span><span>Entrée</span></div>
         <img src="../images/Chicken Liver pate.jpg" alt="Chicken liver mousse served with crostini">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -45,6 +54,36 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>500g (1,1 lb) de foies de volaille</li>
+                <li>1 c. à soupe d’huile (pour cuisson à feu vif, comme le canola)</li>
+                <li>2 c. à soupe de beurre (en deux fois)</li>
+                <li>350g (0,77 lb) d’échalotes émincées</li>
+                <li>Sel et poivre noir (au goût)</li>
+                <li>1/4 tasse de cognac (ou brandy, porto, madère, vin ou bouillon)</li>
+                <li>3/4 tasse de crème entière</li>
+                <li>1 c. à café de vinaigre balsamique</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Rincez, séchez et parez les foies de volaille. Mettez une grande poêle sur feu moyen-vif. Ajoutez l’huile et 1 c. à soupe de beurre.</li>
+                <li>Salez et poivrez les foies. Quand la poêle est chaude, faites-les dorer des deux côtés (environ 2 minutes par côté). La température à cœur doit atteindre 150 °F, soit 65 °C (très rosé à l’intérieur). Retirez de la poêle.</li>
+                <li>Baissez à feu doux. Ajoutez le reste du beurre et laissez-le fondre. Ajoutez les échalotes et du sel, en remuant de temps en temps.</li>
+                <li>Quand des sucs bruns se forment au fond de la poêle, déglacez au cognac et décollez-les. Continuez la cuisson jusqu’à ce que les échalotes soient fondantes et confites (environ 15-20 minutes), en ajoutant de l’huile si la poêle devient sèche.</li>
+                <li>Ajoutez le vinaigre balsamique. Goûtez et rectifiez l’assaisonnement. Gardez 1/3 des échalotes pour la garniture.</li>
+                <li>Versez 1/4 tasse de crème dans la poêle, portez à frémissement et décollez les sucs.</li>
+                <li>Pour des foies bien cuits, remettez-les dans la poêle et faites-les cuire, en remuant souvent, jusqu’à ce qu’ils ne soient plus rosés à l’intérieur. Laissez tiédir.</li>
+                <li>Mixez les foies, les échalotes et la 1/2 tasse de crème restante au blender ou au robot, jusqu’à ce que ce soit lisse.</li>
+                <li>Répartissez dans des pots et couvrez de film plastique posé au contact, ou d’une couche de beurre clarifié.</li>
+                <li>Laissez une nuit au réfrigérateur. Servez avec les échalotes réservées, des crostini, de la confiture ou des échalotes marinées.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

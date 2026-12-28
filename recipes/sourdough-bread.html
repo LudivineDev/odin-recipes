@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Sourdough Bread Recipe</title>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Overnight Sourdough Bread</h1>
-        <div class="meta"><span>18 hr</span><span>Bread</span></div>
+        <h1 data-lang="en" lang="en">Overnight Sourdough Bread</h1>
+        <h1 data-lang="fr" lang="fr">Pain au levain d’une nuit</h1>
+        <div class="meta" data-lang="en" lang="en"><span>18 hr</span><span>Bread</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>18 h</span><span>Pain</span></div>
         <img src="../images/overnight-sourdough-bread-featured-image.jpg" alt="Sourdough Bread">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -41,6 +50,32 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>500g (1,1 lb) de farine blanche</li>
+                <li>350g-360g (0,77-0,79 lb) d’eau à température ambiante</li>
+                <li>10g de sel</li>
+                <li>80g (2,8 oz) de levain</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Mélangez l’eau, le levain, la farine et le sel dans un bol, en pinçant et en repliant la pâte. Couvrez le bol.</li>
+                <li>Laissez reposer la pâte 20-30 minutes pour l’autolyse.</li>
+                <li>Étirez et rabattez la pâte. Faites 4 rabats au total : le premier environ 30 minutes après le mélange, les autres toutes les 20-30 minutes. Couvrez le bol après chaque rabat.</li>
+                <li>Quand la pâte a triplé de volume (environ 5 heures), façonnez-la en boule et posez-la à l’envers dans un banneton. Couvrez le banneton.</li>
+                <li>Laissez la pâte une nuit au réfrigérateur.</li>
+                <li>Le lendemain, préchauffez le four à 475°F (245°C) pendant 50 minutes, et sortez la pâte du réfrigérateur.</li>
+                <li>Quand le four est chaud, retournez le banneton sur une plaque et incisez la pâte.</li>
+                <li>Mettez la pâte dans une cocotte avec son couvercle et enfournez 30 minutes.</li>
+                <li>Après 30 minutes, retirez le couvercle et poursuivez la cuisson 20 minutes, ou jusqu’à ce que la croûte soit bien brune.</li>
+                <li>Vérifiez après 10 minutes de cuisson sans couvercle, au cas où votre four chauffe fort.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

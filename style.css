@@ -23,7 +23,7 @@ a{color:inherit;}
 button,input{font:inherit; color:inherit;}
 img{display:block; max-width:100%;}
 :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
-.masthead :focus-visible,.recipe-nav:focus-visible{outline-color:#FFFFFF;}
+.masthead :focus-visible,.recipe-bar :focus-visible{outline-color:#FFFFFF;}
 .wrap{max-width:1480px; margin:0 auto; padding-left:var(--gutter); padding-right:var(--gutter);}
 
 /* ---------- homepage: opening ---------- */
@@ -152,10 +152,16 @@ body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
 @media (max-width:374px){.browsing .categories{gap:0 12px;} .browsing .categories button{font-size:14px;} .browsing .categories .n{display:none;}}
 
 /* ---------- recipe page ---------- */
-.recipe-nav{
-  position:-webkit-sticky; position:sticky; top:0; z-index:20; display:block; padding:13px var(--gutter);
-  background:var(--wine); color:var(--on-wine); font-weight:600; font-size:16px; text-decoration:none;
+html[lang="en"] [data-lang="fr"],html[lang="fr"] [data-lang="en"]{display:none !important;}
+.recipe-bar{
+  position:-webkit-sticky; position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  padding:0 var(--gutter); background:var(--wine); color:var(--on-wine); font-weight:600; font-size:16px;
 }
+.recipe-nav{padding:13px 0; text-decoration:none;}
+.languages{display:flex; gap:18px;}
+.languages button{display:flex; align-items:center; gap:8px; min-height:50px; padding:0; border:0; border-bottom:3px solid transparent; border-top:3px solid transparent; background:none; cursor:pointer;}
+.languages button[aria-pressed="true"]{border-bottom-color:currentColor;}
+.languages img{height:18px; width:auto; border-radius:2px;}
 .recipe-nav:hover{text-decoration:underline; text-underline-offset:4px;}
 .recipe-hero{
   display:grid; grid-template-columns:minmax(340px,1fr) 1.7fr; grid-template-rows:1fr 1fr; column-gap:var(--gutter);
@@ -192,3 +198,5 @@ body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
   .recipe-hero h1{align-self:stretch; padding:26px var(--gutter) 0;}
   .recipe-hero .meta{padding:12px var(--gutter) 28px;}
 }
+@media (max-width:480px){.recipe-bar{font-size:15px;} .languages{gap:14px;} .languages button{gap:6px;}}
+@media (max-width:374px){.recipe-bar{font-size:14px;} .languages{gap:10px;} .languages img{height:14px;}}

@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Iced Matcha Latte</title>
 </head>
 <body data-shelf="drinks">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Iced Matcha Latte</h1>
-        <div class="meta"><span>3 min</span><span>Serves 1</span><span>Matcha · No alcohol</span></div>
+        <h1 data-lang="en" lang="en">Iced Matcha Latte</h1>
+        <h1 data-lang="fr" lang="fr">Latte glacé au matcha</h1>
+        <div class="meta" data-lang="en" lang="en"><span>3 min</span><span>Serves 1</span><span>Matcha · No alcohol</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>3 min</span><span>1 personne</span><span>Matcha · Sans alcool</span></div>
         <img src="../images/iced-matcha-latte.jpg" alt="Iced matcha latte in a glass">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Matcha_Late.jpg">MichaellaaRubio</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingredients</h2>
@@ -44,6 +53,35 @@
             </ul>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Matcha_Late.jpg">MichaellaaRubio</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>2 c. à café de matcha en poudre</li>
+                <li>1 1/2 c. à café de sucre</li>
+                <li>1 c. à soupe d’eau chaude</li>
+                <li>1 tasse de lait d’avoine, ou du lait de votre choix</li>
+                <li>1/2 tasse de glaçons</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Mélangez le matcha et le sucre dans un petit bol.</li>
+                <li>Ajoutez l’eau chaude et mélangez jusqu’à ce que ce soit lisse, avec un fouet à matcha, un mousseur à lait ou une cuillère.</li>
+                <li>Mettez les glaçons dans un verre de 16 oz (environ 475 ml) et versez le matcha dessus.</li>
+                <li>Ajoutez le lait.</li>
+                <li>Pour un latte mousseux, utilisez un mousseur à lait, ou préparez-le dans un bocal bien fermé et secouez fort environ 30 secondes.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Conseils</h2>
+            <ul class="ing-list">
+                <li>Au blender : mixez tout sauf les glaçons jusqu’à ce qu’il n’y ait plus de grumeaux, puis versez sur les glaçons.</li>
+            </ul>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

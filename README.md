@@ -9,6 +9,7 @@ The basic website will consist of a main index page which will have links to a f
 2. **Create the recipe page.** Copy an existing file in `recipes/` as a starting point (e.g. `recipes/margarita.html`) and save it as `recipes/<your-recipe-slug>.html`. Update:
    - `<html lang="en">` or `<html lang="fr">`
    - `<title>` and the `<h1>`
+   - both languages: every recipe is on its page in French and in English. The title, `.meta` line and `.recipe-body` are each written twice, marked `data-lang="fr" lang="fr"` and `data-lang="en" lang="en"`, with the same amounts. `<html lang="...">` is the language it opens in; the flags at the top switch it, and the choice is remembered for the other recipes.
    - `<body data-shelf="...">`: `food`, `baking` or `drinks` (drinks get a taller photo)
    - the `<span>` time and type in `.meta`
    - the `<img>` `src`/`alt`
@@ -26,7 +27,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `half.js` and `search.js`. After editing one, raise its number in `style.css?v=11` (every page), `half.js?v=1` (the pâté page) or `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js` and `search.js`. After editing one, raise its number in `style.css?v=12` (every page), `lang.js?v=1` (recipe pages), `half.js?v=2` (the pâté page) or `search.js?v=11` (`index.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

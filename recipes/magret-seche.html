@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Magret séché</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Magret séché</h1>
-        <div class="meta"><span>5 jours de salage</span><span>2 semaines de séchage minimum</span><span>Charcuterie</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Magret séché</h1>
+        <h1 data-lang="en" lang="en">Dry-cured Duck Breast</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>5 jours de salage</span><span>2 semaines de séchage minimum</span><span>Charcuterie</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>5 days curing</span><span>2 weeks drying minimum</span><span>Charcuterie</span></div>
         <img src="../images/magret-seche.jpg" alt="Magrets de canard séchés">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Magret_s%C3%A9ch%C3%A9_de_canard,_march%C3%A9_de_Brive-la-Gaillarde,_France.JPG">Le grand Cricri</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingrédients</h2>
@@ -40,6 +49,31 @@
             <p>Pour une autre quantité : <a href="./guide-salaison.html">guide de salaison</a></p>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo (cropped): <a href="https://commons.wikimedia.org/wiki/File:Magret_s%C3%A9ch%C3%A9_de_canard,_march%C3%A9_de_Brive-la-Gaillarde,_France.JPG">Le grand Cricri</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>1 duck breast (<span lang="fr">magret</span>)</li>
+                <li>Salt: 2.5% of the weight of the breast (10 g for a duck breast of 400 g or 0.88 lb)</li>
+                <li>Spices of your choice</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Weigh the duck breast, then work out the salt: weight in grams × 0.025.</li>
+                <li>Rub the duck breast with the salt and spices on all sides.</li>
+                <li>Seal it in a ziploc bag with all of the salt and leave it in the refrigerator for 5 days.</li>
+                <li>Take the duck breast out of the bag, wipe it, weigh it and write down its weight.</li>
+                <li>Let it dry in the refrigerator, out of the bag, for at least 2 weeks, until it has lost 40% of its weight (a 400 g duck breast should weigh about 240 g).</li>
+                <li>Slice thinly.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <p>For another amount: <a href="./guide-salaison.html">curing guide</a></p>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

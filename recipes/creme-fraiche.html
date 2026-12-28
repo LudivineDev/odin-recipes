@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Recette de Crème Fraîche Maison</title>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Crème Fraîche Maison</h1>
-        <div class="meta"><span>20 hr</span><span>Pantry basic</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Crème Fraîche Maison</h1>
+        <h1 data-lang="en" lang="en">Homemade Crème Fraîche</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>20 h</span><span>Base du placard</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>20 hr</span><span>Pantry basic</span></div>
         <img src="../images/creme-fraiche.JPG" alt="Crème Fraîche Maison">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <h2>Ingrédients</h2>
             <ul class="ing-list">
@@ -33,6 +42,24 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>1 cup (240 grams) heavy cream</li>
+                <li>1 tablespoon (15 grams) cultured buttermilk, full fat</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>In a small bowl, whisk the cream and buttermilk together.</li>
+                <li>Cover the bowl loosely with plastic wrap or a towel. Leave at room temperature for 16 to 24 hours.</li>
+                <li>Once the cream has thickened well, put it in the refrigerator to set completely, about 4 hours.</li>
+                <li>Homemade crème fraîche keeps in the refrigerator in an airtight container for up to 2 weeks.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

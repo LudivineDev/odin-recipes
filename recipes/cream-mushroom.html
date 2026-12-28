@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Cream Mushroom Soup</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Cream Mushroom Soup</h1>
-        <div class="meta"><span>35 min</span><span>Soup</span></div>
+        <h1 data-lang="en" lang="en">Cream Mushroom Soup</h1>
+        <h1 data-lang="fr" lang="fr">Crème de champignons</h1>
+        <div class="meta" data-lang="en" lang="en"><span>35 min</span><span>Soup</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>35 min</span><span>Soupe</span></div>
         <img src="../images/Cream-of-Mushroom-Soup-IMAGE-135.jpg" alt="Cream Mushroom bowl">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <div class="recipe-section">
             <h2>Ingredients</h2>
             <ul class="ing-list">
@@ -48,6 +57,39 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <div class="recipe-section">
+            <h2>Ingrédients</h2>
+            <ul class="ing-list">
+                <li>4 c. à soupe de beurre</li>
+                <li>1 c. à soupe d’huile</li>
+                <li>2 oignons, en dés</li>
+                <li>4 gousses d’ail, hachées</li>
+                <li>1 ½ livre de champignons bruns frais, émincés</li>
+                <li>4 c. à café de thym haché, en deux fois</li>
+                <li>½ tasse de marsala (ou de vin sec, rouge ou blanc)</li>
+                <li>6 c. à soupe de farine tout usage</li>
+                <li>4 tasses de bouillon de poulet peu salé</li>
+                <li>1-2 c. à café de sel (selon votre goût)</li>
+                <li>½-1 c. à café de poivre noir concassé (selon votre goût)</li>
+                <li>2 cubes de bouillon de bœuf, émiettés</li>
+                <li>1 tasse de crème entière ou de crème légère (ou de lait évaporé)</li>
+                <li>½ c. à soupe de persil frais haché (pour servir)</li>
+                <li>½ c. à soupe de thym frais haché (pour servir)</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Préparation</h2>
+            <ol class="step-list">
+                <li>Faites fondre le beurre avec l’huile dans une grande casserole à feu moyen-vif. Faites revenir l’oignon 2 à 3 minutes, jusqu’à ce qu’il soit tendre. Ajoutez l’ail et faites-le cuire environ 1 minute, jusqu’à ce qu’il embaume.</li>
+                <li>Ajoutez les champignons et 2 c. à café de thym, et faites cuire 5 minutes. Versez le vin et laissez cuire 3 minutes.</li>
+                <li>Saupoudrez les champignons de farine, mélangez bien et faites cuire 2 minutes. Ajoutez le bouillon, mélangez à nouveau et portez à ébullition. Baissez à feu doux-moyen, puis ajoutez le sel, le poivre et les cubes de bouillon émiettés.</li>
+                <li>Couvrez et laissez mijoter 10-15 minutes, en remuant de temps en temps, jusqu’à ce que la soupe épaississe.</li>
+                <li>Baissez à feu doux et ajoutez la crème. Laissez frémir doucement (sans bouillir). Rectifiez le sel et le poivre selon votre goût.</li>
+                <li>Ajoutez le persil et le reste du thym. Servez chaud.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

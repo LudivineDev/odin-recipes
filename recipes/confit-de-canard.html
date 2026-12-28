@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Confit de Canard</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Confit de Canard</h1>
-        <div class="meta"><span>20 min prep</span><span>2 hr 30 cook</span><span>24 hr rest</span><span>Main · Poultry</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Confit de Canard</h1>
+        <h1 data-lang="en" lang="en">Duck Confit</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>20 min de préparation</span><span>2 h 30 de cuisson</span><span>24 h de repos</span><span>Plat · Volaille</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>20 min prep</span><span>2 hr 30 cook</span><span>24 hr rest</span><span>Main · Poultry</span></div>
         <img src="../images/confit-de-canard.jpeg" alt="Confit de canard">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <div class="recipe-section">
             <h2>Ingrédients (pour 4 personnes)</h2>
             <ul class="ing-list">
@@ -53,6 +62,44 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <div class="recipe-section">
+            <h2>Ingredients (for 4 people)</h2>
+            <ul class="ing-list">
+                <li>2 duck legs</li>
+                <li>2 garlic cloves</li>
+                <li>1 sprig of thyme</li>
+                <li>1 glass of water</li>
+                <li>Bay leaves</li>
+                <li>Coarse salt</li>
+                <li>Pepper</li>
+                <li>Duck fat</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Equipment</h2>
+            <ul class="ing-list">
+                <li>Cast-iron Dutch oven</li>
+                <li>Plastic wrap</li>
+                <li>Large bowl</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Rub the duck legs with the coarse salt, thyme, bay leaves and garlic, then add pepper.</li>
+                <li>Cover with plastic wrap.</li>
+                <li>Refrigerate for 12 to 24 hours.</li>
+                <li>Rinse the legs in cold water.</li>
+                <li>Heat the duck fat in a Dutch oven.</li>
+                <li>Add a glass of water, the thyme, bay leaves and garlic cloves.</li>
+                <li>Add the duck legs.</li>
+                <li>Lower the heat to a bare simmer.</li>
+                <li>Cook for at least 2 h 30.</li>
+                <li>Enjoy right away, or keep in the refrigerator.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

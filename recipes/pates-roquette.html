@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Salade de Pâtes Roquette &amp; Boursin</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Salade de Pâtes Roquette &amp; Boursin</h1>
-        <div class="meta"><span>25 min</span><span>Salad · Pasta</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Salade de Pâtes Roquette &amp; Boursin</h1>
+        <h1 data-lang="en" lang="en">Arugula and Boursin Pasta Salad</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>25 min</span><span>Salade · Pâtes</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>25 min</span><span>Salad · Pasta</span></div>
         <img src="../images/pates-roquette.jpg" alt="Pasta salad">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo: Brynn, CC BY-SA 3.0, via Wikimedia Commons (stand-in — not the exact dish)</p>
         <div class="recipe-section">
             <h2>Ingrédients</h2>
@@ -39,6 +48,30 @@
             </ol>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo: Brynn, CC BY-SA 3.0, via Wikimedia Commons (stand-in — not the exact dish)</p>
+        <div class="recipe-section">
+            <h2>Ingredients</h2>
+            <ul class="ing-list">
+                <li>350 g (0.77 lb) pasta</li>
+                <li>3 large handfuls of arugula</li>
+                <li>8 slices of cured ham</li>
+                <li>350 g (0.77 lb) cherry tomatoes</li>
+                <li>2 zucchini, halved lengthwise then thinly sliced, sautéed in olive oil with garlic and herbes de Provence</li>
+                <li>240 g (0.53 lb) diced garlic and herb cheese, such as Boursin</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Instructions</h2>
+            <ol class="step-list">
+                <li>Cook the pasta al dente in salted boiling water, drain and let cool to lukewarm.</li>
+                <li>Sauté the sliced zucchini in olive oil with the garlic and herbes de Provence until tender and golden.</li>
+                <li>Cut the cherry tomatoes in half.</li>
+                <li>Toss the pasta, arugula, zucchini, cherry tomatoes, cured ham and diced Boursin together.</li>
+                <li>Serve lukewarm or at room temperature.</li>
+            </ol>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>

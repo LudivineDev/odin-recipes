@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Pâté de porc</title>
 </head>
 <body data-shelf="food">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Pâté de porc</h1>
-        <div class="meta"><span>1 h 30 au four, ou 3 h en bocaux</span><span><span data-half="1 terrine de 1 kg et 1 de 500 g, ou 4 à 5 bocaux de 350 ml">3 terrines de 1 kg, ou 9 bocaux de 350 ml</span></span><span>Charcuterie</span><span>FR</span></div>
+        <h1 data-lang="fr" lang="fr">Pâté de porc</h1>
+        <h1 data-lang="en" lang="en">Pork Pâté</h1>
+        <div class="meta" data-lang="fr" lang="fr"><span>1 h 30 au four, ou 3 h en bocaux</span><span><span data-half="1 terrine de 1 kg et 1 de 500 g, ou 4 à 5 bocaux de 350 ml">3 terrines de 1 kg, ou 9 bocaux de 350 ml</span></span><span>Charcuterie</span></div>
+        <div class="meta" data-lang="en" lang="en"><span>1 h 30 in the oven, or 3 h in jars</span><span><span data-half="1 terrine of 1 kg and 1 of 500 g, or 4 to 5 jars of 350 ml">3 terrines of 1 kg, or 9 jars of 350 ml</span></span><span>Charcuterie</span></div>
         <img src="../images/pate-de-porc.jpg" alt="Tranche de pâté de porc avec des cornichons">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="fr" lang="fr">
         <p class="photo-credit">Photo d'illustration : Romainbehar, CC0, via Wikimedia Commons</p>
         <div class="recipe-section">
             <h2>Ingrédients (pour <span data-half="1,5 kg ou 3,3 lb de viande">3 kg ou 6,6 lb de viande</span>)</h2>
@@ -87,7 +96,79 @@
             <p>Pour une autre quantité : <a href="./guide-salaison.html">guide de salaison</a></p>
         </div>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
-    <script src="../half.js?v=1"></script>
+    <div class="recipe-body" data-lang="en" lang="en">
+        <p class="photo-credit">Photo (illustration): Romainbehar, CC0, via Wikimedia Commons</p>
+        <div class="recipe-section">
+            <h2>Ingredients (for <span data-half="1.5 kg or 3.3 lb of meat">3 kg or 6.6 lb of meat</span>)</h2>
+            <ul class="ing-list">
+                <li><span data-half="550 g (1.2 lb)">1.1 kg (2.4 lb)</span> pork jowl (<span lang="fr">gorge de porc</span>)</li>
+                <li><span data-half="300 g (0.66 lb)">600 g (1.3 lb)</span> pork liver (<span lang="fr">foie de porc</span>)</li>
+                <li><span data-half="350 g (0.77 lb)">700 g (1.5 lb)</span> fresh pork belly (<span lang="fr">poitrine de porc fraîche</span>)</li>
+                <li><span data-half="300 g (0.66 lb)">600 g (1.3 lb)</span> lean pork shoulder (<span lang="fr">échine ou sauté</span>)</li>
+                <li><span data-half="1½ onions">3 onions</span></li>
+                <li><span data-half="3 to 4 cloves">6 to 7 cloves</span> of garlic</li>
+                <li><span data-half="1 egg">2 eggs</span></li>
+                <li><span data-half="5 to 6 cl">10 to 12 cl</span> red port</li>
+                <li><span data-half="1½ tablespoons">3 tablespoons</span> flour</li>
+                <li><span data-half="½ teaspoon">1 teaspoon</span> <a href="./quatre-epices.html">quatre-épices</a> (French four-spice mix)</li>
+                <li><span data-half="½ bunch">1 bunch</span> of parsley</li>
+                <li><span data-half="25 g (0.9 oz)">50 g (1.8 oz)</span> salt</li>
+                <li><span data-half="3.5 g">7 g</span> pepper</li>
+                <li>A few bay leaves and small sprigs of thyme, to lay on top</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Equipment</h2>
+            <ul class="ing-list">
+                <li>Meat grinder</li>
+                <li>For the oven: <span data-half="1 terrine of 1 kg and 1 of 500 g">3 terrines of 1 kg</span>, a large dish for the water bath, a meat thermometer if possible</li>
+                <li>For jars: <span data-half="4 to 5 jars">9 jars</span> of 350 ml with rubber seals, a sterilizer or a pressure cooker</li>
+            </ul>
+        </div>
+        <div class="recipe-section">
+            <h2>Preparing the meat</h2>
+            <ol class="step-list">
+                <li>Cut the meats, liver and onions into pieces that fit your grinder.</li>
+                <li>Grind, alternating the meats, liver, onions, garlic and parsley, so the mixture is even. Your butcher can grind the meat; in that case, chop the onions with a knife.</li>
+                <li>Add the flour, eggs, quatre-épices, port, salt and pepper. Mix until even, by hand if a spoon isn’t enough.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Cooking in the oven, in a terrine</h2>
+            <ol class="step-list">
+                <li>Preheat the oven to 160 °C (320 °F).</li>
+                <li>Fill the terrines, packing the meat down well. Lay bay leaves and thyme on top, then cover.</li>
+                <li>Set the terrines in a large dish and pour in hot water to halfway up the sides.</li>
+                <li>Bake at 160 °C. The pâté is done at 75 °C (167 °F) in the centre. Without a thermometer, allow about 1 h 30 for a 1 kg terrine.</li>
+                <li>With a thermometer, take the terrine out at around 72 °C, or even 70 °C: the temperature keeps rising out of the oven. Leave the thermometer in; if it doesn’t climb to 75 °C, put the terrine back in the oven.</li>
+                <li>Let cool, then wait 48 hours in the refrigerator before eating.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Cooking in jars, for keeping</h2>
+            <ol class="step-list">
+                <li>Rinse the jars in hot water and boil the rubber seals.</li>
+                <li>Fill the jars, packing down, without going over the line below the rim. Lay bay leaves and thyme on top.</li>
+                <li>Wipe the rims well, then close the jars.</li>
+                <li>Wedge the jars in the sterilizer and cover them with water, 3 cm above the lids.</li>
+                <li>Boil at 100 °C for 3 hours (or about 2 hours in a pressure cooker).</li>
+                <li>Let cool completely, then dry the jars and check that every seal holds.</li>
+            </ol>
+        </div>
+        <div class="recipe-section">
+            <h2>Storage</h2>
+            <ul class="ing-list">
+                <li>Oven-cooked terrine: in the refrigerator, to eat within 5 days of cooking. It is not a preserve.</li>
+                <li>Jars: keep for several months, up to a year, and get better with time.</li>
+                <li>Warning: boiling water at 100 °C does not destroy botulism spores. To keep meat at room temperature, pressure canning in equipment made for preserving is recommended. Throw away any jar that is bulging, badly sealed or smells off, without tasting it.</li>
+            </ul>
+        </div>
+        <p class="photo-credit">Jar method from La Cuisine de Philippe, oven cooking from Seb</p>
+        <div class="recipe-section">
+            <p>For another amount: <a href="./guide-salaison.html">curing guide</a></p>
+        </div>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
+    <script src="../half.js?v=2"></script>
 </body>
 </html>

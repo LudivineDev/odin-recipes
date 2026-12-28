@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico?v=2">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-    <link rel="stylesheet" href="../style.css?v=11">
+    <link rel="stylesheet" href="../style.css?v=12">
+    <script src="../lang.js?v=1"></script>
     <title>Conversion guide</title>
     <style>
         .recipe-body{max-width:calc(68rem + 2*var(--gutter));}
@@ -75,13 +76,21 @@
     </style>
 </head>
 <body data-shelf="baking">
-    <a href="../index.html" class="recipe-nav">← All recipes</a>
+    <div class="recipe-bar">
+        <a href="../index.html" class="recipe-nav"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Recettes</span></a>
+        <div class="languages" role="group" aria-label="Langue / Language">
+            <button type="button" value="fr" lang="fr"><img src="../images/flag-fr.svg" alt="" width="27" height="18">Français</button>
+            <button type="button" value="en" lang="en"><img src="../images/flag-ca.svg" alt="" width="36" height="18">English</button>
+        </div>
+    </div>
     <div class="recipe-hero">
-        <h1>Conversion guide</h1>
-        <div class="meta"><span>Oven, cups, spoons, grams, ounces</span><span>Guide</span></div>
+        <h1 data-lang="en" lang="en">Conversion guide</h1>
+        <h1 data-lang="fr" lang="fr">Guide de conversion</h1>
+        <div class="meta" data-lang="en" lang="en"><span>Oven, cups, spoons, grams, ounces</span><span>Guide</span></div>
+        <div class="meta" data-lang="fr" lang="fr"><span>Four, tasses, cuillères, grammes, onces</span><span>Guide</span></div>
         <img src="../images/conversion-guide.jpg" alt="A set of white measuring cups and spoons">
     </div>
-    <div class="recipe-body">
+    <div class="recipe-body" data-lang="en" lang="en">
         <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Matm%C3%A5tt.jpg">User Tor Svensson</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <symbol id="i-cup" viewBox="0 0 40 40"><path d="M4 9h25v10c0 9-5 14-12.500 14S4 28 4 19z" fill="currentColor"/><path d="M29 13h3a4.500 4.500 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
@@ -223,6 +232,140 @@
         </div>
         <p class="photo-credit">Most ingredient weights: <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur Baking</a>, rounded to the gram</p>
     </div>
-    <p><a href="../index.html" class="home-button">← All recipes</a></p>
+    <div class="recipe-body" data-lang="fr" lang="fr">
+        <p class="photo-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:Matm%C3%A5tt.jpg">User Tor Svensson</a>, <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+        <div class="chart">
+        <section class="ch oven" id="oven-fr">
+            <h2>Four</h2>
+            <div class="card-t"><table class="thermo">
+                <thead><tr><th scope="col">°F</th><td></td><th scope="col">°C</th><th scope="col">°C, chaleur tournante</th><th scope="col">Thermostat</th></tr></thead>
+                <tbody>
+                    <tr><td>500</td><td class="tube"><i style="background:#7A0F1E"></i></td><th scope="row">260</th><td>240</td><td>8–9</td></tr>
+                    <tr><td>475</td><td class="tube"><i style="background:#97161F"></i></td><th scope="row">245</th><td>225</td><td>8</td></tr>
+                    <tr><td>450</td><td class="tube"><i style="background:#B3231F"></i></td><th scope="row">230</th><td>210</td><td>7–8</td></tr>
+                    <tr><td>425</td><td class="tube"><i style="background:#C8361D"></i></td><th scope="row">220</th><td>200</td><td>7–8</td></tr>
+                    <tr><td>400</td><td class="tube"><i style="background:#D94E1C"></i></td><th scope="row">200</th><td>180</td><td>6–7</td></tr>
+                    <tr><td>375</td><td class="tube"><i style="background:#E4671D"></i></td><th scope="row">190</th><td>170</td><td>6–7</td></tr>
+                    <tr><td>350</td><td class="tube"><i style="background:#EC8022"></i></td><th scope="row">180</th><td>160</td><td>6</td></tr>
+                    <tr><td>325</td><td class="tube"><i style="background:#F0982F"></i></td><th scope="row">160</th><td>140</td><td>5–6</td></tr>
+                    <tr><td>300</td><td class="tube"><i style="background:#F3AE45"></i></td><th scope="row">150</th><td>130</td><td>5</td></tr>
+                    <tr><td>275</td><td class="tube"><i style="background:#F5C261"></i></td><th scope="row">140</th><td>120</td><td>4–5</td></tr>
+                    <tr><td>250</td><td class="tube"><i style="background:#F7D382"></i></td><th scope="row">120</th><td>100</td><td>4</td></tr>
+                    <tr class="bulb" aria-hidden="true"><td></td><td class="tube"><i></i></td><td colspan="3"></td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">Avec un four à chaleur tournante, suivez sa colonne : 20 °C de moins.</p>
+        </section>
+        <section class="ch grams" id="grams-fr">
+            <h2>Tasses en grammes</h2>
+            <div class="card-t"><table>
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grammes</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>1 tasse</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>½ tasse</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>¼ tasse</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>1 c. à soupe</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Farine</th><td>120</td><td>60</td><td>30</td><td>8</td></tr>
+                    <tr><th scope="row">Farine complète</th><td>113</td><td>57</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Poudre d’amandes</th><td>96</td><td>48</td><td>24</td><td>6</td></tr>
+                    <tr><th scope="row">Fécule de maïs</th><td>112</td><td>56</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Cacao en poudre</th><td>84</td><td>42</td><td>21</td><td>5</td></tr>
+                    <tr><th scope="row">Sucre blanc</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Cassonade, tassée</th><td>213</td><td>107</td><td>53</td><td>13</td></tr>
+                    <tr><th scope="row">Sucre glace</th><td>113</td><td>57</td><td>28</td><td>7</td></tr>
+                    <tr><th scope="row">Beurre</th><td>227</td><td>113</td><td>57</td><td>14</td></tr>
+                    <tr><th scope="row">Huile</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Miel</th><td>336</td><td>168</td><td>84</td><td>21</td></tr>
+                    <tr><th scope="row">Sirop d’érable</th><td>312</td><td>156</td><td>78</td><td>20</td></tr>
+                    <tr><th scope="row">Eau, lait</th><td>240</td><td>120</td><td>60</td><td>15</td></tr>
+                    <tr><th scope="row">Crème, yogourt</th><td>227</td><td>113</td><td>57</td><td>14</td></tr>
+                    <tr><th scope="row">Flocons d’avoine</th><td>89</td><td>45</td><td>22</td><td>6</td></tr>
+                    <tr><th scope="row">Riz cru</th><td>198</td><td>99</td><td>50</td><td>12</td></tr>
+                    <tr><th scope="row">Parmesan râpé</th><td>100</td><td>50</td><td>25</td><td>6</td></tr>
+                    <tr><th scope="row">Pépites de chocolat</th><td>170</td><td>85</td><td>43</td><td>11</td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">La farine est versée dans la tasse à la cuillère, puis arasée. Prise directement dans le sac, une tasse peut atteindre 140 g. Si une recette donne ses propres grammes, suivez-les.</p>
+            <p class="note">Un « stick » de beurre américain fait ½ tasse, soit 113 g.</p>
+        </section>
+        <section class="ch liquid" id="liquid-fr">
+            <h2>Tasses et bouteilles</h2>
+            <ul class="cups">
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k0-fr"><rect x="0" y="69" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k0-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>¼ tasse</b><span>60 ml</span><span>4 c. à soupe</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k1-fr"><rect x="0" y="63" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k1-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>⅓ tasse</b><span>80 ml</span><span>5⅓ c. à soupe</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k2-fr"><rect x="0" y="50" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k2-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>½ tasse</b><span>120 ml</span><span>8 c. à soupe</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k3-fr"><rect x="0" y="37" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k3-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>⅔ tasse</b><span>160 ml</span><span>10⅔ c. à soupe</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k4-fr"><rect x="0" y="31" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k4-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>¾ tasse</b><span>180 ml</span><span>12 c. à soupe</span></li>
+                <li><svg viewBox="0 0 124 96" aria-hidden="true"><clipPath id="k5-fr"><rect x="0" y="14" width="96" height="96"/></clipPath><path class="handle" d="M92 26h10a14 14 0 0 1 0 34H86"/><path class="fill" clip-path="url(#k5-fr)" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/><path class="rim" d="M8 12h84v32c0 26-16 44-42 44S8 70 8 44z"/></svg><b>1 tasse</b><span>240 ml</span><span>16 c. à soupe</span></li>
+            </ul>
+            <ul class="packs">
+                <li><svg viewBox="0 0 140 170" role="img" aria-label="1 pint : 2 tasses, 16 fl oz, 480 ml"><path class="fill" d="M28 4h84v16l24 26V160a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V46L28 20z"/><text class="big" x="70" y="64">1 pint</text><text x="70" y="94">2 tasses</text><text x="70" y="119">16 fl oz</text><text x="70" y="144">480 ml</text></svg></li>
+                <li><svg viewBox="0 0 150 200" role="img" aria-label="1 quart : 2 pints, 4 tasses, 32 fl oz, 960 ml"><path class="fill" d="M30 4h90v16l26 26V190a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V46L30 20z"/><text class="big" x="75" y="68">1 quart</text><text x="75" y="98">2 pints</text><text x="75" y="123">4 tasses</text><text x="75" y="148">32 fl oz</text><text x="75" y="173">960 ml</text></svg></li>
+                <li><svg viewBox="0 0 204 230" role="img" aria-label="1 gallon : 4 quarts, 16 tasses, 128 fl oz, 3,8 litres"><path class="handle thick" d="M160 54h20a16 16 0 0 1 16 16v62a16 16 0 0 1-16 16h-10"/><path class="fill" d="M8 4c8 8 16 4 24 4h122c-6 40 18 100 18 200 0 14-10 18-20 18H34c-14 0-20-6-20-18 0-90 22-130 14-160C24 30 14 24 8 4z"/><text class="big" x="94" y="84">1 gallon</text><text x="94" y="114">4 quarts</text><text x="94" y="139">16 tasses</text><text x="94" y="164">128 fl oz</text><text x="94" y="189">3,8 litres</text></svg></li>
+            </ul>
+            <p class="note">Ce sont des tasses américaines. Une tasse canadienne fait 250 ml, donc ½ fait 125 ml.</p>
+        </section>
+        <section class="ch volume" id="volume-fr">
+            <h2>Cuillères, tasses et ml</h2>
+            <ul class="spoons">
+                <li><svg class="sp tea" aria-hidden="true"><use href="#i-spoon"/></svg><div><b>1 c. à café = 5 ml</b><span>1 tsp, ou 1 c. à thé</span></div></li>
+                <li><svg class="sp" aria-hidden="true"><use href="#i-spoon"/></svg><div><b>1 c. à soupe = 15 ml</b><span>1 tbsp, ou 3 c. à café</span></div></li>
+            </ul>
+            <div class="card-t"><table class="even">
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg>tasse</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>c. à s.</th><th scope="col"><svg class="ic tea" aria-hidden="true"><use href="#i-spoon"/></svg>c. à c.</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>fl oz</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-jug"/></svg>ml</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-jug"/></svg>cl</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row"><span aria-label="aucune">–</span></th><td>1</td><td>3</td><td>½</td><td>15</td><td>1,5</td></tr>
+                    <tr><th scope="row">⅛</th><td>2</td><td>6</td><td>1</td><td>30</td><td>3</td></tr>
+                    <tr><th scope="row">¼</th><td>4</td><td>12</td><td>2</td><td>60</td><td>6</td></tr>
+                    <tr><th scope="row">⅓</th><td>5⅓</td><td>16</td><td>2⅔</td><td>80</td><td>8</td></tr>
+                    <tr><th scope="row">½</th><td>8</td><td>24</td><td>4</td><td>120</td><td>12</td></tr>
+                    <tr><th scope="row">⅔</th><td>10⅔</td><td>32</td><td>5⅓</td><td>160</td><td>16</td></tr>
+                    <tr><th scope="row">¾</th><td>12</td><td>36</td><td>6</td><td>180</td><td>18</td></tr>
+                    <tr><th scope="row">1</th><td>16</td><td>48</td><td>8</td><td>240</td><td>24</td></tr>
+                    <tr><th scope="row">2</th><td>32</td><td>96</td><td>16</td><td>480</td><td>48</td></tr>
+                    <tr><th scope="row">4</th><td>64</td><td>192</td><td>32</td><td>960</td><td>96</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section class="ch weight" id="weight-fr">
+            <h2>Onces et livres</h2>
+            <div class="card-t"><table class="even">
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-weight"/></svg>oz</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>lb</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grammes</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">1</th><td>–</td><td>28 g</td></tr>
+                    <tr><th scope="row">2</th><td>–</td><td>57 g</td></tr>
+                    <tr><th scope="row">4</th><td>¼</td><td>113 g</td></tr>
+                    <tr><th scope="row">8</th><td>½</td><td>227 g</td></tr>
+                    <tr><th scope="row">12</th><td>¾</td><td>340 g</td></tr>
+                    <tr><th scope="row">16</th><td>1</td><td>454 g</td></tr>
+                    <tr><th scope="row">32</th><td>2</td><td>907 g</td></tr>
+                    <tr><th scope="row">35</th><td>2,2</td><td>1 kg</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+        <section class="ch small" id="small-fr">
+            <h2>Petites cuillères en grammes</h2>
+            <div class="card-t"><table>
+                <thead><tr><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>grammes</th><th scope="col"><svg class="ic tea" aria-hidden="true"><use href="#i-spoon"/></svg>1 c. à café</th><th scope="col"><svg class="ic" aria-hidden="true"><use href="#i-spoon"/></svg>1 c. à soupe</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Sel fin</th><td>5–6</td><td>15–18</td></tr>
+                    <tr><th scope="row">Sel casher (Diamond Crystal)</th><td>3</td><td>8</td></tr>
+                    <tr><th scope="row">Levure chimique (poudre à pâte)</th><td>4</td><td>12</td></tr>
+                    <tr><th scope="row">Bicarbonate de soude</th><td>5–6</td><td>15–18</td></tr>
+                    <tr><th scope="row">Levure instantanée</th><td>3</td><td>9</td></tr>
+                    <tr><th scope="row">Épices moulues</th><td>2–3</td><td>6–8</td></tr>
+                </tbody>
+            </table></div>
+            <p class="note">Pour saler de la viande, pesez toujours le sel : voyez le <a href="./guide-salaison.html">guide de salaison</a>.</p>
+        </section>
+        <section class="ch eggs" id="eggs-fr">
+            <h2>Œufs durs, mollets, à la coque</h2>
+            <ul class="egg">
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F08A1D"/></svg><b>3 min</b><span>À la coque</span></li>
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F4A62E"/></svg><b>6 min</b><span>Mollet</span></li>
+                <li><svg viewBox="0 0 60 76" aria-hidden="true"><path class="white" d="M30 3c14 0 26 24 26 42a26 28 0 0 1-52 0C4 27 16 3 30 3z"/><circle class="yolk" cx="30" cy="46" r="14" style="fill:#F7CF6B"/></svg><b>10 min</b><span>Dur</span></li>
+            </ul>
+            <p class="note">Comptez à partir du moment où l’œuf entre dans l’eau bouillante.</p>
+        </section>
+        </div>
+        <p class="photo-credit">Poids de la plupart des ingrédients : <a href="https://www.kingarthurbaking.com/learn/ingredient-weight-chart">King Arthur Baking</a>, arrondis au gramme</p>
+    </div>
+    <p><a href="../index.html" class="home-button"><span data-lang="en" lang="en">← All recipes</span><span data-lang="fr" lang="fr">← Toutes les recettes</span></a></p>
 </body>
 </html>
