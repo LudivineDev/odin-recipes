@@ -151,6 +151,19 @@ body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
 }
 @media (max-width:374px){.browsing .categories{gap:0 12px;} .browsing .categories button{font-size:14px;} .browsing .categories .n{display:none;}}
 
+/* ---------- pull down to refresh (iPhone Home Screen) ---------- */
+.refresh{
+  position:fixed; top:calc(env(safe-area-inset-top) + 10px); left:50%; z-index:100; width:40px; height:40px;
+  display:grid; place-items:center; border-radius:50%; background:var(--page); border:1px solid var(--line);
+  box-shadow:0 4px 14px rgba(42,18,20,.2); transform:translate(-50%,-56px); opacity:0; pointer-events:none;
+}
+.refresh circle{fill:none; stroke:var(--accent); stroke-width:2.4; stroke-linecap:round;}
+.refresh.moving{transition:transform .25s ease,opacity .2s ease;}
+.refresh.spinning circle{stroke-dasharray:70 100 !important;}
+.refresh.spinning svg{animation:refresh-spin .7s linear infinite;}
+@keyframes refresh-spin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.refresh.spinning svg{animation-duration:1.6s;}}
+
 /* ---------- recipe page ---------- */
 html[lang="en"] [data-lang="fr"],html[lang="fr"] [data-lang="en"]{display:none !important;}
 .recipe-bar{
