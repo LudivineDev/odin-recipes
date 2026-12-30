@@ -55,9 +55,10 @@ ${hang?`<dl class="weights">${p.w.map((w,i)=>row(show(w[0]),g(w[1])+(i?`, −${M
 <div><h3>${L('The cure','Le salage')}</h3><dl>${row(bag?L('Fresh weight','Poids frais'):L('Meat and fat','Maigre et gras'),g(p.fresh))}${row(`${L('Salt','Sel')} (${pc(p.salt)})`,few(p.fresh*p.salt/100))}${K.extra.map(x=>row(`${L(x[0],x[1])} (${pc(x[2])})`,few(p.fresh*x[2]/100))).join('')}${row(L('Spices','Épices'),esc(spice(p)))}${bag?row(L('Time in the bag','Temps dans le sachet'),days(hang?diff(p.in,p.w[0][0]):p.cure)):''}${row(L('Weight to lose','Poids à perdre'),pc(p.lose))}${row(L('Ideal final weight','Poids final idéal'),about+g(goal(p)))}</dl>${p.note?`<h3 class="notes">Notes</h3><p class="text">${esc(p.note)}</p>`:''}
 <div class="links"><button class="del" data-edit>${L('Edit','Modifier')}</button>${hang&&!ok?`<button class="del" data-finish>${L('Finish it now','Terminer maintenant')}</button>`:''}<button class="del" data-drop="${esc(p.id)}">${L('Delete this piece','Supprimer cette pièce')}</button></div></div></div></section>`}
 
-function form(p){const k=p?p.k:'duck',K=kinds[k]||kinds.coppa,bag=K.bag>0,max=p&&p.w.length>(bag?0:1)?p.w[bag?0:1][0]:today(),v=x=>esc(String(x).replace('.',L('.',',')))
+// Once weighed while drying, a piece can't switch between bag and test piece: its weights would mean something else
+function form(p){const k=p?p.k:'duck',K=kinds[k]||kinds.coppa,bag=K.bag>0,fixed=p&&p.w.length>(bag?0:1),max=fixed?p.w[bag?0:1][0]:today(),v=x=>esc(String(x).replace('.',L('.',',')))
 return `<form class="fresh" id="make"><h2>${p?L('Edit ','Modifier : ')+esc(name(p)):L('Start a new piece','Nouvelle pièce')}</h2><div class="fields">
-${p?`<input type="hidden" id="fk" value="${esc(k)}">`:`<label>${L('What are you curing?','Que salez-vous ?')}<select id="fk">${Object.entries(kinds).map(([i,x])=>`<option value="${i}">${L(...x.name)}</option>`).join('')}</select></label>`}<label class="${p?'wide':''}">${L('Name (optional)','Nom (facultatif)')}<input id="fn" maxlength="60" autocomplete="off" value="${esc(p?.name)}"></label>
+<label>${L('What are you curing?','Que salez-vous ?')}<select id="fk">${Object.entries(kinds).map(([i,x])=>`<option value="${i}"${i===k?' selected':''}${fixed&&x.bag>0!==bag?' disabled':''}>${L(...x.name)}</option>`).join('')}</select></label><label>${L('Name (optional)','Nom (facultatif)')}<input id="fn" maxlength="60" autocomplete="off" value="${esc(p?.name)}"></label>
 <label><span id="lf"></span><input id="ff" inputmode="decimal" autocomplete="off" value="${p?v(p.fresh):''}" required></label><label>${L('Salt (%)','Sel (%)')}<input id="fs" inputmode="decimal" value="${v(p?p.salt:K.salt)}" required></label>
 <label><span id="ld"></span><input id="fd" type="date" value="${p?p.in:today()}" max="${max}" required></label><label><span id="lc"></span><input id="fc" inputmode="decimal" autocomplete="off" value="${p?(bag?p.cure:v(p.w[0]?.[1]??'')):K.bag}" required></label>
 <label class="wide">${L('Weight to lose (%)','Poids à perdre (%)')}<input id="fl" inputmode="decimal" value="${v(p?p.lose:K.lose)}" required></label><label class="wide">${L('Spices','Épices')}<input id="fp" maxlength="200" value="${esc(p?spice(p):L(...K.spice))}"></label>
@@ -114,11 +115,14 @@ if(e.target.dataset.note){const id=e.target.dataset.note,v=$('n-'+id).value.trim
 if(e.target.id==='weigh'){const v=grams('wg'),d=$('wd').value;if(!(v>0))return $('wg').focus();return save(()=>change(p.id,{w:{...p.raw.w,[d]:v}}),blank)}
 const k=$('fk').value,K=kinds[k]||kinds.coppa,bag=K.bag>0,f=grams('ff'),lose=num('fl'),sp=$('fp').value.trim();for(const[i,ok]of[['ff',f>0],['fs',num('fs')>0],['fc',bag?num('fc')>=1:grams('fc')>0],['fl',lose>0&&lose<100]])if(!ok)return $(i).focus()
 const data={k,name:$('fn').value.trim(),fresh:f,salt:num('fs'),lose,cure:bag?Math.round(num('fc')):0,in:$('fd').value,spice:K.spice.includes(sp)?'':sp,note:$('fo').value.trim()}
-if(mode==='edit'){if(bag)return save(()=>change(p.id,data),()=>mode='view')
-const now={...raw(p),...data};if(p.w.length)delete now.w[p.w[0][0]];now.w={...now.w,[data.in]:grams('fc')};return save(()=>put(p.id,now),()=>mode='view')}
+if(mode==='edit'){const was=kind(p).bag>0;if(bag&&was)return save(()=>change(p.id,data),()=>mode='view')
+const now={...raw(p),...data};now.w={...now.w};if(!was&&p.w.length)delete now.w[p.w[0][0]];if(!bag)now.w[data.in]=grams('fc');return save(()=>put(p.id,now),()=>mode='view')}
 const id=Date.now().toString(36);save(()=>put(id,{...data,done:false,w:bag?{}:{[data.in]:grams('fc')}}),()=>{sel=id;mode='view'})})
 
-document.addEventListener('input',e=>{if(mode==='view')return;if(e.target.id==='fk'){const K=kinds[e.target.value],v=x=>String(x).replace('.',L('.',','));$('fs').value=v(K.salt);$('fc').value=K.bag||'';$('fl').value=K.lose;$('fp').value=L(...K.spice)}if(e.target.closest('#make'))sum()})
+document.addEventListener('input',e=>{if(mode==='view')return;if(e.target.id==='fk'){const K=kinds[e.target.value],v=x=>String(x).replace('.',L('.',',')),p=mode==='edit'&&cur(),O=p&&kind(p)
+// Editing keeps the salt really used, and whatever differed from the guide
+if(!p)$('fs').value=v(K.salt);$('fl').value=v(p&&p.lose!==O.lose?p.lose:K.lose);$('fp').value=p?.spice||L(...K.spice)
+$('fc').value=p&&!K.bag&&!O.bag?v(p.w[0]?.[1]??''):p&&K.bag&&O.bag&&p.cure!==O.bag?p.cure:K.bag||''}if(e.target.closest('#make'))sum()})
 addEventListener('resize',()=>{if(mode==='view'&&cur())chart(cur())})
 
 // A copy of the whole log, as a file: share sheet on a phone, download on a computer
