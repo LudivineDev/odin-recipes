@@ -28,11 +28,11 @@ The basic website will consist of a main index page which will have links to a f
 
 ## The curing log
 
-`curing-log.html` ("Mes salaisons") follows each piece of dry-cured meat: dates, weights, ideal final weight, notes. What people enter is saved in their own browser (`localStorage`, key `curing-log`), never in this repository; "Save a copy" / "Open a copy" moves it to another device. The salt, days and weight loss of each meat, at the top of `curing-log.js`, are those of `recipes/guide-salaison.html`: change both together. Keep the names of the saved fields, or old logs will no longer open.
+`curing-log.html` ("Mes salaisons") follows each piece of dry-cured meat: dates, weights, ideal final weight, notes. What people enter is saved in their own browser (`localStorage`, key `curing-log`), never in this repository. A device connected with a GitHub access key (fine-grained, only the private repository `LudivineDev/curing-log`, "Contents: Read and write") also shares it there, in `log.json`, and combines the changes of all devices. Never put a key in this repository. "Save a copy" / "Open a copy" is a backup as a file. The salt, days and weight loss of each meat, at the top of `curing-log.js`, are those of `recipes/guide-salaison.html`: change both together. Keep the names of the saved fields, or old logs will no longer open.
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js`, `search.js`, `curing-log.css` and `curing-log.js`. After editing one, raise its number in `style.css?v=15` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page), `search.js?v=12` (`index.html`) or `curing-log.css?v=1` and `curing-log.js?v=1` (`curing-log.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js`, `search.js`, `curing-log.css` and `curing-log.js`. After editing one, raise its number in `style.css?v=15` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page), `search.js?v=12` (`index.html`) or `curing-log.css?v=2` and `curing-log.js?v=2` (`curing-log.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

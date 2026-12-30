@@ -1,5 +1,6 @@
 // "My curing log" / "Mes salaisons" (curing-log.html): follows each piece of dry-cured meat,
-// from the bag to its ideal final weight. Everything is saved in this browser.
+// from the bag to its ideal final weight. Everything is saved in this browser and, on devices
+// connected with a key, in a private GitHub repository (see "GitHub" below).
 (() => {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 // Every text is written as L('English','Français')
@@ -21,11 +22,11 @@ saucisson:{name:['Saucisson','Saucisson'],salt:2.5,extra:[['Sugar','Sucre',.5],[
 const kind=p=>kinds[p.k]||kinds.coppa,name=p=>p.name||L(...kind(p).name),spice=p=>p.spice||L(...kind(p).spice)
 
 let all=[],sel=null,mode='view'
-const read=([id,p])=>({id,raw:p,k:p.k,name:p.name,spice:p.spice,note:p.note,done:!!p.done,in:p.in,fresh:+p.fresh||0,salt:+p.salt||0,lose:+p.lose||kinds[p.k]?.lose||35,cure:+p.cure||0,w:Object.entries(p.w||{}).map(([d,v])=>[d,+v]).filter(w=>w[1]>0).sort((a,b)=>a[0]<b[0]?-1:1)})
+const read=([id,p])=>({id,raw:p,k:p.k,name:p.name,spice:p.spice,note:p.note,done:!!p.done,in:p.in,fresh:+p.fresh||0,salt:+p.salt||0,lose:+p.lose||kinds[p.k]?.lose||35,cure:+p.cure||0,w:Object.entries(p.w||{}).filter(w=>DAY.test(w[0])).map(([d,v])=>[d,+v]).filter(w=>w[1]>0).sort((a,b)=>a[0]<b[0]?-1:1)})
 // Saved on this device: {id: piece}, a piece's weights being {date: grams}
-const KEY='curing-log',stored=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}}
-const load=()=>{all=Object.entries(stored()).filter(e=>e[1]?.in).map(read).sort((a,b)=>a.in<b.in?-1:a.in>b.in?1:a.id<b.id?-1:1)}
-const store=log=>{localStorage.setItem(KEY,JSON.stringify(log));navigator.storage?.persist?.().catch(()=>{});load()}
+const DAY=/^\d{4}-\d\d-\d\d$/,KEY='curing-log',stored=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}}
+const load=()=>{all=Object.entries(stored()).filter(e=>DAY.test(e[1]?.in)).map(read).sort((a,b)=>a.in<b.in?-1:a.in>b.in?1:a.id<b.id?-1:1)}
+const store=log=>{localStorage.setItem(KEY,JSON.stringify(log));navigator.storage?.persist?.().catch(()=>{});load();sync()}
 const put=(id,p)=>{const log=stored();if(p)log[id]=p;else delete log[id];store(log)},change=(id,part)=>put(id,{...stored()[id],...part})
 const list=()=>all.filter(p=>!p.done),cur=()=>list().find(p=>p.id===sel)
 const last=p=>p.w.at(-1),loss=p=>p.w.length?100*(1-last(p)[1]/p.w[0][1]):0,goal=p=>(p.w.length?p.w[0][1]:p.fresh)*(1-p.lose/100),ready=p=>p.w.length>0&&last(p)[1]<=goal(p)+.01
@@ -43,7 +44,7 @@ return `<svg viewBox="0 0 150 200" aria-hidden="true">${hang?`<path d="M75 0V${5
 function piece(p){const bag=p.cure>0,K=kind(p),hang=p.w.length,out=plus(p.in,p.cure),left=diff(today(),out),e=eta(p),ok=ready(p);let h,t
 if(ok){h=L(`${name(p)} is ready`,`${name(p)} : c’est prêt`);t=L(`It has lost ${Math.round(loss(p))}% of its weight. The goal was ${p.lose}%.`,`Perte de ${Math.round(loss(p))} % de son poids. L’objectif était de ${pc(p.lose)}.`)}
 else if(hang){h=L(`${g(last(p)[1]-goal(p))} left to lose`,`Encore ${g(last(p)[1]-goal(p))} à perdre`);t=e&&e>=today()?L(`At this pace, it will be ready around ${show(e)}.`,`À ce rythme, ce sera prêt vers le ${show(e)}.`.replace('..','.')):hang>1?L('Weigh it again to update the date.','Pesez à nouveau pour mettre la date à jour.'):L(`Drying usually takes ${K.time[0]}.`,`Le séchage prend en général ${K.time[1]}.`)}
-else if(left>0){h=L(`Leave it in the bag ${left} more ${left===1?'day':'days'}`,`Encore ${days(left)} dans le sachet`);t=L(`Rinse it on ${show(out)}. Turn the bag from time to time.`,`À rincer le ${show(out)}. Retournez le sachet de temps en temps.`)}
+else if(left>0){h=L(`Leave it in the bag ${left} more ${left===1?'day':'days'}`,`Encore ${days(left)} dans le sachet`);t=L(`Rinse it on ${show(out)}. Turn the bag from time to time.`,`À rincer le ${show(out)}. Retournez le sachet de temps en temps.`.replace('..','.'))}
 else{h=L('Rinse it, dry it and weigh it','Rincez, séchez et pesez');t=L(`It has been in the bag for ${days(diff(p.in,today()))}. This weight is the starting point for drying.`,`Dans le sachet depuis ${days(diff(p.in,today()))}. Ce poids est le point de départ du séchage.`)}
 const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,about=hang?'':L('About ','Environ ')
 return `<section><div class="next"><div><h2>${esc(h)}</h2><p>${esc(t)}</p><div class="ideal"><div><b>${g(hang?last(p)[1]:p.fresh)}</b>${hang?(bag?L('Last weight','Dernier poids'):L('Test piece, last weight','Pièce témoin, dernier poids')):L('Fresh weight','Poids frais')}</div><div><b>${about}${g(goal(p))}</b>${L('Ideal final weight','Poids final idéal')}</div></div></div>
@@ -81,7 +82,8 @@ if(mode==='edit'&&!cur())mode='view'
 // New data from another phone must not wipe what is being typed
 const key=mode+sel+lang,kept=key===drawn?vals():null,f=document.activeElement?.id,at=f&&document.activeElement.selectionStart;drawn=key
 document.title=L('Curing log','Carnet de salaison');$('title').textContent=L('My curing log','Mes salaisons');$('new').textContent=L('Start a new piece','Nouvelle pièce')
-$('keep').textContent=L('Your log is saved on this device only. Save a copy from time to time, or to move it to another device.','Votre carnet est enregistré sur cet appareil seulement. Faites une copie de temps en temps, ou pour le passer sur un autre appareil.');$('copy').textContent=L('Save a copy','Enregistrer une copie');$('open').textContent=L('Open a copy','Ouvrir une copie');$('copy').hidden=!all.length
+$('copy').textContent=L('Save a copy','Enregistrer une copie');$('open').textContent=L('Open a copy','Ouvrir une copie');$('copy').hidden=!all.length
+status()
 $('pieces').innerHTML=pieces.map(p=>`<button class="piece" data-id="${esc(p.id)}" aria-pressed="${mode!=='new'&&p.id===sel}">${draw(p)}<b>${esc(name(p))}</b>${state(p)}</button>`).join('')
 $('view').innerHTML=mode==='new'?form():mode==='edit'?form(cur()):cur()?piece(cur()):`<p class="empty">${L('Nothing is curing right now. Start a new piece to begin your log.','Rien au salage pour le moment. Ajoutez une nouvelle pièce pour commencer votre carnet.')}</p>`
 const done=all.filter(p=>p.done).sort((a,b)=>(last(b)?.[0]||'')<(last(a)?.[0]||'')?-1:1)
@@ -127,11 +129,59 @@ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=
 $('open').addEventListener('click',()=>$('file').click())
 $('file').addEventListener('change',async()=>{const f=$('file').files[0];$('file').value='';if(!f)return
 let got;try{got=JSON.parse(await f.text())}catch{}
-const good=got?.curingLog?Object.entries(got.pieces||{}).filter(([,p])=>kinds[p?.k]&&/^\d{4}-\d\d-\d\d$/.test(p.in)&&p.fresh>0):[]
+const good=got?.curingLog?Object.entries(got.pieces||{}).filter(([,p])=>kinds[p?.k]&&DAY.test(p.in)&&p.fresh>0):[]
 if(!good.length)return say(L('This file is not a copy of the log.','Ce fichier n’est pas une copie du carnet.'))
 const before=stored();save(()=>store({...before,...Object.fromEntries(good)}),()=>say(L(`${good.length} ${good.length===1?'piece':'pieces'} opened from the copy`,`${good.length} ${good.length===1?'pièce ouverte':'pièces ouvertes'} depuis la copie`),()=>store(before)))})
 
+// GitHub: the log is one file, log.json, in a private repository. Each device has its own copy and
+// remembers the last version shared with GitHub (BASE), so changes made on two devices are combined.
+const REPO='LudivineDev/curing-log',API='https://api.github.com/repos/'+REPO,BASE='curing-log-base',TOKEN='curing-log-key'
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},base=()=>{try{return JSON.parse(get(BASE))||{}}catch{return{}}}
+const isMap=x=>!!x&&typeof x==='object'&&!Array.isArray(x)
+const flat=x=>isMap(x)?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+flat(x[k])).join()+'}':JSON.stringify(x)??'',same=(a,b)=>flat(a)===flat(b)
+// What changed on one side wins; changed on both: field by field, and a change wins over a deletion
+const merge=(was,mine,theirs)=>{if(same(mine,theirs)||same(mine,was))return theirs;if(same(theirs,was))return mine
+if(isMap(mine)&&isMap(theirs)){const out={};for(const k of new Set([...Object.keys(theirs),...Object.keys(mine)])){const v=merge(isMap(was)?was[k]:undefined,mine[k],theirs[k]);if(v!==undefined)out[k]=v}return out}
+return mine===undefined?theirs:mine}
+const encode=x=>{let s='';for(const b of new TextEncoder().encode(JSON.stringify(x,null,1)))s+=String.fromCharCode(b);return btoa(s)}
+const decode=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0))))
+const call=async(path,key,body)=>{const r=await fetch(API+path,{method:body?'PUT':'GET',cache:'no-store',signal:AbortSignal.timeout?.(20000),headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});return{code:r.status,data:await r.json().catch(()=>({}))}}
+const fail=why=>Object.assign(new Error(why),{why})
+async function exchange(key){for(let n=0;n<4;n++){
+const got=await call('/contents/log.json',key);let theirs={},sha
+if(got.code===200){sha=got.data.sha;theirs=null;try{theirs=decode(got.data.content).pieces}catch{}if(!isMap(theirs)||!got.data.content)throw fail('file')}
+else if(got.code===404){if((await call('',key)).code!==200)throw fail('key')} // the repository opens: only the file is missing yet
+else throw fail(got.code===401?'key':'busy')
+const mine=stored(),all3=merge(base(),mine,theirs)||{}
+if(!sha||!same(all3,theirs)){const put=await call('/contents/log.json',key,{message:'Curing log',content:encode({curingLog:1,pieces:all3}),sha})
+if(put.code===409||put.code===422){await new Promise(r=>setTimeout(r,300*(n+1)));continue} // another device saved first: read again
+if(put.code===401||put.code===403||put.code===404)throw fail('write');if(put.code>201)throw fail('busy')}
+if(get(TOKEN)!==key)return // disconnected meanwhile
+localStorage.setItem(KEY,JSON.stringify(merge(mine,stored(),all3)||{}));localStorage.setItem(BASE,JSON.stringify(all3)) // keeps what was typed meanwhile
+return}throw fail('busy')}
+let running=null,again=false,trouble='',at=null
+function sync(){const key=get(TOKEN);if(!key)return Promise.resolve();if(running){again=true;return running}
+running=(async()=>{const before=flat(stored());try{do{again=false;await exchange(key)}while(again);trouble='';at=new Date()}catch(e){trouble=e.why||'offline'}
+running=null;if(flat(stored())!==before){load();render()}else status()})();return running}
+const troubles={key:()=>L('GitHub refuses the key. It may be wrong, expired, or not allowed to open the curing-log repository.','GitHub refuse la clé. Elle est peut-être fausse, expirée ou sans accès au dépôt curing-log.'),write:()=>L('The key can read the log but not save it. It needs the permission “Contents: Read and write”.','La clé peut lire le carnet, mais pas l’enregistrer. Il lui faut l’autorisation « Contents : Read and write ».'),
+file:()=>L('The file log.json on GitHub can’t be read. Nothing was changed there.','Le fichier log.json sur GitHub est illisible. Rien n’y a été modifié.'),busy:()=>L('GitHub is not answering properly. The app will try again.','GitHub ne répond pas correctement. L’application réessaiera.'),offline:()=>L('No connection. The app will try again.','Pas de connexion. L’application réessaiera.')}
+function status(){const on=!!get(TOKEN),wait=on&&!same(stored(),base())
+$('keep').textContent=!on?trouble?troubles[trouble]():L('Your log is saved on this device only. Connect it to GitHub to see the same log on all your devices.','Votre carnet est enregistré sur cet appareil seulement. Connectez-le à GitHub pour voir le même carnet sur tous vos appareils.')
+:trouble?troubles[trouble]()+(wait?' '+L('Your latest changes are kept on this device.','Vos derniers changements sont gardés sur cet appareil.'):''):at&&!wait?L('Saved on GitHub at ','Enregistré sur GitHub à ')+at.toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}):L('Saving on GitHub…','Enregistrement sur GitHub…')
+$('keep').classList.toggle('bad',!!trouble)
+$('connect').textContent=L('Connect to GitHub','Connecter à GitHub');$('connect').hidden=on||!$('key-form').hidden;$('leave').textContent=L('Disconnect this device','Déconnecter cet appareil');$('leave').hidden=!on
+$('key-label').textContent=L('GitHub access key','Clé d’accès GitHub');$('key-go').textContent=L('Connect','Connecter');$('key-no').textContent=L('Cancel','Annuler')}
+const showKey=on=>{$('key-form').hidden=!on;$('key').value='';if(!get(TOKEN))trouble='';status();if(on)$('key').focus()}
+$('connect').addEventListener('click',()=>showKey(true));$('key-no').addEventListener('click',()=>showKey(false))
+$('key-form').addEventListener('submit',async e=>{e.preventDefault();e.stopPropagation();const key=$('key').value.trim();if(!/^[\w-]+$/.test(key))return $('key').focus()
+$('key-go').disabled=true;try{localStorage.setItem(TOKEN,key)}catch{}trouble='';await sync();$('key-go').disabled=false
+if(trouble==='key'||trouble==='write'){localStorage.removeItem(TOKEN);status();return $('keep').scrollIntoView({block:'center'})}showKey(false);if(!trouble)say(L('Connected to GitHub','Connecté à GitHub'))})
+$('leave').addEventListener('click',()=>{const key=get(TOKEN),was=get(BASE);localStorage.removeItem(TOKEN);localStorage.removeItem(BASE);trouble='';at=null;status()
+say(L('Disconnected. The log stays on this device.','Déconnecté. Le carnet reste sur cet appareil.'),()=>{localStorage.setItem(TOKEN,key);if(was)localStorage.setItem(BASE,was);sync()})})
+// See the other devices' changes: on opening, on coming back, and every minute while the page is in view
+const look=()=>{if(!document.hidden)sync()};document.addEventListener('visibilitychange',look);addEventListener('online',look);addEventListener('pageshow',e=>{if(e.persisted)look()});setInterval(look,60000)
+
 addEventListener('storage',e=>{if(e.key===KEY){load();render()}}) // changed in another tab
 document.addEventListener('language',render) // the flags, from lang.js
-load();render()
+load();render();sync()
 })();
