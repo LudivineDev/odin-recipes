@@ -26,9 +26,13 @@ The basic website will consist of a main index page which will have links to a f
    The search already knows common French/English pairs (porc = pork). To teach it a new pair, add it to `SAME_WORDS` at the top of `search.js`.
 4. **Check it locally.** From the project root, run a static server (e.g. `python3 -m http.server 8000`) and open `http://localhost:8000/index.html`. Confirm the card shows up, the image loads, searching for one of its ingredients finds it, and the recipe page looks right.
 
+## The curing log
+
+`curing-log.html` ("Mes salaisons") follows each piece of dry-cured meat: dates, weights, ideal final weight, notes. What people enter is saved in their own browser (`localStorage`, key `curing-log`), never in this repository; "Save a copy" / "Open a copy" moves it to another device. The salt, days and weight loss of each meat, at the top of `curing-log.js`, are those of `recipes/guide-salaison.html`: change both together. Keep the names of the saved fields, or old logs will no longer open.
+
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js` and `search.js`. After editing one, raise its number in `style.css?v=14` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page) or `search.js?v=12` (`index.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js`, `search.js`, `curing-log.css` and `curing-log.js`. After editing one, raise its number in `style.css?v=15` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page), `search.js?v=12` (`index.html`) or `curing-log.css?v=1` and `curing-log.js?v=1` (`curing-log.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status

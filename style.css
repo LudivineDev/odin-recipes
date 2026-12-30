@@ -85,7 +85,7 @@ body:not(.browsing) .categories [data-shelf="all"]{display:none;}
 .browsing #search{height:52px;}
 .masthead #search:focus-visible{outline-offset:0;}
 .browsing .categories{grid-column:1/-1; display:flex; flex-wrap:wrap; gap:0 clamp(14px,4vw,34px); border:0;}
-.browsing .guides{display:flex; gap:inherit;}
+.browsing .guides{display:flex; flex-wrap:wrap; gap:inherit;}
 .browsing .categories a{align-items:baseline; min-height:48px; padding:12px 0 8px; font-size:clamp(15px,4vw,18px);}
 .browsing .categories button{
   width:auto; gap:6px; align-items:baseline; min-height:48px; padding:12px 0 8px; border-top:0; border-bottom:4px solid transparent;
@@ -161,7 +161,7 @@ body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
   .browsing .languages{top:0; gap:12px; padding:0;}
   .browsing .languages button{min-height:40px;}
   .browsing .categories{margin-right:0;}
-  .browsing .guides{width:100%; gap:22px; border-top:1px solid var(--wine-line);}
+  .browsing .guides{width:100%; gap:0 22px; border-top:1px solid var(--wine-line);}
   .browsing .categories a{min-height:44px; padding:11px 0; font-size:15px;}
   .shelf{padding:40px 0 44px;}
   .grid,body:not(.browsing) .shelf .grid{grid-template-columns:1fr 1fr; gap:24px 16px;}
@@ -171,6 +171,8 @@ body:not(.browsing) [data-shelf="baking"] .card img{aspect-ratio:1.5;}
 }
 /* The French category names are a little longer */
 @media (max-width:430px){[lang="fr"] .browsing .categories{column-gap:12px;} .browsing .longer{display:none;} [lang="fr"] .browsing .categories button{gap:4px; font-size:14px;}}
+/* Three links under the categories: "Salaison", not "Guide de salaison" */
+@media (max-width:480px){.browsing .guides .longer{display:none;} .browsing .guides .cap{display:inline-block;} .browsing .guides .cap::first-letter{text-transform:uppercase;}}
 @media (max-width:374px){.browsing .categories{gap:0 12px;} .browsing .categories button{font-size:14px;} .browsing .categories .n{display:none;}}
 
 /* ---------- pull down to refresh (iPhone Home Screen) ---------- */
