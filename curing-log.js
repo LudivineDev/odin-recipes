@@ -85,7 +85,8 @@ const key=mode+sel+lang,kept=key===drawn?vals():null,f=document.activeElement?.i
 document.title=L('Curing log','Carnet de salaison');$('title').textContent=L('My curing log','Mes salaisons');$('new').textContent=L('Start a new piece','Nouvelle pièce')
 $('copy').textContent=L('Save a copy','Enregistrer une copie');$('open').textContent=L('Open a copy','Ouvrir une copie');$('copy').hidden=!all.length
 status()
-$('pieces').innerHTML=pieces.map(p=>`<button class="piece" data-id="${esc(p.id)}" aria-pressed="${mode!=='new'&&p.id===sel}">${draw(p)}<b>${esc(name(p))}</b>${state(p)}</button>`).join('')
+const twin=p=>pieces.some(q=>q!==p&&name(q)===name(p)) // same name: the fresh weight tells them apart
+$('pieces').style.setProperty('--n',pieces.length||1);$('pieces').innerHTML=pieces.map(p=>`<button class="piece" data-id="${esc(p.id)}" aria-pressed="${mode!=='new'&&p.id===sel}">${draw(p)}<b>${esc(name(p))}</b>${twin(p)?`<i>${g(p.fresh)}</i>`:''}<span>${state(p)}</span></button>`).join('')
 $('view').innerHTML=mode==='new'?form():mode==='edit'?form(cur()):cur()?piece(cur()):`<p class="empty">${L('Nothing is curing right now. Start a new piece to begin your log.','Rien au salage pour le moment. Ajoutez une nouvelle pièce pour commencer votre carnet.')}</p>`
 const done=all.filter(p=>p.done).sort((a,b)=>(last(b)?.[0]||'')<(last(a)?.[0]||'')?-1:1)
 $('finished').hidden=!done.length;$('finished').querySelector('h2').textContent=L('Finished','Terminées')
@@ -103,7 +104,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 if(b.id==='back'){const f=undo;if(f)save(f)}
 else if(b.id==='new'){mode='new';drawn='';render();$('view').scrollIntoView({block:'start'})}
 else if('cancel'in d){mode='view';render()}
-else if(d.id){sel=d.id;mode='view';render()}
+else if(d.id){sel=d.id;mode='view';render();if($('view').getBoundingClientRect().top>innerHeight*.6)$('view').scrollIntoView({block:'start'})}
 else if('edit'in d){mode='edit';drawn='';render()}
 else if('finish'in d)save(()=>change(p.id,{done:true}),()=>say(L(`${name(p)} moved to Finished`,`${name(p)} : dans les pièces terminées`),()=>change(p.id,{done:false})))
 else if(d.back)save(()=>change(d.back,{done:false}),()=>{sel=d.back;mode='view'})
