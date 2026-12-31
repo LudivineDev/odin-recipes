@@ -19,7 +19,10 @@ jowl:{name:['Guanciale','Guanciale'],salt:2.25,extra:[['Sugar','Sucre',1.5]],bag
 coppa:{name:['Coppa','Coppa'],salt:2.25,extra:[],bag:15,lose:35,time:['2 to 3 months','2 à 3 mois'],spice:['Pepper, garlic, bay leaf, juniper','Poivre, ail, laurier, genièvre']},
 belly:{name:['Dried pork belly','Poitrine séchée'],salt:3.5,extra:[['Sugar','Sucre',.35],['Pepper','Poivre',.2]],bag:7,lose:30,time:['about 6 weeks','environ 6 semaines'],spice:['Pepper','Poivre']},
 saucisson:{name:['Saucisson','Saucisson'],salt:2.5,extra:[['Sugar','Sucre',.5],['Pepper','Poivre',.25],['Granulated garlic','Ail semoule',.5]],bag:0,lose:45,time:['about 3 weeks','environ 3 semaines'],spice:['Infused red wine, pepper coating','Vin rouge infusé, enrobage au poivre']}}
-const kind=p=>kinds[p.k]||kinds.coppa,name=p=>p.name||L(...kind(p).name),spice=p=>p.spice||L(...kind(p).spice)
+// Spices people type are shown in the page's language when they are in this list, and as typed otherwise
+const spices=[['pepper','poivre'],['black pepper','poivre noir'],['white pepper','poivre blanc'],['pink pepper','baies roses'],['sichuan pepper','poivre du Sichuan'],['peppercorns','poivre en grains'],['garlic','ail'],['granulated garlic','ail semoule'],['garlic powder','ail en poudre'],['onion powder','oignon en poudre'],['bay leaf','laurier'],['bay leaves','feuilles de laurier'],['bay','laurier'],['juniper','genièvre'],['juniper berries','baies de genièvre'],['thyme','thym'],['rosemary','romarin'],['sage','sauge'],['oregano','origan'],['fennel','fenouil'],['fennel seeds','graines de fenouil'],['coriander','coriandre'],['cumin','cumin'],['nutmeg','muscade'],['cloves','clous de girofle'],['cinnamon','cannelle'],['ginger','gingembre'],['mustard','moutarde'],['chili','piment'],['chilli','piment'],['chili flakes','piment en flocons'],['smoked paprika','paprika fumé'],['espelette pepper','piment d’Espelette'],['herbes de provence','herbes de Provence'],['spices','épices'],['herbs','herbes'],['sugar','sucre'],['brown sugar','cassonade'],['honey','miel'],['maple syrup','sirop d’érable'],['red wine','vin rouge'],['white wine','vin blanc'],['orange zest','zeste d’orange'],['lemon zest','zeste de citron'],['and','et']]
+const inLang=text=>{const to=lang==='fr'?1:0;return text.split(/(\s*[,;+&/\n]\s*|\s+(?:and|et)\s+)/i).map(w=>{const k=w.trim().toLowerCase().replace(/'/g,'’'),t=k&&spices.find(s=>s[1-to].toLowerCase()===k)?.[to];return !t?w:/^\s/.test(w)?' '+t+' ':/^\p{Lu}/u.test(w)?t[0].toUpperCase()+t.slice(1):t}).join('')}
+const kind=p=>kinds[p.k]||kinds.coppa,name=p=>p.name||L(...kind(p).name),spice=p=>p.spice?inLang(p.spice):L(...kind(p).spice)
 
 let all=[],sel=null,mode='view'
 const read=([id,p])=>({id,raw:p,k:p.k,name:p.name,spice:p.spice,note:p.note,done:!!p.done,in:p.in,fresh:+p.fresh||0,salt:+p.salt||0,lose:+p.lose||kinds[p.k]?.lose||35,cure:+p.cure||0,w:Object.entries(p.w||{}).filter(w=>DAY.test(w[0])).map(([d,v])=>[d,+v]).filter(w=>w[1]>0).sort((a,b)=>a[0]<b[0]?-1:1)})
@@ -122,7 +125,7 @@ const id=Date.now().toString(36);save(()=>put(id,{...data,done:false,w:bag?{}:{[
 
 document.addEventListener('input',e=>{if(mode==='view')return;if(e.target.id==='fk'){const K=kinds[e.target.value],v=x=>String(x).replace('.',L('.',',')),p=mode==='edit'&&cur(),O=p&&kind(p)
 // Editing keeps the salt really used, and whatever differed from the guide
-if(!p)$('fs').value=v(K.salt);$('fl').value=v(p&&p.lose!==O.lose?p.lose:K.lose);$('fp').value=p?.spice||L(...K.spice)
+if(!p)$('fs').value=v(K.salt);$('fl').value=v(p&&p.lose!==O.lose?p.lose:K.lose);$('fp').value=p?.spice?spice(p):L(...K.spice)
 $('fc').value=p&&!K.bag&&!O.bag?v(p.w[0]?.[1]??''):p&&K.bag&&O.bag&&p.cure!==O.bag?p.cure:K.bag||''}if(e.target.closest('#make'))sum()})
 addEventListener('resize',()=>{if(mode==='view'&&cur())chart(cur())})
 

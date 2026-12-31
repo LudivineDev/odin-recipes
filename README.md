@@ -32,7 +32,7 @@ The basic website will consist of a main index page which will have links to a f
 
 ## Changing the design or the search
 
-Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js`, `search.js`, `curing-log.css` and `curing-log.js`. After editing one, raise its number in `style.css?v=15` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page), `search.js?v=12` (`index.html`) or `curing-log.css?v=3` and `curing-log.js?v=4` (`curing-log.html`), otherwise visitors can see the new page with the old look.
+Browsers keep old copies of `style.css`, `lang.js`, `half.js`, `refresh.js`, `search.js`, `curing-log.css` and `curing-log.js`. After editing one, raise its number in `style.css?v=15` (every page), `refresh.js?v=2` (every page), `lang.js?v=2` (every page), `half.js?v=2` (the pâté page), `search.js?v=12` (`index.html`) or `curing-log.css?v=3` and `curing-log.js?v=5` (`curing-log.html`), otherwise visitors can see the new page with the old look.
 
 cd /Users/Ludivine/repos/odin-recipes
 git status
